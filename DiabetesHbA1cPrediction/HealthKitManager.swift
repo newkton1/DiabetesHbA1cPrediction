@@ -305,8 +305,11 @@ class HealthKitManager: ObservableObject {
             // suspend the app before the ERM Task reached removePendingNotifications.)
             NotificationCenter.default.post(
                 name: Notification.Name("com.diabetesfeast.workoutDetected"), object: nil)
+            // completionHandler is safe to call from any context but Apple's
+            // HealthKit headers don't mark it @Sendable, so silence the warning.
+            nonisolated(unsafe) let finish = completionHandler
             DispatchQueue.global().asyncAfter(deadline: .now() + 3.0) {
-                completionHandler()
+                finish()
             }
         }
 

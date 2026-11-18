@@ -7,8 +7,6 @@ struct PlannedMealView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var showingFeastPlanner = false
-    @State private var showFeastWarning = false
-    @State private var feastWarningMessage = ""
     @State private var showHighFeastSheet = false      // 3+ feasts: custom sheet with disclaimer
     @State private var disclaimerAcknowledged = false  // checkbox state inside sheet
     @State private var showDemoAlert = false           // demo mode soft redirect
@@ -86,41 +84,54 @@ struct PlannedMealView: View {
                     // Feast frequency notice (shown inline when 2+ feasts in the last 7 days)
                     if feastsThisWeek >= 2 {
                         HStack(spacing: 8) {
-                            Image(systemName: feastsThisWeek >= 3 ? "exclamationmark.triangle.fill" : "info.circle.fill")
-                                .foregroundColor(feastsThisWeek >= 3 ? .red : .orange)
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundColor(.red)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(LocalizedStringKey(feastsThisWeek >= 3
+                                Text(feastsThisWeek >= 3
                                      ? "Feast frequency is high"
-                                     : "Third feast in the last 7 days"))
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                                    .foregroundColor(feastsThisWeek >= 3 ? .red : .orange)
+                                     : "\(ordinalWord(feastsThisWeek + 1)) feast in the last 7 days")
+                                    .font(.subheadline)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.red)
                                 Text(feastsThisWeek >= 3
                                      ? "You have logged \(feastsThisWeek) feasts in the last 7 days. Please consult your healthcare provider before planning another feast."
-                                     : "This is your \(ordinal(feastsThisWeek + 1)) feast in 7 days. You can review how past feasts appeared in your trends.")
+                                     : "You can review how past feasts appeared in your trends.")
                                     .font(.caption2)
                                     .foregroundColor(.secondary)
                             }
                             Spacer()
                         }
                         .padding(12)
-                        .background(feastsThisWeek >= 3
-                                    ? Color.red.opacity(0.08)
-                                    : Color.orange.opacity(0.08))
+                        .background(Color.red.opacity(0.08))
                         .cornerRadius(10)
                         .padding(.horizontal)
                     }
 
-                    // Action button — single feast-focused function
+                    // Action button — label adapts when feast frequency warning is active
                     Button(action: { handlePlanFeast() }) {
-                        Label("Plan Feast Treat", systemImage: "party.popper.fill")
+                        Label(feastsThisWeek >= 2 ? "Continue to Plan Feast Treat" : "Plan Feast Treat",
+                              systemImage: "party.popper.fill")
                             .frame(maxWidth: .infinity).padding()
-                            .background(Color.blue).foregroundColor(.white)   // system blue, same as Eat Treat
-                            .clipShape(Capsule()).font(.headline)   // Apple-style capsule button
+                            .background(Color.blue).foregroundColor(.white)
+                            .clipShape(Capsule()).font(.headline)
                     }
                     .buttonStyle(.plain)
-                    .padding(.horizontal, 40)   // narrower than full width: reads as a button, not a banner
+                    .padding(.horizontal, 40)
+
+                    // Cancel button — only shown when feast frequency warning is active
+                    if feastsThisWeek >= 2 {
+                        Button(action: { selectedTab = .dashboard }) {
+                            Text("Cancel")
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                                .background(Color(.systemGray5))
+                                .foregroundColor(.primary)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 40)
+                    }
 
                     Spacer(minLength: 24)
                 }
@@ -143,12 +154,6 @@ struct PlannedMealView: View {
             .sheet(isPresented: $showingFeastPlanner) {
                 MealBuilderView(mealType: .feast)
                     .environment(\.managedObjectContext, viewContext)
-            }
-            .alert("Feast Frequency Notice", isPresented: $showFeastWarning) {
-                Button("Continue Anyway") { showingFeastPlanner = true }
-                Button("Cancel", role: .cancel) { }
-            } message: {
-                Text(feastWarningMessage)
             }
             .sheet(isPresented: $showHighFeastSheet) {
                 HighFeastWarningSheet(
@@ -175,15 +180,19 @@ struct PlannedMealView: View {
             disclaimerAcknowledged = false
             showHighFeastSheet = true
         } else if count >= 2 {
-            let nth = count + 1
-            let template = NSLocalizedString(
-                "feast_frequency_warning_%d",
-                comment: "Warning shown when user is about to log their Nth feast in 7 days. %d = feast number (2, 3, …)")
-            feastWarningMessage = String(format: template, nth)
-            showFeastWarning = true
+            // v3: warning conveyed by prominent red banner + "Continue to Plan Feast Treat" button label
+            // No confirmation step needed — user has already seen the banner before tapping
+            showingFeastPlanner = true
         } else {
             showingFeastPlanner = true
         }
+    }
+
+    /// Returns ordinal word for a number (Third, Fourth, …) — falls back to numeric ordinal beyond 10th.
+    private func ordinalWord(_ n: Int) -> String {
+        let words = ["", "First", "Second", "Third", "Fourth", "Fifth",
+                     "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"]
+        return n < words.count ? words[n] : ordinal(n)
     }
 
     /// Returns ordinal string for a number (1st, 2nd, 3rd, etc.)

@@ -23,7 +23,7 @@ extension ExerciseSessionEntity {
     ///
     /// - Walking / hiking / running / cycling with a distance: from pace (km/h).
     /// - Everything else: calories per minute relative to that activity's typical rate.
-    static func estimatedIntensity(type: String, minutes: Double, distanceKm: Double, calories: Double) -> Double {
+    nonisolated static func estimatedIntensity(type: String, minutes: Double, distanceKm: Double, calories: Double) -> Double {
         let t = type.lowercased()
         if minutes > 0, distanceKm > 0 {
             let kmh = distanceKm / (minutes / 60.0)
@@ -46,7 +46,7 @@ extension ExerciseSessionEntity {
     }
 
     /// Typical calories/min (same table as the manual calorie estimate) and typical MET.
-    static func baseline(for type: String) -> (caloriesPerMinute: Double, met: Double) {
+    nonisolated static func baseline(for type: String) -> (caloriesPerMinute: Double, met: Double) {
         switch type.lowercased() {
         case "walking":            return (3.5, 3.5)
         case "running":            return (10.0, 9.8)
@@ -63,7 +63,7 @@ extension ExerciseSessionEntity {
     }
 
     /// MET from pace (Compendium of Physical Activities, approximate). nil = pace not meaningful.
-    static func paceMET(type: String, kmh: Double) -> Double? {
+    nonisolated static func paceMET(type: String, kmh: Double) -> Double? {
         guard kmh.isFinite, kmh > 0 else { return nil }
         switch type {
         case "walking", "hiking":
@@ -86,7 +86,7 @@ extension ExerciseSessionEntity {
         }
     }
 
-    private static func interpolate(_ table: [(Double, Double)], _ x: Double) -> Double {
+    nonisolated private static func interpolate(_ table: [(Double, Double)], _ x: Double) -> Double {
         guard let first = table.first, let last = table.last else { return 0 }
         if x <= first.0 { return first.1 }
         if x >= last.0 { return last.1 }
@@ -97,7 +97,7 @@ extension ExerciseSessionEntity {
         return last.1
     }
 
-    private static func clampScore(_ v: Double) -> Double {
+    nonisolated private static func clampScore(_ v: Double) -> Double {
         min(10, max(1, v.rounded()))
     }
 }
