@@ -179,7 +179,7 @@ struct MealLogView: View {
                                             }
                                         }
                                     },
-                                    timeFormatter: timeFormatter
+                                    timeFormatter: MealLogView.timeFormatter
                                 )
                                 .contextMenu {
                                     Button(role: .destructive) {
@@ -263,7 +263,7 @@ struct MealLogView: View {
                                 }
                             }
                         },
-                        timeFormatter: timeFormatter
+                        timeFormatter: MealLogView.timeFormatter
                     )
                 }
                 .onDelete { indices in
@@ -283,25 +283,27 @@ struct MealLogView: View {
         } else if calendar.isDateInYesterday(date) {
             return NSLocalizedString("Yesterday", comment: "")
         } else {
-            return dateFormatter.string(from: date)
+            return Self.dateFormatter.string(from: date)
         }
     }
 
     // MARK: - Computed Properties
 
-    /// Date formatter for section headers (e.g., "Today", "December 15, 2024")
-    private var dateFormatter: DateFormatter {
+    /// Date formatter for section headers (e.g., "Today", "December 15, 2024").
+    // Cached as a static — computed vars are recreated on every SwiftUI body
+    // evaluation, and DateFormatter init is documented as expensive.
+    private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         return formatter
-    }
+    }()
 
-    /// Time formatter for displaying meal time (e.g., "2:30 PM")
-    private var timeFormatter: DateFormatter {
+    /// Time formatter for displaying meal time (e.g., "2:30 PM").
+    private static let timeFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
         return formatter
-    }
+    }()
 
     // MARK: - UI Components
 
@@ -314,7 +316,7 @@ struct MealLogView: View {
                     Text(meal.name ?? "Unknown Meal")
                         .font(.headline)
                     if let timestamp = meal.timestamp {
-                        Text(timeFormatter.string(from: timestamp))
+                        Text(Self.timeFormatter.string(from: timestamp))
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }

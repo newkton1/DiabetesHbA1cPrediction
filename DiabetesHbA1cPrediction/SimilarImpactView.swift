@@ -843,10 +843,12 @@ struct SimilarImpactView: View {
         return .red
     }
 
+    private static let shortDateFormatter: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "d MMM"; return f
+    }()
+
     private func shortDateString(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "d MMM"
-        return formatter.string(from: date)
+        Self.shortDateFormatter.string(from: date)
     }
 
     // MARK: - Compute Match (via SimilarMealMatcher)
@@ -924,11 +926,15 @@ struct SimilarImpactView: View {
         hasComputed = true
     }
 
+    private static let mediumDateTimeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .medium
+        f.timeStyle = .short
+        return f
+    }()
+
     private func dateString(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return formatter.string(from: date)
+        Self.mediumDateTimeFormatter.string(from: date)
     }
 }
 

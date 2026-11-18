@@ -71,13 +71,17 @@ struct SelectedFoodRow: View {
         }
     }
 
+    private static let thousandsFormatter: NumberFormatter = {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        f.groupingSeparator = ","
+        return f
+    }()
+
     /// Format number: only use comma separator for values >= 10,000
     private func formatNumber(_ value: Int) -> String {
         if value >= 10000 {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .decimal
-            formatter.groupingSeparator = ","
-            return formatter.string(from: NSNumber(value: value)) ?? "\(value)"
+            return Self.thousandsFormatter.string(from: NSNumber(value: value)) ?? "\(value)"
         }
         return "\(value)"
     }

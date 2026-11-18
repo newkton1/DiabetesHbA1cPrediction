@@ -998,15 +998,18 @@ struct GlucoseLogView: View {
         return (idx + 1, sorted.count)
     }
 
+    private static let popoverFormatterEN: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "EEE d MMM, HH:mm"; return f
+    }()
+    private static let popoverFormatterJA: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "M月d日（E）HH:mm"; return f
+    }()
+
     /// Formats a date for the popover: "Wed 16 Apr, 14:32" (en) / "9月7日（月）22:00" (ja)
     private func formatPopoverTime(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        if Locale.current.language.languageCode?.identifier == "ja" {
-            formatter.dateFormat = "M月d日（E）HH:mm"
-        } else {
-            formatter.dateFormat = "EEE d MMM, HH:mm"
-        }
-        return formatter.string(from: date)
+        Locale.current.language.languageCode?.identifier == "ja"
+            ? Self.popoverFormatterJA.string(from: date)
+            : Self.popoverFormatterEN.string(from: date)
     }
 
     /// Formats a weight delta row for the popover
@@ -1362,11 +1365,23 @@ struct GlucoseLogView: View {
     /// Human-readable label for the chart window date range.
     /// English — same month: "13–16 Apr"   cross-month: "29 Apr – 1 May"
     /// Japanese — same month: "4月13–16日"   cross-month: "4月29日 – 5月1日"
+    // Cached formatters for chartWindowLabel — this computed var is re-evaluated
+    // on every chart navigation tap, so allocating DateFormatter inside it was
+    // measurably wasteful.
+    private static let chartDateFormatterEN: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "d MMM"; return f
+    }()
+    private static let chartDateFormatterJA: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "M月d日"; return f
+    }()
+    private static let chartDayOnlyFormatter: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "d"; return f
+    }()
+
     private var chartWindowLabel: String {
         let cal = Calendar.current
         let isJapanese = Locale.current.language.languageCode?.identifier == "ja"
-        let df = DateFormatter()
-        df.dateFormat = isJapanese ? "M月d日" : "d MMM"
+        let df = isJapanese ? Self.chartDateFormatterJA : Self.chartDateFormatterEN
 
         // 1-day view: show single date (e.g. "30 Apr" / "4月30日")
         if chartDaySetting <= 1 {
@@ -1375,8 +1390,7 @@ struct GlucoseLogView: View {
 
         let sameMonth = cal.component(.month, from: chartWindowStart) == cal.component(.month, from: chartWindowEnd)
         if sameMonth {
-            let dayOnly = DateFormatter()
-            dayOnly.dateFormat = "d"
+            let dayOnly = Self.chartDayOnlyFormatter
             if isJapanese {
                 let month = cal.component(.month, from: chartWindowStart)
                 return "\(month)月\(dayOnly.string(from: chartWindowStart))–\(dayOnly.string(from: chartWindowEnd))日"
@@ -1788,21 +1802,25 @@ struct AddGlucoseReadingSheet: View {
     let sourceOptions = ["Manual Finger Stick", "Continuous Glucose Monitor"]
     let trendOptions = ["stable", "rising", "falling", "rising rapidly", "falling rapidly"]
 
+    // Cached rather than allocated per keystroke — `NumberFormatter()` init
+    // touches the locale/number system and is expensive enough that creating
+    // it on every SwiftUI body evaluation shows up in Instruments.
+    private static let decimalInputFormatter: NumberFormatter = {
+        let f = NumberFormatter()
+        f.locale = Locale.current
+        f.numberStyle = .decimal
+        return f
+    }()
+
     /// Parses the typed glucose value using the device locale so both
     /// period (US/JP: "6.5") and comma (EU: "6,5") decimal separators work.
     private var parsedGlucoseValue: Double? {
-        let formatter = NumberFormatter()
-        formatter.locale = Locale.current
-        formatter.numberStyle = .decimal
-        return formatter.number(from: glucoseValue)?.doubleValue
+        Self.decimalInputFormatter.number(from: glucoseValue)?.doubleValue
     }
 
     /// Parses the typed HbA1c value using the device locale
     private var parsedHbA1cValue: Double? {
-        let formatter = NumberFormatter()
-        formatter.locale = Locale.current
-        formatter.numberStyle = .decimal
-        return formatter.number(from: hba1cValue)?.doubleValue
+        Self.decimalInputFormatter.number(from: hba1cValue)?.doubleValue
     }
 
     /// The effective HbA1c unit: local override on this sheet, or the profile default

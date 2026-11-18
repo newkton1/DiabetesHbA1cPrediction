@@ -705,11 +705,17 @@ struct ExerciseRowView: View {
         return String(format: NSLocalizedString("%lld min", comment: ""), Int64(totalMinutes))
     }
 
+    private static let exerciseDateFormatterEN: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "MM/dd"; return f
+    }()
+    private static let exerciseDateFormatterJA: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "M月d日"; return f
+    }()
+
     /// Format the exercise date as MM/dd (English) or M月d日 (Japanese).
     private var dateText: String {
-        let formatter = DateFormatter()
         let isJapanese = Locale.current.language.languageCode?.identifier == "ja"
-        formatter.dateFormat = isJapanese ? "M月d日" : "MM/dd"
+        let formatter = isJapanese ? Self.exerciseDateFormatterJA : Self.exerciseDateFormatterEN
         return formatter.string(from: exercise.startDate ?? Date())
     }
 

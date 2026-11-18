@@ -209,10 +209,11 @@ struct ClinicalSummaryExporter {
         }
 
         // ── Panel label ───────────────────────────────────────────────────
-        let startFmt = DateFormatter(); startFmt.dateFormat = "MMM d";  startFmt.timeZone = tz
-        let endFmt   = DateFormatter(); endFmt.dateFormat   = "MMM d, yyyy"; endFmt.timeZone = tz
-        let lastSec  = cal.date(byAdding: .second, value: -1, to: end)!
-        let label    = "\(startFmt.string(from: start)) – \(endFmt.string(from: lastSec))"
+        // Reuse the static formatter pair — set the panel's timezone before each use.
+        Self.panelStartFormatter.timeZone = tz
+        Self.panelEndFormatter.timeZone   = tz
+        let lastSec = cal.date(byAdding: .second, value: -1, to: end)!
+        let label   = "\(Self.panelStartFormatter.string(from: start)) – \(Self.panelEndFormatter.string(from: lastSec))"
 
         return PanelJSON(
             label:        label,
@@ -277,14 +278,21 @@ struct ClinicalSummaryExporter {
         return parts.joined(separator: " · ")
     }
 
+    private static let panelStartFormatter: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "MMM d"; return f
+    }()
+    private static let panelEndFormatter: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "MMM d, yyyy"; return f
+    }()
+
     private static func dateRangeLabel(panels: [PanelJSON]) -> String {
         guard let oldest = panels.last, let newest = panels.first else { return "" }
         let tz = TimeZone.current
-        let sf = DateFormatter(); sf.dateFormat = "MMM d";      sf.timeZone = tz
-        let ef = DateFormatter(); ef.dateFormat = "MMM d, yyyy"; ef.timeZone = tz
-        let s  = Date(timeIntervalSince1970: Double(oldest.startMs) / 1000)
-        let e  = Date(timeIntervalSince1970: Double(newest.endMs)   / 1000 - 1)
-        return "\(sf.string(from: s)) – \(ef.string(from: e))"
+        panelStartFormatter.timeZone = tz
+        panelEndFormatter.timeZone   = tz
+        let s = Date(timeIntervalSince1970: Double(oldest.startMs) / 1000)
+        let e = Date(timeIntervalSince1970: Double(newest.endMs)   / 1000 - 1)
+        return "\(panelStartFormatter.string(from: s)) – \(panelEndFormatter.string(from: e))"
     }
 
     // MARK: - Codable Data Models (match JS expectations exactly)

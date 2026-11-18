@@ -43,15 +43,26 @@ struct DashboardView: View {
     ) private var glucoseReadings: FetchedResults<GlucoseReadingEntity>
 
     /// Fetch meals logged today to show count in quick stats.
+    // Bounded to last 30 days — daily queries only need recent meals and
+    // the predicate matches the index on MealEntity.timestamp.
     @FetchRequest(
         entity: MealEntity.entity(),
-        sortDescriptors: [NSSortDescriptor(keyPath: \MealEntity.timestamp, ascending: false)]
+        sortDescriptors: [NSSortDescriptor(keyPath: \MealEntity.timestamp, ascending: false)],
+        predicate: NSPredicate(
+            format: "timestamp >= %@",
+            Calendar.current.date(byAdding: .day, value: -30, to: Date())! as NSDate
+        )
     ) private var meals: FetchedResults<MealEntity>
 
     /// Fetch exercise sessions from the last 7 days for total minutes.
+    // Bounded to last 7 days as the comment says — matches index on startDate.
     @FetchRequest(
         entity: ExerciseSessionEntity.entity(),
-        sortDescriptors: [NSSortDescriptor(keyPath: \ExerciseSessionEntity.startDate, ascending: false)]
+        sortDescriptors: [NSSortDescriptor(keyPath: \ExerciseSessionEntity.startDate, ascending: false)],
+        predicate: NSPredicate(
+            format: "startDate >= %@",
+            Calendar.current.date(byAdding: .day, value: -7, to: Date())! as NSDate
+        )
     ) private var exerciseSessions: FetchedResults<ExerciseSessionEntity>
 
     // MARK: - Cold Start
@@ -1674,11 +1685,15 @@ private struct LabResultsSheet: View {
         }
     }
 
+    private static let labDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .medium
+        f.timeStyle = .short
+        return f
+    }()
+
     private func dateString(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return formatter.string(from: date)
+        Self.labDateFormatter.string(from: date)
     }
 
     private func deleteReadings(at offsets: IndexSet) {
