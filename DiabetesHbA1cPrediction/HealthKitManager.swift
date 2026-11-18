@@ -869,34 +869,39 @@ class HealthKitManager: ObservableObject {
         await withCheckedContinuation { continuation in
             context.perform {
                 var count = 0
-                
+
+                // Batch deduplication: fetch all existing timestamps for this
+                // date range in one query, then check each incoming reading
+                // against an in-memory Set — O(1) per reading instead of one
+                // round-trip per reading.
+                let dates = glucoseDataList.map { $0.date }
+                guard let earliest = dates.min(), let latest = dates.max() else {
+                    continuation.resume(returning: 0)
+                    return
+                }
+
+                let batchFetch = NSFetchRequest<GlucoseReadingEntity>(entityName: "GlucoseReadingEntity")
+                batchFetch.predicate = NSPredicate(
+                    format: "timestamp >= %@ AND timestamp <= %@",
+                    earliest.addingTimeInterval(-1) as NSDate,
+                    latest.addingTimeInterval(1) as NSDate
+                )
+                batchFetch.propertiesToFetch = ["timestamp"]
+                batchFetch.resultType = .managedObjectResultType
+
+                var existingTimestamps = Set<TimeInterval>()
+                do {
+                    let existing = try context.fetch(batchFetch)
+                    existingTimestamps = Set(existing.compactMap { $0.timestamp?.timeIntervalSinceReferenceDate.rounded() })
+                } catch {
+                    #if DEBUG
+                    print("Error batch-fetching existing glucose timestamps: \(error.localizedDescription)")
+                    #endif
+                }
+
                 for glucoseData in glucoseDataList {
-                    // Check if this glucose reading already exists in CoreData
-                    let fetchRequest = NSFetchRequest<GlucoseReadingEntity>(
-                        entityName: "GlucoseReadingEntity"
-                    )
-
-                    // Use timestamp matching with 1-second tolerance to avoid duplicates
-                    let startRange = glucoseData.date.addingTimeInterval(-1)
-                    let endRange = glucoseData.date.addingTimeInterval(1)
-                    fetchRequest.predicate = NSPredicate(
-                        format: "timestamp >= %@ AND timestamp <= %@",
-                        startRange as NSDate,
-                        endRange as NSDate
-                    )
-
-                    do {
-                        let existingReadings = try context.fetch(fetchRequest)
-                        if !existingReadings.isEmpty {
-                            // Already imported, skip
-                            continue
-                        }
-                    } catch {
-                        #if DEBUG
-                        print("Error checking for duplicate glucose reading: \(error.localizedDescription)")
-                        #endif
-                        continue
-                    }
+                    let rounded = glucoseData.date.timeIntervalSinceReferenceDate.rounded()
+                    guard !existingTimestamps.contains(rounded) else { continue }
 
                     // Create new GlucoseReadingEntity
                     let entity = GlucoseReadingEntity(context: context)
@@ -906,6 +911,7 @@ class HealthKitManager: ObservableObject {
                     entity.unit = glucoseData.unit
                     entity.source = "HealthKit"
 
+                    existingTimestamps.insert(rounded) // prevent duplicates within the same batch
                     count += 1
                 }
 
