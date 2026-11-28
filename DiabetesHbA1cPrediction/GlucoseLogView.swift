@@ -2053,12 +2053,14 @@ struct AddGlucoseReadingSheet: View {
 
     // MARK: - Save Actions
 
-    /// Saves a new glucose reading to Core Data
+    /// Saves a new glucose reading to Core Data, and mirrors it to Apple Health
+    /// if the Fingerstick → Apple Health feature is enabled and the source is Manual Finger Stick.
     func saveGlucoseReading() {
         guard let value = parsedGlucoseValue else { return }
 
         let newReading = GlucoseReadingEntity(context: moc)
-        newReading.id = UUID()
+        let readingID = UUID()
+        newReading.id = readingID
         newReading.value = value
         newReading.timestamp = selectedTimestamp
         newReading.source = selectedSource
@@ -2068,6 +2070,25 @@ struct AddGlucoseReadingSheet: View {
         do {
             try moc.save()
             isPresented = false
+
+            // Mirror to Apple Health if the feature is enabled and source is fingerstick
+            if selectedSource == "Manual Finger Stick"
+                && FingerstickHealthKitManager.shared.isEnabled {
+                // Convert to mg/dL for HealthKit if the user entered mmol/L
+                let mgdLValue: Double
+                if selectedUnit.unitLabel == "mmol/L" {
+                    mgdLValue = value * 18.0182
+                } else {
+                    mgdLValue = value
+                }
+                Task {
+                    await HealthKitManager.shared.writeBloodGlucoseSample(
+                        value: mgdLValue,
+                        timestamp: selectedTimestamp,
+                        readingID: readingID
+                    )
+                }
+            }
         } catch {
             saveErrorMessage = "Could not save glucose reading. Please try again."
             showSaveError = true

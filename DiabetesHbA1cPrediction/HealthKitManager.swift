@@ -51,7 +51,7 @@ class HealthKitManager: ObservableObject {
     static let shared = HealthKitManager()
 
     /// The HKHealthStore instance for all HealthKit operations
-    private let healthStore = HKHealthStore()
+    let healthStore = HKHealthStore()
 
     /// Active observer query for glucose data (kept alive for the app's lifetime)
     private var glucoseObserverQuery: HKObserverQuery?
@@ -365,8 +365,15 @@ class HealthKitManager: ObservableObject {
             }
         }
 
+        // Include blood glucose write permission so the Health Access dialog
+        // shows the write toggle on first launch (or when re-authorising).
+        var shareTypes = Set<HKSampleType>()
+        if let glucoseType = HKQuantityType.quantityType(forIdentifier: .bloodGlucose) {
+            shareTypes.insert(glucoseType)
+        }
+
         do {
-            try await healthStore.requestAuthorization(toShare: Set<HKSampleType>(), read: readTypes)
+            try await healthStore.requestAuthorization(toShare: shareTypes, read: readTypes)
             self.isAuthorized = true
             return true
         } catch {
@@ -382,6 +389,55 @@ class HealthKitManager: ObservableObject {
             let result = await requestAuthorization()
             completion(result)
         }
+    }
+
+    // MARK: - Write Methods
+
+    /// Writes a single fingerstick blood glucose reading to Apple Health.
+    /// - Parameters:
+    ///   - value: Glucose value in mg/dL
+    ///   - timestamp: Time of the reading
+    ///   - readingID: UUID from CoreData, stored as HKMetadataKeyExternalUUID for deduplication
+    /// - Returns: true if successfully saved, false otherwise
+    func writeBloodGlucoseSample(value: Double, timestamp: Date, readingID: UUID) async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return false }
+        guard let glucoseType = HKQuantityType.quantityType(forIdentifier: .bloodGlucose) else { return false }
+
+        let mgdL = HKUnit(from: "mg/dL")
+        let quantity = HKQuantity(unit: mgdL, doubleValue: value)
+        let metadata: [String: Any] = [
+            HKMetadataKeyExternalUUID: readingID.uuidString,
+            "DiabetesFeastSource": "Manual Finger Stick"
+        ]
+        let sample = HKQuantitySample(
+            type: glucoseType,
+            quantity: quantity,
+            start: timestamp,
+            end: timestamp,
+            metadata: metadata
+        )
+        do {
+            try await healthStore.save(sample)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// Requests HealthKit write (share) permission for blood glucose.
+    /// Called when the user enables the Fingerstick → Apple Health feature.
+    /// Returns true if sharing is authorised after the request; false if denied or unavailable.
+    func requestBloodGlucoseWriteAuthorization() async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return false }
+        guard let glucoseType = HKQuantityType.quantityType(forIdentifier: .bloodGlucose) else { return false }
+        do {
+            try await healthStore.requestAuthorization(toShare: [glucoseType], read: [])
+        } catch {
+            return false
+        }
+        // HealthKit never surfaces a "denied" error from requestAuthorization —
+        // we must check the actual sharing status to know what the user chose.
+        return healthStore.authorizationStatus(for: glucoseType) == .sharingAuthorized
     }
 
     // MARK: - Data Fetching Methods

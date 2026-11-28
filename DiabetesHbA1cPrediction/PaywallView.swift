@@ -93,21 +93,27 @@ struct PaywallView: View {
     // MARK: - Features
 
     private var featuresSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(features, id: \.text) { feature in
-                HStack(spacing: 14) {
-                    Image(systemName: feature.icon)
-                        .foregroundColor(.blue)
-                        .frame(width: 24)
-                    Text(LocalizedStringKey(feature.text))
-                        .font(.subheadline)
-                        .foregroundColor(.primary)
+        ZStack {
+            Image("PaywallBackground")
+                .resizable()
+                .scaledToFill()
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(features, id: \.text) { feature in
+                    HStack(spacing: 14) {
+                        Image(systemName: feature.icon)
+                            .foregroundColor(.white)
+                            .shadow(color: .black.opacity(0.6), radius: 3, x: 0, y: 1)
+                            .frame(width: 24)
+                        Text(LocalizedStringKey(feature.text))
+                            .font(.subheadline)
+                            .foregroundColor(.white)
+                            .shadow(color: .black.opacity(0.6), radius: 3, x: 0, y: 1)
+                    }
                 }
             }
+            .padding(20)
         }
-        .padding(20)
-        .background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(12)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 20)
         .padding(.bottom, 24)
     }
@@ -160,7 +166,7 @@ struct PaywallView: View {
             .padding(.vertical, 16)
             .background(Color.blue)
             .foregroundColor(.white)
-            .cornerRadius(14)
+            .clipShape(Capsule())
         }
         .disabled(subscriptionManager.isPurchasing || subscriptionManager.product == nil)
         .padding(.horizontal, 20)

@@ -329,6 +329,16 @@ struct UserProfileView: View {
                 }
             }
 
+            // MARK: - Apple Health Write
+            Section(header: Text("Apple Health")) {
+                FingerstickSettingsRow()
+                    .environmentObject(HealthKitManager.shared)
+
+                Text("When enabled, manually entered fingerstick readings can be exported to Apple Health. This is the only data Diabetes Feast writes to Apple Health.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
             // MARK: - Share Summary
             Section(header: Text("Share")) {
                 Button(action: { showShareWarning = true }) {

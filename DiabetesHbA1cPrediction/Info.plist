@@ -27,7 +27,7 @@
 	<key>NSHealthShareUsageDescription</key>
 	<string>Diabetes Feast reads your glucose and activity data from Apple Health to show wellness trends between your lab results. This is a wellness app — not a medical device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Diabetes Feast does not write data to Apple Health.</string>
+	<string>If you choose to enable it in Settings, Diabetes Feast can write your manually entered fingerstick blood glucose readings to Apple Health. This is the only data it ever writes. All other app data stays on your iPhone.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

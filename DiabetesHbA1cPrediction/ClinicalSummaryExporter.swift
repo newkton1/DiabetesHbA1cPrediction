@@ -10,6 +10,12 @@
 import Foundation
 import CoreData
 
+// MARK: - Locale helpers
+
+private func isJapaneseLocale() -> Bool {
+    Locale.current.language.languageCode?.identifier == "ja"
+}
+
 struct ClinicalSummaryExporter {
 
     // MARK: - Errors
@@ -199,7 +205,12 @@ struct ClinicalSummaryExporter {
 
         // ── Day ticks (midnight local) ────────────────────────────────────
         let dayFmt = DateFormatter()
-        dayFmt.dateFormat = "MMM d"
+        if isJapaneseLocale() {
+            dayFmt.locale     = Locale(identifier: "ja_JP")
+            dayFmt.dateFormat = "M月d日"
+        } else {
+            dayFmt.dateFormat = "MMM d"
+        }
         dayFmt.timeZone   = tz
         var ticks: [PanelJSON.DayTick] = []
         var d = start
@@ -264,12 +275,37 @@ struct ClinicalSummaryExporter {
     }
 
     private static func formatPatientInfo(profiles: [UserDemographicsEntity]) -> String {
-        guard let p = profiles.first else { return "Patient" }
+        guard let p = profiles.first else {
+            return isJapaneseLocale() ? "患者" : "Patient"
+        }
+        let ja = isJapaneseLocale()
         var parts: [String] = []
-        if let sex  = p.sex,          !sex.isEmpty   { parts.append(sex.capitalized) }
-        if p.age > 0                                   { parts.append("\(Int(p.age)) yrs") }
-        if let dtype = p.diabetesType, !dtype.isEmpty  { parts.append(dtype) }
-        if p.height > 0                                { parts.append("\(Int(p.height)) cm") }
+        if let sex = p.sex, !sex.isEmpty {
+            if ja {
+                switch sex.lowercased() {
+                case "male":   parts.append("男性")
+                case "female": parts.append("女性")
+                default:       parts.append(sex.capitalized)
+                }
+            } else {
+                parts.append(sex.capitalized)
+            }
+        }
+        if p.age > 0 {
+            parts.append(ja ? "\(Int(p.age))歳" : "\(Int(p.age)) yrs")
+        }
+        if let dtype = p.diabetesType, !dtype.isEmpty {
+            if ja {
+                switch dtype.lowercased() {
+                case "type 1", "type1": parts.append("1型糖尿病")
+                case "type 2", "type2": parts.append("2型糖尿病")
+                default:                parts.append(dtype)
+                }
+            } else {
+                parts.append(dtype)
+            }
+        }
+        if p.height > 0 { parts.append("\(Int(p.height)) cm") }
         if p.weight > 0 {
             parts.append("\(Int(p.weight)) kg")
             let bmi = p.weight / pow(p.height / 100.0, 2)
@@ -278,12 +314,26 @@ struct ClinicalSummaryExporter {
         return parts.joined(separator: " · ")
     }
 
-    private static let panelStartFormatter: DateFormatter = {
-        let f = DateFormatter(); f.dateFormat = "MMM d"; return f
-    }()
-    private static let panelEndFormatter: DateFormatter = {
-        let f = DateFormatter(); f.dateFormat = "MMM d, yyyy"; return f
-    }()
+    private static var panelStartFormatter: DateFormatter {
+        let f = DateFormatter()
+        if isJapaneseLocale() {
+            f.locale = Locale(identifier: "ja_JP")
+            f.dateFormat = "M月d日"
+        } else {
+            f.dateFormat = "MMM d"
+        }
+        return f
+    }
+    private static var panelEndFormatter: DateFormatter {
+        let f = DateFormatter()
+        if isJapaneseLocale() {
+            f.locale = Locale(identifier: "ja_JP")
+            f.dateFormat = "M月d日"
+        } else {
+            f.dateFormat = "MMM d, yyyy"
+        }
+        return f
+    }
 
     private static func dateRangeLabel(panels: [PanelJSON]) -> String {
         guard let oldest = panels.last, let newest = panels.first else { return "" }
@@ -348,10 +398,22 @@ struct ClinicalSummaryExporter {
         tirColor: String
     ) -> String {
 
+        let ja = isJapaneseLocale()
         let genDate: String = {
-            let df = DateFormatter(); df.dateFormat = "MMMM d, yyyy"
+            let df = DateFormatter()
+            if isJapaneseLocale() {
+                df.locale     = Locale(identifier: "ja_JP")
+                df.dateFormat = "yyyy年M月d日"
+            } else {
+                df.dateFormat = "MMMM d, yyyy"
+            }
             return df.string(from: Date())
         }()
+        if ja { return japaneseHTML(panelsJSON: panelsJSON, dateRange: dateRange,
+                                    patientInfo: patientInfo, ovAvg: ovAvg, ovTir: ovTir,
+                                    ovGmi: ovGmi, labGmi: labGmi, ovPeak: ovPeak,
+                                    ovMeals: ovMeals, ovEx: ovEx, tirColor: tirColor,
+                                    genDate: genDate) }
 
         return """
 <!DOCTYPE html>
@@ -436,7 +498,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div class="trace-toggle" id="globalToggle">
     <button class="tpill active" data-mode="raw">Raw</button>
     <button class="tpill" data-mode="trend">Trend</button>
-    <button class="tpill" data-mode="both">Both</button>
   </div>
 </div>
 
@@ -509,8 +570,12 @@ function makeOverlayPlugin(pd){
       const y70=ys.getPixelForValue(70),y180=ys.getPixelForValue(180);
       ctx.fillStyle='rgba(39,174,96,.08)';
       ctx.fillRect(a.left,y180,a.width,y70-y180);
-      ctx.strokeStyle='rgba(39,174,96,.35)';ctx.lineWidth=1;ctx.setLineDash([5,4]);
-      [70,180].forEach(v=>{const py=ys.getPixelForValue(v);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();});
+      [{v:180,color:'#e74c3c'},{v:150,color:'#e8893a'},{v:100,color:'#d4ac0d'},{v:80,color:'#27ae60'}].forEach(({v,color})=>{
+        if(v<ys.min||v>ys.max) return;
+        const py=ys.getPixelForValue(v);
+        ctx.strokeStyle=color;ctx.lineWidth=2.25;ctx.setLineDash([6,4]);
+        ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();
+      });
       ctx.setLineDash([]);
       if(pd.glucoseData.length===0){
         ctx.save();ctx.fillStyle='rgba(189,195,199,.35)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
@@ -522,7 +587,7 @@ function makeOverlayPlugin(pd){
         ctx.save();ctx.fillStyle='rgba(243,156,18,.1)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
         ctx.fillStyle='#b7950b';ctx.font='500 11px -apple-system,sans-serif';
         ctx.textAlign='left';ctx.textBaseline='top';
-        ctx.fillText('\\u26A0 Limited CGM data \\u2014 sensor connection interrupted',a.left+10,a.top+10);
+        ctx.fillText('⚠ Limited CGM data — sensor connection interrupted',a.left+10,a.top+10);
         ctx.restore();
       }
       (pd.dayTicks||[]).forEach(t=>{
@@ -571,11 +636,11 @@ function buildPanel(idx){
     type:'line',plugins:[ovlPlugin],
     data:{datasets:[
       {label:'Blood Glucose',data:gdata,yAxisID:'y',
-        borderColor:'#e67e22',backgroundColor:'rgba(230,126,34,.04)',
-        borderWidth:1.6,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1},
+        borderColor:'#1a1a1a',backgroundColor:'rgba(26,26,26,.04)',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1},
       {label:'Glucose Trend',data:smoothed,yAxisID:'y',
-        borderColor:'#d4ac0d',backgroundColor:'rgba(212,172,13,.05)',
-        borderWidth:2.5,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1,hidden:true},
+        borderColor:'#1a1a1a',backgroundColor:'rgba(26,26,26,.05)',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1,hidden:true},
       {label:'Meal <30g', type:'bubble',data:pd.mealGreen, yAxisID:'y',
         backgroundColor:'rgba(39,174,96,.75)', borderColor:'#1e8449',borderWidth:1,order:2},
       {label:'Meal 30-59g',type:'bubble',data:pd.mealYellow,yAxisID:'y',
@@ -688,8 +753,7 @@ PANELS.forEach((pd,idx)=>{
     if(hasData){
       const exTypes=[...new Set(pd.exerciseData.map(e=>e.type))];
       let leg=`
-        <div class="li"><div class="sw-line" style="background:#e67e22"></div> Blood Glucose (raw)</div>
-        <div class="li"><div class="sw-line" style="background:#d4ac0d"></div> Glucose Trend</div>
+        <div class="li legend-trace-item"></div>
         <div class="li"><div class="sw-rect" style="background:rgba(39,174,96,.15);border:1px solid rgba(39,174,96,.5)"></div> Target 70&#8211;180</div>
         <div class="li"><div class="sw-dot" style="background:rgba(39,174,96,.8)"></div> Meal &lt;30g</div>
         <div class="li"><div class="sw-dot" style="background:rgba(241,196,15,.9)"></div> Meal 30&#8211;59g</div>
@@ -703,23 +767,433 @@ PANELS.forEach((pd,idx)=>{
   }
 });
 
+function updateLegendTraceItems(mode){
+  const rawSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> Blood Glucose (raw)`;
+  const trendSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> Glucose Trend`;
+  document.querySelectorAll('.legend-trace-item').forEach(el=>el.innerHTML=mode==='trend'?trendSvg:rawSvg);
+}
+updateLegendTraceItems('raw');
 let globalMode='raw';
 function setAllTraceModes(mode){
   globalMode=mode;
   document.querySelectorAll('#globalToggle .tpill').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  updateLegendTraceItems(mode);
   charts.forEach(chart=>{
     if(!chart) return;
     const raw=chart.data.datasets[0],smo=chart.data.datasets[1];
     if(mode==='raw'){
-      raw.hidden=false;raw.borderColor='#e67e22';raw.borderWidth=1.6;
-      raw.backgroundColor='rgba(230,126,34,.04)';smo.hidden=true;
-    } else if(mode==='trend'){
-      raw.hidden=true;smo.hidden=false;smo.borderColor='#d4ac0d';smo.borderWidth=2.5;
-      smo.backgroundColor='rgba(212,172,13,.05)';
+      raw.hidden=false;raw.borderColor='#1a1a1a';raw.borderWidth=3.125;
+      raw.backgroundColor='rgba(26,26,26,.04)';smo.hidden=true;
     } else {
-      raw.hidden=false;raw.borderColor='rgba(230,126,34,.35)';raw.borderWidth=1;
-      raw.backgroundColor='rgba(230,126,34,.02)';smo.hidden=false;
-      smo.borderColor='#d4ac0d';smo.borderWidth=2.5;smo.backgroundColor='rgba(212,172,13,.05)';
+      raw.hidden=true;
+      smo.hidden=false;smo.borderColor='#1a1a1a';smo.borderWidth=3.125;
+      smo.backgroundColor='rgba(26,26,26,.05)';
+    }
+    chart.update('none');
+  });
+}
+document.getElementById('globalToggle').addEventListener('click',e=>{
+  const btn=e.target.closest('.tpill');
+  if(btn) setAllTraceModes(btn.dataset.mode);
+});
+</script>
+</body>
+</html>
+"""
+    }
+
+    // MARK: - Japanese HTML Template
+
+    // swiftlint:disable function_body_length
+    private static func japaneseHTML(
+        panelsJSON:  String,
+        dateRange:   String,
+        patientInfo: String,
+        ovAvg:    String, ovTir: String, ovGmi: String, labGmi: String,
+        ovPeak:   String, ovMeals: String, ovEx: String,
+        tirColor: String, genDate: String
+    ) -> String {
+        return """
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes Feast — 3ヶ月 臨床サマリー</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;background:#f0f3f7;color:#2c3e50}
+.page{max-width:1320px;margin:0 auto;padding:12px 16px}
+.header{background:linear-gradient(135deg,#1a5276,#2471a3);color:white;border-radius:12px;
+  padding:18px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:1.25rem;font-weight:700;letter-spacing:-.2px}
+.header .sub{font-size:.76rem;opacity:.8;margin-top:4px}
+.header .meta{font-size:.78rem;opacity:.88;line-height:1.7;text-align:right}
+.summary-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.stat{background:white;border-radius:10px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.stat .lbl{font-size:.62rem;color:#95a5a6;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.stat .val{font-size:1.5rem;font-weight:700;line-height:1}
+.stat .unt{font-size:.65rem;color:#aaa;margin-top:2px}
+.controls{background:white;border-radius:10px;padding:12px 18px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:8px}
+.controls-label{font-size:.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px}
+.trace-toggle{display:flex;gap:2px;background:#e8ecf0;border-radius:20px;padding:3px}
+.tpill{border:none;background:transparent;border-radius:16px;padding:5px 16px;
+  font-size:.73rem;font-weight:600;cursor:pointer;color:#666;transition:all .15s;letter-spacing:.3px}
+.tpill.active{background:white;color:#2c3e50;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.panel{background:white;border-radius:12px;padding:16px 18px 12px;
+  box-shadow:0 1px 5px rgba(0,0,0,.08);margin-bottom:14px}
+.panel-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.panel-title{font-size:.9rem;font-weight:700;color:#2c3e50}
+.panel-sub{font-size:.68rem;color:#999;margin-top:2px}
+.panel-stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.pstat{text-align:center}
+.pstat .pv{font-size:1.1rem;font-weight:700}
+.pstat .pu{font-size:.62rem;color:#999;text-transform:uppercase}
+.no-data{display:flex;align-items:center;justify-content:center;height:100px;
+  color:#bbb;font-size:.88rem;border:2px dashed #e0e0e0;border-radius:8px;margin:8px 0}
+.data-source{display:inline-block;font-size:.65rem;padding:2px 8px;border-radius:10px;font-weight:600;letter-spacing:.3px}
+.src-hk{background:#e8f4fd;color:#2471a3}
+.src-ll{background:#eafaf1;color:#1e8449}
+.src-gap{background:#fef9e7;color:#b7950b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.72rem;color:#555;align-items:center}
+.li{display:flex;align-items:center;gap:5px}
+.sw-line{width:22px;height:3px;border-radius:2px}
+.sw-dot{width:11px;height:11px;border-radius:50%}
+.sw-rect{width:10px;height:14px;border-radius:2px}
+#exPopover{display:none;position:fixed;z-index:9999;background:white;border-radius:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,.22);min-width:210px;max-width:270px;
+  font-size:.82rem;pointer-events:none}
+.pop-header{padding:10px 14px 8px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;color:white}
+.pop-body{padding:10px 14px 12px;line-height:2.1;color:#2c3e50}
+.footer{font-size:.65rem;color:#bbb;text-align:center;margin-top:10px;padding-bottom:8px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div>
+    <h1>&#128202; Diabetes Feast &mdash; 3ヶ月 臨床サマリー</h1>
+    <div class="sub">血糖値 &middot; 食事 &middot; 運動 &nbsp;|&nbsp; \(dateRange)</div>
+  </div>
+  <div class="meta">\(patientInfo)<br>作成日: \(genDate)</div>
+</div>
+
+<div class="summary-grid">
+  <div class="stat"><div class="lbl">平均血糖値</div><div class="val" style="color:#e67e22">\(ovAvg)</div><div class="unt">mg/dL（CGM日のみ）</div></div>
+  <div class="stat"><div class="lbl">目標範囲内時間</div><div class="val" style="color:\(tirColor)">\(ovTir)%</div><div class="unt">70〜180 mg/dL</div></div>
+  <div class="stat"><div class="lbl">GMI推定値</div><div class="val" style="color:#8e44ad">\(labGmi)%</div><div class="unt">Bergenstal 2018</div></div>
+  <div class="stat"><div class="lbl">最高血糖値</div><div class="val" style="color:#e74c3c">\(ovPeak)</div><div class="unt">mg/dL</div></div>
+  <div class="stat"><div class="lbl">食事記録数</div><div class="val" style="color:#16a085">\(ovMeals)</div><div class="unt">3ヶ月間</div></div>
+  <div class="stat"><div class="lbl">運動セッション数</div><div class="val" style="color:#2980b9">\(ovEx)</div><div class="unt">歩行・活動</div></div>
+</div>
+
+<div class="controls">
+  <span class="controls-label">血糖トレース — 全パネル</span>
+  <div class="trace-toggle" id="globalToggle">
+    <button class="tpill active" data-mode="raw">実測値</button>
+    <button class="tpill" data-mode="trend">トレンド</button>
+  </div>
+</div>
+
+<div id="panelsContainer"></div>
+
+<div id="exPopover">
+  <div class="pop-header" id="popHeader"></div>
+  <div class="pop-body"  id="popBody"></div>
+</div>
+
+<div class="footer">
+  Diabetes Feast &middot; データソース: HealthKit、FreeStyle Libre 2、Dexcom G7、手動入力<br>
+  臨床検査値ではありません &middot; 医療提供者との情報共有のみを目的としています
+</div>
+</div>
+
+<script>
+const PANELS = \(panelsJSON);
+
+const EX_TYPE_JA = {
+  'Walking': 'ウォーキング',
+  'Cycling': 'サイクリング',
+  'Running': 'ランニング',
+  'Swimming': '水泳',
+};
+function exTypeLabel(t){ return EX_TYPE_JA[t] || t; }
+
+const EX_COLORS = {
+  'Walking': {fill:'rgba(41,128,185,.4)', stroke:'rgba(41,128,185,.85)',header:'#2471a3',icon:'\u{1F6B6}'},
+  'Cycling': {fill:'rgba(142,68,173,.4)', stroke:'rgba(142,68,173,.85)',header:'#7d3c98',icon:'\u{1F6B4}'},
+  'Running': {fill:'rgba(39,174,96,.4)',  stroke:'rgba(39,174,96,.85)', header:'#1e8449',icon:'\u{1F3C3}'},
+  'Swimming':{fill:'rgba(22,160,133,.4)', stroke:'rgba(22,160,133,.85)',header:'#17a589',icon:'\u{1F3CA}'},
+  'default': {fill:'rgba(127,140,141,.4)',stroke:'rgba(127,140,141,.85)',header:'#717d7e',icon:'\u{1F3CB}'},
+};
+function exColor(t){return EX_COLORS[t]||EX_COLORS['default'];}
+
+function computeSmoothed(data,bwMs){
+  if(data.length<3) return data.map(p=>Object.assign({},p));
+  return data.map(pt=>{
+    let wSum=0,vSum=0;
+    for(const d of data){
+      const dt=(pt.x-d.x)/bwMs,w=Math.exp(-.5*dt*dt);
+      if(w<.001) continue;
+      wSum+=w; vSum+=w*d.y;
+    }
+    return{x:pt.x,y:Math.round(vSum/wSum*10)/10};
+  });
+}
+
+const popover=document.getElementById('exPopover');
+let curHover=null;
+function showPopover(e,cx,cy){
+  if(curHover===e){posPopover(cx,cy);return;}
+  curHover=e;
+  const c=exColor(e.type);
+  document.getElementById('popHeader').style.background=c.header;
+  document.getElementById('popHeader').textContent=c.icon+' '+exTypeLabel(e.type);
+  let rows=`<div>&#128197; ${e.startLabel}</div><div>&#9203; ${e.duration} 分</div><div>&#128293; ${e.calories} kcal</div>`;
+  if(e.distance>0) rows+=`<div>&#128205; ${e.distance.toFixed(2)} km</div>`;
+  if(e.steps)      rows+=`<div>&#128099; ${e.steps} 歩</div>`;
+  document.getElementById('popBody').innerHTML=rows;
+  popover.style.display='block'; posPopover(cx,cy);
+}
+function posPopover(cx,cy){
+  const pw=270,ph=170;
+  let l=cx+16,t=cy-20;
+  if(l+pw>window.innerWidth-8)  l=cx-pw-16;
+  if(t+ph>window.innerHeight-8) t=window.innerHeight-ph-8;
+  popover.style.left=l+'px'; popover.style.top=t+'px';
+}
+function hidePopover(){popover.style.display='none';curHover=null;}
+
+function makeOverlayPlugin(pd){
+  return{
+    id:'ovl_'+pd.startMs,
+    beforeDatasetsDraw(chart){
+      const{ctx,chartArea:a,scales:{x:xs,y:ys,y2:y2s}}=chart;
+      const y70=ys.getPixelForValue(70),y180=ys.getPixelForValue(180);
+      ctx.fillStyle='rgba(39,174,96,.08)';
+      ctx.fillRect(a.left,y180,a.width,y70-y180);
+      [{v:180,color:'#e74c3c'},{v:150,color:'#e8893a'},{v:100,color:'#d4ac0d'},{v:80,color:'#27ae60'}].forEach(({v,color})=>{
+        if(v<ys.min||v>ys.max) return;
+        const py=ys.getPixelForValue(v);
+        ctx.strokeStyle=color;ctx.lineWidth=2.25;ctx.setLineDash([6,4]);
+        ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      if(pd.glucoseData.length===0){
+        ctx.save();ctx.fillStyle='rgba(189,195,199,.35)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
+        ctx.fillStyle='#95a5a6';ctx.font='600 13px -apple-system,sans-serif';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('この期間はCGMデータがありません',(a.left+a.right)/2,(a.top+a.bottom)/2);
+        ctx.restore();
+      } else if(pd.glucoseData.length<10){
+        ctx.save();ctx.fillStyle='rgba(243,156,18,.1)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
+        ctx.fillStyle='#b7950b';ctx.font='500 11px -apple-system,sans-serif';
+        ctx.textAlign='left';ctx.textBaseline='top';
+        ctx.fillText('⚠ CGMデータが少ない期間 — センサー接続が中断されました',a.left+10,a.top+10);
+        ctx.restore();
+      }
+      (pd.dayTicks||[]).forEach(t=>{
+        const px=xs.getPixelForValue(t.ms);
+        if(px<a.left||px>a.right) return;
+        ctx.strokeStyle='rgba(0,0,0,.06)';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke();
+      });
+      if(!y2s) return;
+      pd.exerciseData.forEach(e=>{
+        const xc=xs.getPixelForValue(e.xMid);
+        if(xc<a.left-5||xc>a.right+5) return;
+        const c=exColor(e.type);
+        const yTop=y2s.getPixelForValue(e.duration),yBot=a.bottom;
+        ctx.fillStyle=c.fill;ctx.strokeStyle=c.stroke;ctx.lineWidth=1.5;
+        ctx.fillRect(xc-5,yTop,10,yBot-yTop);ctx.strokeRect(xc-5,yTop,10,yBot-yTop);
+        e._px=xc;
+      });
+    },
+    afterDraw(chart){
+      const{ctx,chartArea:a}=chart;
+      ctx.save();ctx.translate(a.right+68,(a.top+a.bottom)/2);ctx.rotate(-Math.PI/2);
+      ctx.fillStyle='#2980b9';ctx.font='500 9px -apple-system,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('運動時間（分）',0,0);ctx.restore();
+    }
+  };
+}
+
+const charts=[];
+
+function buildPanel(idx){
+  const pd=PANELS[idx];
+  const gdata=pd.glucoseData;
+  const vals=gdata.map(d=>d.y);
+  const G_MIN=vals.length?Math.floor((Math.min(...vals)-15)/10)*10:60;
+  const G_MAX=vals.length?Math.ceil( (Math.max(...vals)+25)/10)*10:280;
+  const MEAL_Y=G_MIN+20;
+  [...pd.mealGreen,...pd.mealYellow,...pd.mealRed].forEach(m=>m.y=MEAL_Y);
+  const smoothed=computeSmoothed(gdata,90*60000);
+  const MAX_DUR=pd.exerciseData.length?Math.max(...pd.exerciseData.map(e=>e.duration),60):120;
+  const Y2_MAX=MAX_DUR*6;
+  const dummy=[{x:pd.startMs,y:0},{x:pd.endMs,y:Y2_MAX}];
+  const ovlPlugin=makeOverlayPlugin(pd);
+  const chart=new Chart(document.getElementById('chart_'+idx),{
+    type:'line',plugins:[ovlPlugin],
+    data:{datasets:[
+      {label:'血糖値',data:gdata,yAxisID:'y',
+        borderColor:'#1a1a1a',backgroundColor:'rgba(26,26,26,.04)',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1},
+      {label:'血糖トレンド',data:smoothed,yAxisID:'y',
+        borderColor:'#1a1a1a',backgroundColor:'rgba(26,26,26,.05)',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1,hidden:true},
+      {label:'食事 <30g', type:'bubble',data:pd.mealGreen, yAxisID:'y',
+        backgroundColor:'rgba(39,174,96,.75)', borderColor:'#1e8449',borderWidth:1,order:2},
+      {label:'食事 30-59g',type:'bubble',data:pd.mealYellow,yAxisID:'y',
+        backgroundColor:'rgba(241,196,15,.85)',borderColor:'#b7950b',borderWidth:1,order:2},
+      {label:'食事 >=60g', type:'bubble',data:pd.mealRed,   yAxisID:'y',
+        backgroundColor:'rgba(231,76,60,.8)',  borderColor:'#922b21',borderWidth:1,order:2},
+      {label:'_ex',type:'scatter',data:dummy,yAxisID:'y2',
+        pointRadius:0,borderColor:'transparent',backgroundColor:'transparent',order:99},
+    ]},
+    options:{
+      responsive:true,layout:{padding:{right:76}},
+      interaction:{mode:'nearest',intersect:false},
+      scales:{
+        x:{type:'linear',min:pd.startMs,max:pd.endMs,
+          ticks:{maxTicksLimit:16,font:{size:10},
+            callback(val){const t=(pd.dayTicks||[]).find(d=>Math.abs(d.ms-val)<3600000*12);return t?t.label:'';}},
+          grid:{display:false}},
+        y:{min:G_MIN,max:G_MAX,position:'left',
+          title:{display:true,text:'血糖値（mg/dL）',font:{size:10}},
+          ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,.05)'}},
+        y2:{min:0,max:Y2_MAX,position:'right',title:{display:false},
+          ticks:{stepSize:30,font:{size:9},color:'#2980b9',callback:v=>(v===0||v>MAX_DUR)?'':String(v)},
+          grid:{drawOnChartArea:false}}
+      },
+      plugins:{legend:{display:false},tooltip:{enabled:false}}
+    }
+  });
+  charts[idx]=chart;
+
+  const canvas=document.getElementById('chart_'+idx);
+  canvas.addEventListener('mousemove',e=>{
+    const r=canvas.getBoundingClientRect(),lx=e.clientX-r.left,ly=e.clientY-r.top;
+    for(const ex of pd.exerciseData){
+      if(ex._px===undefined) continue;
+      const{chartArea:a,scales:{y2:y2s}}=chart;
+      if(!a||!y2s) continue;
+      const yTop=y2s.getPixelForValue(ex.duration);
+      if(Math.abs(lx-ex._px)<=9&&ly>=yTop&&ly<=a.bottom){
+        canvas.style.cursor='pointer';showPopover(ex,e.clientX,e.clientY);return;
+      }
+    }
+    for(const grp of [pd.mealRed,pd.mealYellow,pd.mealGreen]){
+      for(const m of grp){
+        const{scales:{x:xs,y:ys}}=chart;
+        if(!xs||!ys) continue;
+        const px=xs.getPixelForValue(m.x),py=ys.getPixelForValue(m.y);
+        if(Math.hypot(lx-px,ly-py)<=m.r*1.4){
+          canvas.style.cursor='pointer';
+          document.getElementById('popHeader').style.background='#16a085';
+          document.getElementById('popHeader').textContent='\u{1F37D} '+m.name;
+          document.getElementById('popBody').innerHTML=`<div>${m.foods||'&#8212;'}</div><div>&#127838; 炭水化物 ${m.carbs}g &middot; ${m.calories} kcal</div>`;
+          popover.style.display='block';posPopover(e.clientX,e.clientY);return;
+        }
+      }
+    }
+    canvas.style.cursor='';hidePopover();
+  });
+  canvas.addEventListener('mouseleave',()=>{canvas.style.cursor='';hidePopover();});
+}
+
+function statColor(key,val){
+  if(key==='tir')  return val>=70?'#27ae60':val>=50?'#e67e22':'#e74c3c';
+  if(key==='avg')  return val<140?'#27ae60':val<180?'#e67e22':'#e74c3c';
+  if(key==='gmi')  return val<7.0?'#27ae60':val<8.0?'#e67e22':'#e74c3c';
+  if(key==='peak') return val<=180?'#27ae60':val<=250?'#e67e22':'#e74c3c';
+  return '#2c3e50';
+}
+
+function dataSourceBadge(pd){
+  if(pd.stats.count===0) return '<span class="data-source src-gap">CGMデータなし</span>';
+  const s=new Date(pd.startMs);
+  if(s>=new Date('2026-06-18T00:00:00Z')) return '<span class="data-source src-ll">FreeStyle Libre 2 / Dexcom G7</span>';
+  if(s<new Date('2026-05-20T00:00:00Z'))  return '<span class="data-source src-hk">HealthKit CGM</span>';
+  return '<span class="data-source src-gap">データ制限あり</span>';
+}
+
+const container=document.getElementById('panelsContainer');
+PANELS.forEach((pd,idx)=>{
+  const s=pd.stats,hasData=s.count>0,panelNum=PANELS.length-idx;
+  const statsHTML=hasData?`
+    <div class="panel-stats">
+      <div class="pstat"><div class="pv" style="color:${statColor('avg',s.avg)}">${s.avg}</div><div class="pu">平均 mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('tir',s.tir)}">${s.tir}%</div><div class="pu">目標範囲内</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('gmi',s.gmi)}">${s.gmi}%</div><div class="pu">GMI推定</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('peak',s.peak)}">${s.peak}</div><div class="pu">最高 mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.low}</div><div class="pu">最低 mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:#16a085">${s.meals}</div><div class="pu">食事回数</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.exercise}</div><div class="pu">運動回数</div></div>
+      <div class="pstat"><div class="pv" style="color:#666">${s.count}</div><div class="pu">計測回数</div></div>
+    </div>`:`
+    <div class="panel-stats">
+      <div class="pstat"><div class="pv" style="color:#16a085">${s.meals}</div><div class="pu">食事回数</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.exercise}</div><div class="pu">運動回数</div></div>
+    </div>`;
+  const div=document.createElement('div');
+  div.className='panel';
+  div.innerHTML=`
+    <div class="panel-header">
+      <div><div class="panel-title">パネル ${panelNum}: ${pd.label}</div>
+      <div class="panel-sub">${dataSourceBadge(pd)}</div></div>
+    </div>${statsHTML}
+    ${hasData
+      ?`<canvas id="chart_${idx}" height="170"></canvas>`
+      :`<div class="no-data">&#128225; CGM測定なし &mdash; この期間はセンサー未接続</div>
+        ${s.meals>0||s.exercise>0?`<canvas id="chart_${idx}" height="90"></canvas>`:''}`}
+    ${hasData?`<div class="legend" id="legend_${idx}"></div>`:''}`;
+  container.appendChild(div);
+  if(document.getElementById('chart_'+idx)){
+    buildPanel(idx);
+    if(hasData){
+      const exTypes=[...new Set(pd.exerciseData.map(e=>e.type))];
+      let leg=`
+        <div class="li legend-trace-item"></div>
+        <div class="li"><div class="sw-rect" style="background:rgba(39,174,96,.15);border:1px solid rgba(39,174,96,.5)"></div> 目標 70〜180</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(39,174,96,.8)"></div> 食事 &lt;30g</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(241,196,15,.9)"></div> 食事 30〜59g</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(231,76,60,.8)"></div> 食事 &#8805;60g</div>`;
+      exTypes.forEach(t=>{
+        const c=exColor(t);
+        leg+=`<div class="li"><div class="sw-rect" style="background:${c.fill};border:1px solid ${c.stroke}"></div> ${c.icon} ${exTypeLabel(t)}</div>`;
+      });
+      document.getElementById('legend_'+idx).innerHTML=leg;
+    }
+  }
+});
+
+function updateLegendTraceItems(mode){
+  const rawSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> 血糖値（実測値）`;
+  const trendSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> 血糖トレンド`;
+  document.querySelectorAll('.legend-trace-item').forEach(el=>el.innerHTML=mode==='trend'?trendSvg:rawSvg);
+}
+updateLegendTraceItems('raw');
+let globalMode='raw';
+function setAllTraceModes(mode){
+  globalMode=mode;
+  document.querySelectorAll('#globalToggle .tpill').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  updateLegendTraceItems(mode);
+  charts.forEach(chart=>{
+    if(!chart) return;
+    const raw=chart.data.datasets[0],smo=chart.data.datasets[1];
+    if(mode==='raw'){
+      raw.hidden=false;raw.borderColor='#1a1a1a';raw.borderWidth=3.125;
+      raw.backgroundColor='rgba(26,26,26,.04)';smo.hidden=true;
+    } else {
+      raw.hidden=true;
+      smo.hidden=false;smo.borderColor='#1a1a1a';smo.borderWidth=3.125;
+      smo.backgroundColor='rgba(26,26,26,.05)';
     }
     chart.update('none');
   });
@@ -734,4 +1208,5 @@ document.getElementById('globalToggle').addEventListener('click',e=>{
 """
     }
     // swiftlint:enable function_body_length
+
 }
