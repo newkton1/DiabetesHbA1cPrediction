@@ -306,7 +306,7 @@ final class BurnRateStore: ObservableObject {
         else { return }
 
         // Delete the oldest beyond the cap
-        records.suffix(from: Self.rollingWindowSize).forEach { context.delete($0) }
+        records.suffix(from: Self.rollingWindowSize).forEach { self.context.delete($0) }
         try? context.save()
     }
 
