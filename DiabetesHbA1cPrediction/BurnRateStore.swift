@@ -247,7 +247,7 @@ final class BurnRateStore: ObservableObject {
         }
     }
 
-    private func sourceCode(for sample: HKQuantitySample) -> Int16 {
+    nonisolated private func sourceCode(for sample: HKQuantitySample) -> Int16 {
         let bundle = sample.sourceRevision.source.bundleIdentifier.lowercased()
         if bundle.contains("libre") || bundle.contains("dexcom") || bundle.contains("cgm") {
             return 0  // CGM
@@ -292,6 +292,7 @@ final class BurnRateStore: ObservableObject {
 
     // MARK: - Private: Rolling-window pruner (Spec §8)
 
+    @MainActor
     private func pruneOldRecords(activityType: Int32, zone: HRZone) {
         let request = ActivityBurnRateEntity.fetchRequest()
         request.predicate = NSPredicate(
