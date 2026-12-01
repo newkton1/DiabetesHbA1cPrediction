@@ -72,6 +72,7 @@ final class BurnRateStore: ObservableObject {
     // MARK: Dependencies
 
     private let healthStore = HKHealthStore()
+    private var isObservingWorkouts = false
     private var context: NSManagedObjectContext {
         PersistenceController.shared.container.viewContext
     }
@@ -82,10 +83,10 @@ final class BurnRateStore: ObservableObject {
     /// HR zone, or the default fallback when fewer than 5 sessions qualify.
     ///
     /// - Parameters:
-    ///   - exerciseType: The app's internal ExerciseType (carries HK activity type).
+    ///   - exerciseType: The app's `ExerciseOffsetType` (carries HK activity type).
     ///   - zone: The HR zone for the upcoming / hypothetical session.
     /// - Returns: Burn rate in mg/dL per active minute.
-    func rate(for exerciseType: ExerciseType, zone: HRZone) -> Double {
+    func rate(for exerciseType: ExerciseOffsetType, zone: HRZone) -> Double {
         let activityRaw = Int32(exerciseType.hkActivityType.rawValue)
         return medianBurnRate(activityType: activityRaw, zone: zone)
     }
@@ -319,4 +320,100 @@ final class BurnRateStore: ObservableObject {
         }
         return 40   // safe default if profile not yet entered
     }
+
+    // MARK: - Workout ingestion observer
+
+    /// Subscribes to the `workoutDetected` notification posted by HealthKitManager's
+    /// existing exercise observer, then fetches the most-recently-saved workout from
+    /// HealthKit and passes it to `ingest(_:)`.
+    ///
+    /// Call once from the app's startup path (after HealthKit authorisation is granted).
+    /// Safe to call multiple times — subsequent calls are no-ops.
+    func startObservingWorkouts() {
+        guard !isObservingWorkouts else { return }
+        isObservingWorkouts = true
+
+        NotificationCenter.default.addObserver(
+            forName: Notification.Name("com.diabetesfeast.workoutDetected"),
+            object: nil, queue: nil
+        ) { [weak self] _ in
+            guard let self else { return }
+            Task {
+                await self.ingestLatestWorkout()
+            }
+        }
+
+        #if DEBUG
+        print("[BurnRateStore] Observing workoutDetected notifications.")
+        #endif
+    }
+
+    /// Fetches the single most-recent workout from HealthKit and ingests it.
+    private func ingestLatestWorkout() async {
+        let workoutType = HKWorkoutType.workoutType()
+        let sort = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
+
+        let workout: HKWorkout? = await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: workoutType,
+                predicate: nil,
+                limit: 1,
+                sortDescriptors: [sort]
+            ) { _, samples, _ in
+                continuation.resume(returning: (samples as? [HKWorkout])?.first)
+            }
+            healthStore.execute(query)
+        }
+
+        guard let workout else { return }
+        await ingest(workout)
+    }
+
+    // MARK: - Historical backfill (first-launch)
+
+    private static let backfillDoneKey = "burnRateBackfillDone_v3"
+
+    /// Ingests the last 90 days of HealthKit workouts on the first launch after
+    /// the v3 upgrade. Subsequent launches skip this entirely (UserDefaults flag).
+    ///
+    /// Call once from the app's startup path (after HealthKit authorisation is granted).
+    func backfillIfNeeded() {
+        guard !UserDefaults.standard.bool(forKey: Self.backfillDoneKey) else { return }
+        UserDefaults.standard.set(true, forKey: Self.backfillDoneKey)
+
+        Task.detached(priority: .background) { [weak self] in
+            guard let self else { return }
+
+            let workoutType = HKWorkoutType.workoutType()
+            let startDate = Calendar.current.date(byAdding: .day, value: -90, to: Date()) ?? Date()
+            let predicate = HKQuery.predicateForSamples(
+                withStart: startDate, end: Date(), options: .strictStartDate)
+            let sort = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
+
+            let workouts: [HKWorkout] = await withCheckedContinuation { continuation in
+                let query = HKSampleQuery(
+                    sampleType: workoutType,
+                    predicate: predicate,
+                    limit: HKObjectQueryNoLimit,
+                    sortDescriptors: [sort]
+                ) { _, samples, _ in
+                    continuation.resume(returning: (samples as? [HKWorkout]) ?? [])
+                }
+                self.healthStore.execute(query)
+            }
+
+            #if DEBUG
+            print("[BurnRateStore] Backfill: found \(workouts.count) workouts in last 90 days.")
+            #endif
+
+            for workout in workouts {
+                await self.ingest(workout)
+            }
+
+            #if DEBUG
+            print("[BurnRateStore] Backfill complete.")
+            #endif
+        }
+    }
+
 }

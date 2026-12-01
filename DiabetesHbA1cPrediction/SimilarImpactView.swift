@@ -444,7 +444,7 @@ struct SimilarImpactView: View {
                     .font(.subheadline.bold())
             }
 
-            Text("Based on previous logged activity and targeting halved glucose increase calculated at 1.5 mg/dL per minute, the following post-meal activity could help reduce your glucose increase.")
+            Text("...targeting halved glucose increase using your personalised exercise burn rate...")
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -537,12 +537,14 @@ struct SimilarImpactView: View {
     }
 
     /// Same clinical model as MealBuilderView.computeWalkRecommendation:
-    /// 1.5 mg/dL reduction per minute of brisk walking (3.5 METs), scaled by MET.
+    /// Personalised burn rate (mg/dL/min) scaled by MET ratio.
+    /// Falls back to 1.5 mg/dL/min when fewer than 5 personal sessions exist.
     /// Target: offset ~50% of expected rise.
     private func walkOffsetPlan(glucoseRise: Double) -> WalkOffsetPlan {
         let exerciseType = ExerciseOffsetType.current
         let walkMET = 3.5
-        let reductionPerMinute = 1.5 * (exerciseType.metValue / walkMET)
+        let baseRate = BurnRateStore.shared.rate(for: exerciseType, zone: .moderate)
+        let reductionPerMinute = baseRate * (exerciseType.metValue / walkMET)
         let targetReduction = glucoseRise * 0.5
         let rawMinutes = targetReduction / reductionPerMinute
         let exerciseMinutes = min(60, max(5, rawMinutes))

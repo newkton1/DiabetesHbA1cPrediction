@@ -14,6 +14,7 @@
 //  Calorie burn per minute ≈ MET × bodyWeightKg × 0.0175
 
 import Foundation
+import HealthKit
 
 enum ExerciseOffsetType: String, CaseIterable, Identifiable {
     case walk   = "walk"
@@ -115,6 +116,20 @@ enum ExerciseOffsetType: String, CaseIterable, Identifiable {
         case .swim:   return "Swimming"
         case .garden:          return "Gardening"
         case .strengthTraining: return "Strength Training"
+        }
+    }
+
+
+    /// The HealthKit workout activity type that best represents this exercise.
+    /// Used by BurnRateStore to look up personalised burn-rate data.
+    var hkActivityType: HKWorkoutActivityType {
+        switch self {
+        case .walk:             return .walking
+        case .run:              return .running
+        case .cycle:            return .cycling
+        case .swim:             return .swimming
+        case .garden:           return .traditionalStrengthTraining  // closest HK type for light outdoor activity
+        case .strengthTraining: return .traditionalStrengthTraining
         }
     }
 

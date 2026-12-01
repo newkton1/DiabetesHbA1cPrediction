@@ -133,6 +133,13 @@ struct DiabetesHbA1cPredictionApp: App {
                                 // cancelled while a walk is still in progress —
                                 // before the workout is saved and the workout observer fires.
                                 healthKitManager.startStepObserver()
+                                // Wire BurnRateStore to the workout observer so
+                                // every new completed workout is ingested for
+                                // personalised burn-rate calculation (v3.0).
+                                BurnRateStore.shared.startObservingWorkouts()
+                                // One-time backfill of last 90 days on first
+                                // launch after the v3 upgrade.
+                                BurnRateStore.shared.backfillIfNeeded()
                             }
                         }
                     }

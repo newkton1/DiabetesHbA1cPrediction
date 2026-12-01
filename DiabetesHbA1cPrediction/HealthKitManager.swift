@@ -357,7 +357,8 @@ class HealthKitManager: ObservableObject {
         var readTypes: Set<HKSampleType> = [HKWorkoutType.workoutType()]
         let quantityIdentifiers: [HKQuantityTypeIdentifier] = [
             .stepCount, .activeEnergyBurned, .appleExerciseTime,
-            .distanceWalkingRunning, .bloodGlucose, .bodyMass
+            .distanceWalkingRunning, .bloodGlucose, .bodyMass,
+            .heartRate           // needed by BurnRateStore for HR-zone classification
         ]
         for identifier in quantityIdentifiers {
             if let type = HKQuantityType.quantityType(forIdentifier: identifier) {

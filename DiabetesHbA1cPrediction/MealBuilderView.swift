@@ -852,10 +852,11 @@ struct HistoricalPatternContent: View {
 
         let exerciseType = ExerciseOffsetType.current
 
-        // Base clinical effect: ~1.5 mg/dL reduction per minute of brisk walking (3.5 METs).
-        // Scale for other activities: reductionPerMin = 1.5 × (activityMET / 3.5)
+        // Personalised burn rate (mg/dL/min) from BurnRateStore, scaled by MET ratio.
+        // Falls back to 1.5 mg/dL/min when fewer than 5 personal sessions exist.
         let walkMET = 3.5
-        let reductionPerMinute = 1.5 * (exerciseType.metValue / walkMET)
+        let baseRate = BurnRateStore.shared.rate(for: exerciseType, zone: .moderate)
+        let reductionPerMinute = baseRate * (exerciseType.metValue / walkMET)
 
         // Target reducing ~50% of the estimated glucose rise
         let targetReduction = estimatedGlucoseRise * 0.5
