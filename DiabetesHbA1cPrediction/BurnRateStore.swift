@@ -211,7 +211,7 @@ final class BurnRateStore: ObservableObject {
                 let bpm = stats?.averageQuantity()?.doubleValue(for: .init(from: "count/min"))
                 continuation.resume(returning: bpm)
             }
-            healthStore.execute(query)
+            self.healthStore.execute(query)
         }
     }
 
@@ -243,7 +243,7 @@ final class BurnRateStore: ObservableObject {
                 let src   = self.sourceCode(for: closest)
                 continuation.resume(returning: (mgdL, src))
             }
-            healthStore.execute(query)
+            self.healthStore.execute(query)
         }
     }
 
@@ -363,7 +363,7 @@ final class BurnRateStore: ObservableObject {
             ) { _, samples, _ in
                 continuation.resume(returning: (samples as? [HKWorkout])?.first)
             }
-            healthStore.execute(query)
+            self.healthStore.execute(query)
         }
 
         guard let workout else { return }
