@@ -24,6 +24,7 @@
 
 import Foundation
 import CoreData
+import HealthKit
 
 /// Utility struct that seeds a Core Data context with realistic test data.
 /// Used both by SwiftUI previews (via PersistenceController.preview) and
@@ -228,6 +229,39 @@ struct PreviewData {
                 "glucoseVariability": 0.22 + Double(p.weeksAgo) * 0.02
             ]
             pred.contributingFactorsJSON = try? JSONSerialization.data(withJSONObject: factors)
+        }
+
+        // ── 7. ActivityBurnRate records (burn-rate feature §8) ──────
+        // 8 walking sessions (zone=moderate) giving ~0.8 mg/dL/min median,
+        // 3 running sessions (zone=moderate/high) giving ~1.1 mg/dL/min.
+        // Enough to exceed the 5-session minimum so the What If? calc fires.
+        let burnSamples: [(actType: UInt, zone: Int16, bin: Int16, startG: Double, endG: Double, dur: Double, daysAgo: Int)] = [
+            (HKWorkoutActivityType.walking.rawValue, 2, 1, 160, 136, 30, 4),
+            (HKWorkoutActivityType.walking.rawValue, 2, 1, 148, 125, 35, 8),
+            (HKWorkoutActivityType.walking.rawValue, 2, 2, 155, 128, 40, 12),
+            (HKWorkoutActivityType.walking.rawValue, 2, 1, 142, 118, 30, 16),
+            (HKWorkoutActivityType.walking.rawValue, 2, 2, 162, 134, 45, 20),
+            (HKWorkoutActivityType.walking.rawValue, 2, 1, 156, 132, 32, 24),
+            (HKWorkoutActivityType.walking.rawValue, 2, 1, 144, 122, 28, 28),
+            (HKWorkoutActivityType.walking.rawValue, 2, 2, 150, 126, 38, 32),
+            (HKWorkoutActivityType.running.rawValue, 2, 2, 170, 130, 35, 6),
+            (HKWorkoutActivityType.running.rawValue, 3, 2, 165, 118, 40, 14),
+            (HKWorkoutActivityType.running.rawValue, 2, 3, 158, 112, 30, 22),
+        ]
+        for s in burnSamples {
+            let br = ActivityBurnRateEntity(context: context)
+            br.id               = UUID()
+            br.activityType     = Int32(s.actType)
+            br.heartRateZone    = s.zone
+            br.speedBin         = s.bin
+            br.averageSpeedKmh  = s.bin == 1 ? 5.2 : s.bin == 2 ? 7.1 : 10.5
+            br.startGlucose     = s.startG
+            br.endGlucose       = s.endG
+            br.burnRate         = (s.startG - s.endG) / s.dur
+            br.durationMinutes  = s.dur
+            br.sessionDate      = Calendar.current.date(byAdding: .day, value: -s.daysAgo, to: Date())
+            br.glucoseSourceStart = 0  // CGM
+            br.glucoseSourceEnd   = 0  // CGM
         }
 
         // ── Save ──────────────────────────────────────────────────
