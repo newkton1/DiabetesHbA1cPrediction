@@ -131,8 +131,8 @@ final class BurnRateStore: ObservableObject {
         guard burnRate > 0, burnRate < 10 else { return }   // Spec §6: outlier guard
 
         // 6. Persist to CoreData
-        await MainActor.run {
-            let record = ActivityBurnRateEntity(context: context)
+        await MainActor.run { [self] in
+            let record = ActivityBurnRateEntity(context: self.context)
             record.id               = UUID()
             record.activityType     = activityRaw
             record.heartRateZone    = zone.rawValue
@@ -146,9 +146,9 @@ final class BurnRateStore: ObservableObject {
             record.glucoseSourceStart = startSource
             record.glucoseSourceEnd   = endSource
 
-            PersistenceController.shared.save()
-            pruneOldRecords(activityType: activityRaw, zone: zone)
-            objectWillChange.send()
+            try? self.context.save()
+            self.pruneOldRecords(activityType: activityRaw, zone: zone)
+            self.objectWillChange.send()
         }
     }
 
@@ -187,7 +187,7 @@ final class BurnRateStore: ObservableObject {
             .walking, .running, .cycling, .swimming, .hiking,
             .elliptical, .rowing, .stairClimbing, .yoga,
             .functionalStrengthTraining, .traditionalStrengthTraining,
-            .highIntensityIntervalTraining, .crossTraining, .dance
+            .highIntensityIntervalTraining, .crossTraining, .socialDance
         ]
         return supported.contains(workout.workoutActivityType)
     }
@@ -306,7 +306,7 @@ final class BurnRateStore: ObservableObject {
 
         // Delete the oldest beyond the cap
         records.suffix(from: Self.rollingWindowSize).forEach { context.delete($0) }
-        PersistenceController.shared.save()
+        try? context.save()
     }
 
     // MARK: - Private: User age helper
