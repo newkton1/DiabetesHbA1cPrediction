@@ -240,7 +240,7 @@ final class BurnRateStore: ObservableObject {
                 })!
                 let mgdL  = closest.quantity.doubleValue(for: .init(from: "mg/dL"))
                 // Map source bundle id to source code: 0=CGM, 1=finger-stick, 2=estimated
-                let src   = sourceCode(for: closest)
+                let src   = self.sourceCode(for: closest)
                 continuation.resume(returning: (mgdL, src))
             }
             healthStore.execute(query)
