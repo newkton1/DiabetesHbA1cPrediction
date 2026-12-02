@@ -243,6 +243,7 @@ struct DashboardView: View {
                         // Feast encouragement banner (landscape)
                         FeastEncouragementBanner(
                             daysSinceLastFeast: daysSinceLastFeast,
+                            mealDataLoaded: !meals.isEmpty,
                             onPlanFeast: { selectedTab = .meals }
                         )
 
@@ -292,6 +293,7 @@ struct DashboardView: View {
                         // MARK: - Feast Encouragement Banner (0 feasts in 14 days)
                         FeastEncouragementBanner(
                             daysSinceLastFeast: daysSinceLastFeast,
+                            mealDataLoaded: !meals.isEmpty,
                             onPlanFeast: { selectedTab = .meals }
                         )
 
@@ -1155,6 +1157,11 @@ private struct StatCard: View {
 private struct FeastEncouragementBanner: View {
 
     let daysSinceLastFeast: Int
+    /// True once the meals fetch has actually loaded. Prevents a cold-start
+    /// flash: while `meals` is momentarily empty, `daysSinceLastFeast` reads
+    /// 999 (its "never logged" sentinel), which would briefly satisfy the
+    /// 14-day threshold and flash the banner before real data arrives.
+    let mealDataLoaded: Bool
     let onPlanFeast: () -> Void
 
     private let dismissKey   = "feastEncouragementDismissedDate"
@@ -1166,7 +1173,7 @@ private struct FeastEncouragementBanner: View {
     @State private var dismissed = false
 
     private var shouldShow: Bool {
-        guard daysSinceLastFeast >= 14, !dismissed else { return false }
+        guard mealDataLoaded, daysSinceLastFeast >= 14, !dismissed else { return false }
         let lastDismissed = UserDefaults.standard.object(forKey: dismissKey) as? Date ?? .distantPast
         let daysSince = Calendar.current.dateComponents([.day], from: lastDismissed, to: Date()).day ?? 999
         return daysSince >= cooldownDays
@@ -1177,12 +1184,12 @@ private struct FeastEncouragementBanner: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "party.popper.fill")
                     .font(.title3)
-                    .foregroundColor(.feastAccent)
+                    .foregroundColor(.green)
                     .accessibilityHidden(true)
                     .padding(.top, 2)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(String(format: NSLocalizedString("What If? treat not logged in %d days.", comment: "Feast encouragement banner — days since last feast"), daysSinceLastFeast))
+                    Text(NSLocalizedString("Feasts without feeling guilty are part of the plan", comment: "Feast encouragement banner — guilt-free invitation to enjoy a treat"))
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
@@ -1192,10 +1199,10 @@ private struct FeastEncouragementBanner: View {
                         dismiss()
                         onPlanFeast()
                     }) {
-                        Text("Plan a Feast Treat →")
+                        Text("plan what you fancy →")
                             .font(.caption)
                             .fontWeight(.semibold)
-                            .foregroundColor(.feastAccent)
+                            .foregroundColor(.green)
                     }
                     .buttonStyle(.plain)
                     .padding(.top, 2)
@@ -1214,11 +1221,11 @@ private struct FeastEncouragementBanner: View {
                 .accessibilityLabel("Dismiss")
             }
             .padding(14)
-            .background(Color.feastAccent.opacity(0.08))
+            .background(Color.green.opacity(0.08))
             .cornerRadius(12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.feastAccent.opacity(0.25), lineWidth: 1)
+                    .stroke(Color.green.opacity(0.25), lineWidth: 1)
             )
             .padding(.horizontal)
             .transition(.opacity.combined(with: .scale(scale: 0.97)))

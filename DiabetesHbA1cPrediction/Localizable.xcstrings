@@ -6531,13 +6531,13 @@
         }
       }
     },
-    "Plan a Feast Treat →" : {
+    "plan what you fancy →" : {
       "comment" : "Feast encouragement banner call-to-action button",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フィーストを計画する →"
+            "value" : "お好きなものを計画する →"
           }
         }
       }
@@ -9120,13 +9120,13 @@
         }
       }
     },
-    "What If? treat not logged in %d days." : {
-      "comment" : "Feast encouragement banner — days since last feast",
+    "Feasts without feeling guilty are part of the plan" : {
+      "comment" : "Feast encouragement banner — guilt-free invitation to enjoy a treat",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What If?のご褒美を%d日間記録していません。"
+            "value" : "罪悪感なくごちそうを楽しむことも計画のうちです"
           }
         }
       }
