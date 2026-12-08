@@ -233,7 +233,9 @@ struct GlucoseLogView: View {
                     .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
 
                     Button(action: { showMeterConnect = true }) {
-                        BGMToolbarLabel()
+                        BluetoothRune()
+                            .stroke(Color.indigo, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
+                            .frame(width: 13, height: 20)
                             .accessibilityLabel("Connect Bluetooth glucometer")
                     }
 
@@ -330,7 +332,9 @@ struct GlucoseLogView: View {
                         .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
 
                         Button(action: { showMeterConnect = true }) {
-                            BGMToolbarLabel()
+                            BluetoothRune()
+                                .stroke(Color.indigo, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
+                                .frame(width: 13, height: 20)
                                 .accessibilityLabel("Connect Bluetooth glucometer")
                         }
 
