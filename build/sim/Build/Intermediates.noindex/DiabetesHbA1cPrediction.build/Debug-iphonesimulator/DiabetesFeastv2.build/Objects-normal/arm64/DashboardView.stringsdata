@@ -1,0 +1,512 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/DashboardView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dashboard",
+        "location": {
+          "startingColumn": 60,
+          "startingLine": 317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dashboard",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 207
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap the value to recalculate · GMI is an FDA-recognized and endorsed glucose-based indicator, not a laboratory HbA1c result.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 801
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough recent readings to calculate GMI",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 808
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap to recalculate GMI",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 791
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose Management Indicator",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 767
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough recent readings to calculate GMI",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 830
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld day%@ to your first GMI",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 842
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your GMI estimate needs at least %lld glucose readings over %lld days. Keep logging daily and your first estimate will appear here automatically.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 846
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld of %lld days",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 854
+        }
+      },
+      {
+        "comment": "",
+        "key": "No lab results in the last %lld days",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 929
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap to view and manage lab results",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 940
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap to view and manage lab results",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 962
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose Management Indicator: %@ %@, based on %lld readings over the last %lld days.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 890
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough glucose data yet to compute Glucose Management Indicator.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 895
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough recent data. Last GMI was %@ %@, calculated %lld days ago.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 893
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lab HbA1c",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 923
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ – %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 956
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1012
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1042
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exercise (week)",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1037
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meals History",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1065
+        }
+      },
+      {
+        "comment": "",
+        "key": "User",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1088
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dismiss",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 1214
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan a Feast Treat →",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1195
+        }
+      },
+      {
+        "comment": "",
+        "key": "Actions",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 1244
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log what you just ate",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1267
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log what you just ate",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1286
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Meal",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 1259
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Meal",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 1278
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan Feast Treat",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan Feast Treat",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1336
+        }
+      },
+      {
+        "comment": "",
+        "key": "What if?",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 1309
+        }
+      },
+      {
+        "comment": "",
+        "key": "What if?",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 1328
+        }
+      },
+      {
+        "comment": "",
+        "key": "Actions",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 1418
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Meal",
+        "location": {
+          "startingColumn": 101,
+          "startingLine": 1425
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log what you just ate",
+        "location": {
+          "startingColumn": 123,
+          "startingLine": 1425
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 91,
+          "startingLine": 1431
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exercise (week)",
+        "location": {
+          "startingColumn": 94,
+          "startingLine": 1436
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 123,
+          "startingLine": 1436
+        }
+      },
+      {
+        "comment": "",
+        "key": "What if?",
+        "location": {
+          "startingColumn": 100,
+          "startingLine": 1441
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan Feast Treat",
+        "location": {
+          "startingColumn": 122,
+          "startingLine": 1441
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meals History",
+        "location": {
+          "startingColumn": 95,
+          "startingLine": 1447
+        }
+      },
+      {
+        "comment": "",
+        "key": "User",
+        "location": {
+          "startingColumn": 95,
+          "startingLine": 1452
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pattern noticed: early morning glucose readings are consistently higher than overnight readings with no meals logged. Tap for more information.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1505
+        }
+      },
+      {
+        "comment": "",
+        "key": "This is sometimes called the \"dawn effect\" — a natural rise in glucose driven by hormones in the early morning. It is common in people with diabetes and does not necessarily indicate a problem. Your GMI value includes these readings as part of its standard calculation.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1492
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pattern noticed: glucose readings between 4–8 AM have been consistently higher than overnight, with no meals logged beforehand.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1478
+        }
+      },
+      {
+        "comment": "",
+        "key": "Warning: No glucose data received in the last 30 minutes. Check your CGM Bluetooth connection.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1526
+        }
+      },
+      {
+        "comment": "",
+        "key": "No glucose data received in the last 30 minutes. Check your CGM Bluetooth connection and bridge app (e.g. Zukka).",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 1518
+        }
+      },
+      {
+        "comment": "",
+        "key": "No CGM readings in the last 30 minutes. Check your Bluetooth connection and bridge app.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1571
+        }
+      },
+      {
+        "comment": "",
+        "key": "No CGM readings in 30+ min. Check your Bluetooth and bridge app (e.g. Zukka).",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 1550
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dismiss CGM connection warning",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 1562
+        }
+      },
+      {
+        "comment": "",
+        "key": "Diabetes Feast is a wellness app. Estimates shown are for personal tracking only — not medical diagnoses or treatment advice.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 1584
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lab HbA1c Results",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1645
+        }
+      },
+      {
+        "comment": "",
+        "key": "No lab results to display.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1610
+        }
+      },
+      {
+        "comment": "",
+        "key": "Swipe left on a result to delete it. This cannot be undone.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1640
+        }
+      },
+      {
+        "comment": "",
+        "key": "Done",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1649
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld of %lld meals in the last 14 days had a post-meal exercise session. %lld within 90 minutes, %lld between 90 and 180 minutes. %lld total minutes across %lld sessions.",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 1877
+        }
+      },
+      {
+        "comment": "",
+        "key": "had a post-meal exercise session logged",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1846
+        }
+      },
+      {
+        "comment": "",
+        "key": "14-Day Activity Snapshot",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1822
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld件",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1833
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1837
+        }
+      }
+    ]
+  },
+  "version": 1
+}

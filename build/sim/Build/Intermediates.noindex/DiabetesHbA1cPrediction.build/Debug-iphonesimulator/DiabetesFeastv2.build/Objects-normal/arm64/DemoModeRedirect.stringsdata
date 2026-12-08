@@ -1,0 +1,40 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/DemoModeRedirect.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "You're in Demo Mode",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 47
+        }
+      },
+      {
+        "comment": "",
+        "key": "Clear Demo Data",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not Now",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Clear the demo data first to start logging your own readings.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 53
+        }
+      }
+    ]
+  },
+  "version": 1
+}

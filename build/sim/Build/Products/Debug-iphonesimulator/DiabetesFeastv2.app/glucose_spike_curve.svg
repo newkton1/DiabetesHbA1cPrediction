@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Glucose spike curve v4 — standalone layer for Icon Composer
+  1024 × 1024 pt canvas, transparent background
+
+  Entirely smooth path — no sharp corners anywhere.
+
+  Feet are smooth J-hooks that sweep outward:
+    LEFT foot:  starts at (140,760) going RIGHT, curves up-right, arrives
+                at (272,623) going straight UP — matching the left droplet
+                bezier's start tangent perfectly (C1 continuity).
+    RIGHT foot: departs (752,623) going straight DOWN — matching the right
+                droplet bezier's end tangent — then curves down-right,
+                ending at (860,760) going RIGHT.
+
+  Droplet bezier sides: exact same control points as the droplet path.
+  No peak dot.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="spikeGrad" gradientUnits="userSpaceOnUse"
+                    x1="512" y1="760" x2="512" y2="161">
+      <stop offset="0.00" stop-color="#34C759"/>
+      <stop offset="0.50" stop-color="#FF9500"/>
+      <stop offset="0.80" stop-color="#FF3B30"/>
+      <stop offset="1.00" stop-color="#FF2D20"/>
+    </linearGradient>
+  </defs>
+
+  <!--
+    Full path (left-to-right):
+      M 140 760                            left foot outer tip
+      C 200 760, 272 710, 272 623          smooth J-hook sweep up to left droplet bezier start
+                                           (tangent at end = straight up → C1 continuous)
+      C 272 431, 440 261, 512 161          exact LEFT droplet edge → tip
+      C 584 261, 752 431, 752 623          exact RIGHT droplet edge → bottom
+      C 752 710, 820 760, 860 760          smooth J-hook sweep down-right to right foot tip
+                                           (tangent at start = straight down → C1 continuous)
+  -->
+  <path
+    d="M 140 760
+       C 200 760, 272 710, 272 623
+       C 272 431, 440 261, 512 161
+       C 584 261, 752 431, 752 623
+       C 752 710, 820 760, 860 760"
+    fill="none"
+    stroke="url(#spikeGrad)"
+    stroke-width="28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+</svg>

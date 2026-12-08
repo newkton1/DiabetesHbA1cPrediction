@@ -1,0 +1,136 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FingerstickImportView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Turn off Fingerstick → Apple Health?",
+        "location": {
+          "startingColumn": 13,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove previously imported readings from Apple Health?",
+        "location": {
+          "startingColumn": 13,
+          "startingLine": 287
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fingerstick → Apple Health",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 220
+        }
+      },
+      {
+        "comment": "",
+        "key": "Import from JSON Export…",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Turn Off",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 277
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 281
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your consent will be cleared. The next time you enable this, you will need to agree again.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 283
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from Apple Health",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 291
+        }
+      },
+      {
+        "comment": "",
+        "key": "Keep in Apple Health",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 296
+        }
+      },
+      {
+        "comment": "",
+        "key": "Diabetes Feast can remove the fingerstick readings it previously wrote to Apple Health. Readings added by other apps are not affected.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 298
+        }
+      },
+      {
+        "comment": "",
+        "key": "Write Fingerstick Readings to Apple Health",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 367
+        }
+      },
+      {
+        "comment": "",
+        "key": "This feature will write your manually entered fingerstick blood glucose readings to Apple Health.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 371
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health's permission screen will appear next. You can revoke this feature at any time in Settings.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 390
+        }
+      },
+      {
+        "comment": "",
+        "key": "**This is the only data Diabetes Feast ever writes to Apple Health.** All other app data remains stored exclusively on your iPhone.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 382
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enable",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 405
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 417
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,1048 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/GlucoseLogView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Finger\nStick",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 12
+        }
+      },
+      {
+        "comment": "",
+        "key": "CGM",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 14
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hospital Lab Test",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 16
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stable",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 27
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rising",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "Falling",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 31
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rising Rapidly",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Falling Rapidly",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 194
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync Status",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 249
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 254
+        }
+      },
+      {
+        "comment": "",
+        "key": "HealthKit Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 259
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync Status",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 347
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 352
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your trend history will appear here",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1242
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log blood glucose readings over a few days — by CGM or finger-stick — and you'll start to see patterns in how your levels respond to meals and activity.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 1243
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log glucose reading",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1249
+        }
+      },
+      {
+        "comment": "",
+        "key": "Syncing with Apple Health",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Health data synced successfully",
+        "location": {
+          "startingColumn": 97,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync from Apple Health",
+        "location": {
+          "startingColumn": 133,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 208
+        }
+      },
+      {
+        "comment": "",
+        "key": "CGM setup",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add glucose reading",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 238
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 250
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 255
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 260
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Syncing with Apple Health",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 311
+        }
+      },
+      {
+        "comment": "",
+        "key": "Health data synced successfully",
+        "location": {
+          "startingColumn": 101,
+          "startingLine": 311
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync from Apple Health",
+        "location": {
+          "startingColumn": 137,
+          "startingLine": 311
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 300
+        }
+      },
+      {
+        "comment": "",
+        "key": "CGM setup",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add glucose reading",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 330
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 348
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 353
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap a highlighted point to see meal and exercise details",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 649
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 606
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 606
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose chart showing last %lld days with %lld highlighted points. Use Next Hotspot and Previous Hotspot actions to navigate.",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 612
+        }
+      },
+      {
+        "comment": "",
+        "key": "Next hotspot",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 613
+        }
+      },
+      {
+        "comment": "",
+        "key": "Previous hotspot",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 616
+        }
+      },
+      {
+        "comment": "",
+        "key": "Window",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 464
+        }
+      },
+      {
+        "comment": "",
+        "key": "Now",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 458
+        }
+      },
+      {
+        "comment": "",
+        "key": "1d",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 465
+        }
+      },
+      {
+        "comment": "",
+        "key": "3d",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 466
+        }
+      },
+      {
+        "comment": "",
+        "key": "7d",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 467
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hypo",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 690
+        }
+      },
+      {
+        "comment": "",
+        "key": "Normal",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 693
+        }
+      },
+      {
+        "comment": "",
+        "key": "Warning",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 696
+        }
+      },
+      {
+        "comment": "",
+        "key": "Target Min",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 700
+        }
+      },
+      {
+        "comment": "",
+        "key": "Safe Max",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 703
+        }
+      },
+      {
+        "comment": "",
+        "key": "Warning",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 706
+        }
+      },
+      {
+        "comment": "",
+        "key": "Critical",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 709
+        }
+      },
+      {
+        "comment": "",
+        "key": "Selected",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 807
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tapped",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 812
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 565
+        }
+      },
+      {
+        "comment": "",
+        "key": "Next hotspot",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 961
+        }
+      },
+      {
+        "comment": "",
+        "key": "Previous hotspot",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 964
+        }
+      },
+      {
+        "comment": "",
+        "key": "Try last 7 days",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 661
+        }
+      },
+      {
+        "comment": "",
+        "key": "T",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 724
+        }
+      },
+      {
+        "comment": "",
+        "key": "L",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 724
+        }
+      },
+      {
+        "comment": "",
+        "key": "T",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 738
+        }
+      },
+      {
+        "comment": "",
+        "key": "L",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 738
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 741
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 770
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 771
+        }
+      },
+      {
+        "comment": "",
+        "key": "Segment",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 772
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 783
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 784
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 795
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 796
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@: %@ at %@",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 831
+        }
+      },
+      {
+        "comment": "",
+        "key": "Above 170 mg/dL threshold",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 869
+        }
+      },
+      {
+        "comment": "",
+        "key": "Returning to baseline",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 873
+        }
+      },
+      {
+        "comment": "",
+        "key": "No meal logged",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 882
+        }
+      },
+      {
+        "comment": "",
+        "key": "No exercise logged",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 911
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dismiss popover",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 852
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ %lld min ago",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 890
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbs %lld g",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 898
+        }
+      },
+      {
+        "comment": "",
+        "key": "GL %lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 900
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld kcal",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 933
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ over ~%lld weeks",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1031
+        }
+      },
+      {
+        "comment": "",
+        "key": "Current: %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1035
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weight trend: %@",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 1201
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weight\ntrend",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1129
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 1141
+        }
+      },
+      {
+        "comment": "",
+        "key": "Trend",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 1142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Likely spike cause: %@, glycaemic index %lld",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 1319
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose trend: %@",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 1290
+        }
+      },
+      {
+        "comment": "",
+        "key": "GI %lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 1313
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 1354
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL (US/Japan)",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1754
+        }
+      },
+      {
+        "comment": "",
+        "key": "mmol/L (Europe/World)",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1755
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 1902
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Reading",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 1902
+        }
+      },
+      {
+        "comment": "",
+        "key": "HbA1c ",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 1867
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lab",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 1867
+        }
+      },
+      {
+        "comment": "",
+        "key": " Result",
+        "location": {
+          "startingColumn": 95,
+          "startingLine": 1867
+        }
+      },
+      {
+        "comment": "",
+        "key": "Confirm Lab Result",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 2039
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 2047
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1906
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1912
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose Value Units",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 1930
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose Value",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 1938
+        }
+      },
+      {
+        "comment": "",
+        "key": "Source",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 1947
+        }
+      },
+      {
+        "comment": "",
+        "key": "Trend",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 1955
+        }
+      },
+      {
+        "comment": "",
+        "key": "Timestamp",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 1963
+        }
+      },
+      {
+        "comment": "",
+        "key": "Unit System",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 1931
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enter value",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 1940
+        }
+      },
+      {
+        "comment": "",
+        "key": "Source",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 1948
+        }
+      },
+      {
+        "comment": "",
+        "key": "Trend",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 1956
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1964
+        }
+      },
+      {
+        "comment": "",
+        "key": "Override Unit",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 1984
+        }
+      },
+      {
+        "comment": "",
+        "key": "Unit System",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1976
+        }
+      },
+      {
+        "comment": "",
+        "key": "Auto (%@)",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1985
+        }
+      },
+      {
+        "comment": "",
+        "key": "HbA1c Units",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1991
+        }
+      },
+      {
+        "comment": "",
+        "key": "Auto-detected from your region (%@). Override if your lab report uses a different standard.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1993
+        }
+      },
+      {
+        "comment": "",
+        "key": "Value out of clinical range",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 2019
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enter lab result",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 1998
+        }
+      },
+      {
+        "comment": "",
+        "key": "Confirm lab result entry",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 2009
+        }
+      },
+      {
+        "comment": "",
+        "key": "HbA1c",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 2025
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lab",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 2026
+        }
+      },
+      {
+        "comment": "",
+        "key": "Result",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 2028
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enter test date",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 2033
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lab",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 2036
+        }
+      },
+      {
+        "comment": "",
+        "key": " Test Date",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 2036
+        }
+      },
+      {
+        "comment": "",
+        "key": "Yes, it's a lab result",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 2040
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 2043
+        }
+      },
+      {
+        "comment": "",
+        "key": "Is this HbA1c value from a lab blood test? Do NOT enter CGM estimate — this app's estimates require actual lab results.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 2045
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 2048
+        }
+      }
+    ]
+  },
+  "version": 1
+}

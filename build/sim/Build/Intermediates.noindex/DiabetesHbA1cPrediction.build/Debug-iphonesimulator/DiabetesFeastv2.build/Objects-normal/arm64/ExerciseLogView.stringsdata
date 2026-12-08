@@ -1,0 +1,656 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseLogView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Exercise Log",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 71,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync Status",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete Exercise",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 91
+        }
+      },
+      {
+        "comment": "",
+        "key": "HealthKit Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 101
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add exercise session",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 74
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Are you sure you want to delete this exercise session?",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 89
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 92
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 97
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Full Exercise Log",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 153
+        }
+      },
+      {
+        "comment": "",
+        "key": "Last 7 Days Summary",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Syncing with Apple Health",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 307
+        }
+      },
+      {
+        "comment": "",
+        "key": "Health data synced",
+        "location": {
+          "startingColumn": 85,
+          "startingLine": 307
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync from Apple Health",
+        "location": {
+          "startingColumn": 108,
+          "startingLine": 307
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 170
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 177
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exercise Log",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 192
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add exercise session",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 205
+        }
+      },
+      {
+        "comment": "",
+        "key": "Full Exercise Log",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 248
+        }
+      },
+      {
+        "comment": "",
+        "key": "Last 7 Days Summary",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 217
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync Health",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sync Health",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 296
+        }
+      },
+      {
+        "comment": "",
+        "key": "No Exercise Sessions",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add your first workout or sync from Health",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 320
+        }
+      },
+      {
+        "comment": "",
+        "key": "Last 7 Days Summary",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 494
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 503
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minutes",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 507
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energy",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 517
+        }
+      },
+      {
+        "comment": "",
+        "key": "Calories",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 521
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sessions",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 531
+        }
+      },
+      {
+        "comment": "",
+        "key": "Count",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 535
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 538
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minutes",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 554
+        }
+      },
+      {
+        "comment": "",
+        "key": "Calories",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 569
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sessions",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 584
+        }
+      },
+      {
+        "comment": "",
+        "key": "Time",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 632
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minutes",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 636
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energy",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 646
+        }
+      },
+      {
+        "comment": "",
+        "key": "Calories",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 650
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sessions",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 660
+        }
+      },
+      {
+        "comment": "",
+        "key": "Count",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 664
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 667
+        }
+      },
+      {
+        "comment": "",
+        "key": " %@",
+        "location": {
+          "startingColumn": 81,
+          "startingLine": 741
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 782
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity: %lld out of 10",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 779
+        }
+      },
+      {
+        "comment": "",
+        "key": " %@",
+        "location": {
+          "startingColumn": 77,
+          "startingLine": 805
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 829
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity: %lld out of 10",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 842
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 1029
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Exercise Session",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 1029
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 1045
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Exercise Session",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 935
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exercise Type",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 941
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start Time",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 954
+        }
+      },
+      {
+        "comment": "",
+        "key": "Duration",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 958
+        }
+      },
+      {
+        "comment": "",
+        "key": "Distance",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 982
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity (1-10)",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 996
+        }
+      },
+      {
+        "comment": "",
+        "key": "Calories Burned",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 1007
+        }
+      },
+      {
+        "comment": "",
+        "key": "Notes",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 1023
+        }
+      },
+      {
+        "comment": "",
+        "key": "Type",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 942
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date & Time",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 955
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld hr",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 964
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld hr %lld min",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 968
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 973
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intensity %lld of 10 (from pace)",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 991
+        }
+      },
+      {
+        "comment": "",
+        "key": "Distance in kilometres",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 985
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1000
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exercise intensity, 1 to 10",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 999
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld cal",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 1011
+        }
+      },
+      {
+        "comment": "",
+        "key": "Use Estimated Value",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1008
+        }
+      },
+      {
+        "comment": "",
+        "key": "cal",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 1017
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enter value",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 1015
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1033
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 1039
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 1046
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,424 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/MealBuilderView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 58
+        }
+      },
+      {
+        "comment": "",
+        "key": "Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 111
+        }
+      },
+      {
+        "comment": "",
+        "key": "Loading…",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "Done",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 87
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 112
+        }
+      },
+      {
+        "comment": "",
+        "key": "Note: High carb impact. View exercise options based on your activity history.",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 137
+        }
+      },
+      {
+        "comment": "",
+        "key": "Warning: Elevated blood glucose. Adding this food significantly increases glucose impact.",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 159
+        }
+      },
+      {
+        "comment": "",
+        "key": "High Carb Impact",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 122
+        }
+      },
+      {
+        "comment": "",
+        "key": "This wellness feature shows exercise options based on your activity history. These are for personal tracking only — not medical diagnoses or treatment advice.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "Elevated Blood Glucose",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Adding this food significantly increases the meal's estimated glucose impact. Some people choose to pair high-GI foods with lower-GI options.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Feast Saved",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 211
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meal Saved",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 211
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log glucose readings over the next 2 hours to build your historical pattern for similar meals.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 244
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carb impact",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 236
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld (%@)",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 239
+        }
+      },
+      {
+        "comment": "",
+        "key": "Selected Foods",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 309
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nutrition Summary",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 327
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nutrition Summary",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 344
+        }
+      },
+      {
+        "comment": "",
+        "key": "Treat Name (optional)",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 274
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meal Name (optional)",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 274
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search & Add Foods",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 290
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 294
+        }
+      },
+      {
+        "comment": "",
+        "key": "How long ago did you eat this meal?",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 371
+        }
+      },
+      {
+        "comment": "",
+        "key": "%.1f h",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 375
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hours since last meal",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 379
+        }
+      },
+      {
+        "comment": "",
+        "key": "Now",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 395
+        }
+      },
+      {
+        "comment": "",
+        "key": "1 h",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 396
+        }
+      },
+      {
+        "comment": "",
+        "key": "2 h",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 397
+        }
+      },
+      {
+        "comment": "",
+        "key": "3 h",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 398
+        }
+      },
+      {
+        "comment": "",
+        "key": "24 h",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 399
+        }
+      },
+      {
+        "comment": "",
+        "key": "48 h",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 400
+        }
+      },
+      {
+        "comment": "",
+        "key": "When do you plan to eat this meal?",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 407
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date & Time",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 411
+        }
+      },
+      {
+        "comment": "",
+        "key": "TOTAL CARBOHYDRATES",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 427
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 430
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add foods to see your pattern with similar meals.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 617
+        }
+      },
+      {
+        "comment": "",
+        "key": "Looking for similar meals in your history…",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 627
+        }
+      },
+      {
+        "comment": "",
+        "key": "Based on",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 648
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld similar meals",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 651
+        }
+      },
+      {
+        "comment": "",
+        "key": "Typical rise after similar meals",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 662
+        }
+      },
+      {
+        "comment": "",
+        "key": "Range across meals",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 678
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your lab HbA1c in this window",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 694
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carb impact of this meal",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 709
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld (%@)",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 712
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough history yet",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 746
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carb impact of this meal",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 763
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld (%@)",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 766
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 950
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld%@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 967
+        }
+      }
+    ]
+  },
+  "version": 1
+}

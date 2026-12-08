@@ -1,0 +1,79 @@
+{
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseLogView.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseLogView.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseLogView.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseLogView.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseLogView.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseLogView.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseOffsetType.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseOffsetType.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseOffsetType.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseOffsetType.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseOffsetType.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseOffsetType.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseReminderManager.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseReminderManager.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseReminderManager.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseReminderManager.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseReminderManager.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseReminderManager.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseSessionEntity+CoreDataClass.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataClass.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataClass.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataClass.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataClass.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataClass.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/ExerciseSessionEntity+CoreDataProperties.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataProperties.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataProperties.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataProperties.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataProperties.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/ExerciseSessionEntity+CoreDataProperties.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FeastModeBannerView.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FeastModeBannerView.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FeastModeBannerView.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FeastModeBannerView.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FeastModeBannerView.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FeastModeBannerView.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FingerstickImportView.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FingerstickImportView.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FingerstickImportView.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FingerstickImportView.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FingerstickImportView.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FingerstickImportView.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FoodAPIService.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodAPIService.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodAPIService.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodAPIService.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodAPIService.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodAPIService.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FoodDatabase.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodDatabase.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodDatabase.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodDatabase.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodDatabase.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodDatabase.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/FoodSearchView.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodSearchView.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodSearchView.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodSearchView.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodSearchView.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/FoodSearchView.swiftdeps"
+  },
+  "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/GettingStartedChecklistView.swift" : {
+    "const-values" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/GettingStartedChecklistView.swiftconstvalues",
+    "dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/GettingStartedChecklistView.d",
+    "diagnostics" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/GettingStartedChecklistView.dia",
+    "object" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/GettingStartedChecklistView.o",
+    "swift-dependencies" : "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/build/sim/Build/Intermediates.noindex/DiabetesHbA1cPrediction.build/Debug-iphonesimulator/DiabetesFeastv2.build/Objects-normal/arm64/GettingStartedChecklistView.swiftdeps"
+  }
+}

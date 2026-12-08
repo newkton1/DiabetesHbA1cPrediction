@@ -674,10 +674,18 @@ class HealthKitManager: ObservableObject {
                 let region = Locale.current.region?.identifier ?? ""
                 let isMgdlRegion = (region == "US" || region == "JP")
 
+                // Read each sample directly in the unit we actually display. For mg/dL
+                // regions this makes a meter's whole-number value round-trip exactly
+                // (149 → 149). Previously we read mmol/L and multiplied by 18.0, which was
+                // both the wrong factor (should be ~18.0156) and lossy, turning a true
+                // 149 mg/dL into 148.87 → 148 on the chart.
+                let mgdlUnit = HKUnit(from: "mg/dL")
+                let mmolUnit = HKUnit.moleUnit(with: .milli, molarMass: HKUnitMolarMassBloodGlucose).unitDivided(by: HKUnit.liter())
+
                 let allReadings = samples.map { sample in
-                    let mmolL = sample.quantity.doubleValue(for: HKUnit.moleUnit(with: .milli, molarMass: HKUnitMolarMassBloodGlucose).unitDivided(by: HKUnit.liter()))
-                    // Store in locale-appropriate unit: mg/dL for US/Japan, mmol/L elsewhere
-                    let displayValue = isMgdlRegion ? mmolL * 18.0 : mmolL
+                    let displayValue = isMgdlRegion
+                        ? sample.quantity.doubleValue(for: mgdlUnit)
+                        : sample.quantity.doubleValue(for: mmolUnit)
                     return (date: sample.startDate, value: displayValue)
                 }
 

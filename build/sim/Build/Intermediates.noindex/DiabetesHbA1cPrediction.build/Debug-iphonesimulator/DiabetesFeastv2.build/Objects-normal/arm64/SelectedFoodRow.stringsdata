@@ -1,0 +1,24 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/SelectedFoodRow.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 105
+        }
+      }
+    ]
+  },
+  "version": 1
+}

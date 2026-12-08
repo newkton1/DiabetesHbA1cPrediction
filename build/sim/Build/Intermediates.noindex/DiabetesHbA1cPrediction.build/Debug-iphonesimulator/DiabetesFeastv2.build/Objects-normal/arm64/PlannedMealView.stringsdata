@@ -1,0 +1,320 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/PlannedMealView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Build your feast treat and review your glucose and GMI trends from previous meals with similar GI, ",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 34
+        }
+      },
+      {
+        "comment": "",
+        "key": "as well as how to offset it",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": ", before taking a single bite.",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "What If?",
+        "location": {
+          "startingColumn": 60,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "What If?",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 54
+        }
+      },
+      {
+        "comment": "",
+        "key": "Back to dashboard",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Before You Eat",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "What you'll see",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Personalised exercise offset",
+        "location": {
+          "startingColumn": 104,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minutes & distance for your chosen activity",
+        "location": {
+          "startingColumn": 144,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose 60–120 min after eating & offset effect",
+        "location": {
+          "startingColumn": 102,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "How your glucose responded last time, and the estimated effect of your activity",
+        "location": {
+          "startingColumn": 163,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "Most recent similar meal",
+        "location": {
+          "startingColumn": 102,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "The past meal your pattern is based on",
+        "location": {
+          "startingColumn": 144,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "14-day GMI trend",
+        "location": {
+          "startingColumn": 102,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Review your 14-day GMI trend alongside similar past meals",
+        "location": {
+          "startingColumn": 144,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Feast frequency is high",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 92
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ feast in the last 7 days",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "You have logged %lld feasts in the last 7 days. Please consult your healthcare provider before planning another feast.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 98
+        }
+      },
+      {
+        "comment": "",
+        "key": "You can review how past feasts appeared in your trends.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 99
+        }
+      },
+      {
+        "comment": "",
+        "key": "Continue to Plan Feast Treat",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan Feast Treat",
+        "location": {
+          "startingColumn": 86,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "Back to dashboard",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 150
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "You have already logged %lld feast meals in the last 7 days.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 241
+        }
+      },
+      {
+        "comment": "",
+        "key": "Acknowledgement checkbox",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 287
+        }
+      },
+      {
+        "comment": "",
+        "key": "Checked",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Unchecked",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Double-tap to toggle",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 289
+        }
+      },
+      {
+        "comment": "",
+        "key": "High Feast Frequency",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 233
+        }
+      },
+      {
+        "comment": "",
+        "key": "Frequent high-glycaemic meals can significantly affect blood glucose control in people with Type 2 diabetes.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 247
+        }
+      },
+      {
+        "comment": "",
+        "key": "Diabetes Feast is a personal wellness journal, not a medical device. It cannot assess whether planning another feast meal is appropriate for your individual condition, medication, or clinical circumstances.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Please consult your healthcare provider before planning this meal.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 263
+        }
+      },
+      {
+        "comment": "",
+        "key": "I understand that Diabetes Feast is not medical advice and I will consult my healthcare provider before planning this feast meal.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 280
+        }
+      },
+      {
+        "comment": "",
+        "key": "Continue Anyway",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 297
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 309
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 326
+        }
+      }
+    ]
+  },
+  "version": 1
+}

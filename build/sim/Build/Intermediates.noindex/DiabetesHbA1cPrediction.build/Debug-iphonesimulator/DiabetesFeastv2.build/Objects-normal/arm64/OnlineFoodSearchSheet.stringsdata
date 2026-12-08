@@ -1,0 +1,224 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/OnlineFoodSearchSheet.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Online Search",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "Close",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 57
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search Online?",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "\"%@\" wasn't found in your local database.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "We can look it up in the USDA nutrition database.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 86
+        }
+      },
+      {
+        "comment": "",
+        "key": "No thanks",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search Online",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 97
+        }
+      },
+      {
+        "comment": "",
+        "key": "Searching for \"%@\"...",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Found %lld match%@ for \"%@\"",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Data: USDA FoodData Central",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 155
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search Failed",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 172
+        }
+      },
+      {
+        "comment": "",
+        "key": "Try Again",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 181
+        }
+      },
+      {
+        "comment": "",
+        "key": "No Matches Found",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 201
+        }
+      },
+      {
+        "comment": "",
+        "key": "The USDA database didn't have results for \"%@\". Try a more specific name like \"chicken pad thai\" instead of just \"pad thai\".",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 204
+        }
+      },
+      {
+        "comment": "",
+        "key": "Close",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 210
+        }
+      },
+      {
+        "comment": "",
+        "key": "Added",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 300
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ %@ · %lld cal",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 277
+        }
+      },
+      {
+        "comment": "",
+        "key": "C: ",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 327
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 328
+        }
+      },
+      {
+        "comment": "",
+        "key": "  P: ",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 329
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 330
+        }
+      },
+      {
+        "comment": "",
+        "key": "  F: ",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 331
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 332
+        }
+      },
+      {
+        "comment": "",
+        "key": "  Fib: ",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 333
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 334
+        }
+      },
+      {
+        "comment": "",
+        "key": "GI: %lld",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 287
+        }
+      },
+      {
+        "comment": "",
+        "key": "+ Add",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 307
+        }
+      }
+    ]
+  },
+  "version": 1
+}

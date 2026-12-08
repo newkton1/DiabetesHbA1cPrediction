@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>12</integer>
+	<key>logs</key>
+	<dict>
+		<key>B5EFD205-EC7F-4388-82AD-2031C3C8311D</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>B5EFD205-EC7F-4388-82AD-2031C3C8311D.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>DiabetesHbA1cPrediction project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>DiabetesFeastv2</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project DiabetesHbA1cPrediction with scheme DiabetesFeastv2 and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>818400692.25524402</real>
+			<key>timeStoppedRecording</key>
+			<real>818400746.38512194</real>
+			<key>title</key>
+			<string>Building project DiabetesHbA1cPrediction with scheme DiabetesFeastv2 and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>B5EFD205-EC7F-4388-82AD-2031C3C8311D</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

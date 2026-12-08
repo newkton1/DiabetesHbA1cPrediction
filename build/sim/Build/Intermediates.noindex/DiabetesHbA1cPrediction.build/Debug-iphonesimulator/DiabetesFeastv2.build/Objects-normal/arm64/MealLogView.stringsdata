@@ -1,0 +1,520 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/MealLogView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Meals History",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 122
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 222
+        }
+      },
+      {
+        "comment": "",
+        "key": "See how meals have affected your glucose",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 234
+        }
+      },
+      {
+        "comment": "",
+        "key": "Once you've logged meals alongside glucose readings, Diabetes Feast will show you which foods raised your levels — and by how much. Start by logging a meal and checking your glucose before and after eating.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 235
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meals History",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 207
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 223
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 328
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbs",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 338
+        }
+      },
+      {
+        "comment": "",
+        "key": "Proteins",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 340
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fiber",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 344
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fats",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 346
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbs",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 353
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fiber",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 354
+        }
+      },
+      {
+        "comment": "",
+        "key": "Protein",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 355
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fat",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 356
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@%@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 376
+        }
+      },
+      {
+        "comment": "",
+        "key": "Collapse food items",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 543
+        }
+      },
+      {
+        "comment": "",
+        "key": "Expand food items",
+        "location": {
+          "startingColumn": 86,
+          "startingLine": 543
+        }
+      },
+      {
+        "comment": "",
+        "key": "Planned: %@ at %@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 531
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbs",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 554
+        }
+      },
+      {
+        "comment": "",
+        "key": "Proteins",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 556
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fiber",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 560
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fats",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 562
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbs",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 569
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fiber",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 570
+        }
+      },
+      {
+        "comment": "",
+        "key": "Protein",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 571
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fat",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 572
+        }
+      },
+      {
+        "comment": "",
+        "key": "Food Items:",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 583
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 599
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from My Menu",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 611
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add to My Menu",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 629
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 653
+        }
+      },
+      {
+        "comment": "",
+        "key": "•",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 671
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld g",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 677
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Meal",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 797
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 838
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meal Details",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 711
+        }
+      },
+      {
+        "comment": "",
+        "key": "Food Search",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 716
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nutrition",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 735
+        }
+      },
+      {
+        "comment": "",
+        "key": "Serving Size",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 773
+        }
+      },
+      {
+        "comment": "",
+        "key": "When",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 789
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meal name (e.g., Breakfast)",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 712
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search Food Database",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 718
+        }
+      },
+      {
+        "comment": "",
+        "key": "Selected: %@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 723
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld %@ • %lld cal",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 726
+        }
+      },
+      {
+        "comment": "",
+        "key": "Carbohydrates (g)",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 737
+        }
+      },
+      {
+        "comment": "",
+        "key": "0",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 738
+        }
+      },
+      {
+        "comment": "",
+        "key": "Calories",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 744
+        }
+      },
+      {
+        "comment": "",
+        "key": "0",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 745
+        }
+      },
+      {
+        "comment": "",
+        "key": "Protein (g)",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 751
+        }
+      },
+      {
+        "comment": "",
+        "key": "0",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 752
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fat (g)",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 758
+        }
+      },
+      {
+        "comment": "",
+        "key": "0",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 759
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fiber (g)",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 765
+        }
+      },
+      {
+        "comment": "",
+        "key": "0",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 766
+        }
+      },
+      {
+        "comment": "",
+        "key": "Multiplier",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 775
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lldx",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 782
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date & Time",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 791
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 801
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 807
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 839
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -30,6 +30,7 @@
 import Foundation
 import Combine
 import CoreBluetooth
+import CoreData
 import HealthKit
 import os
 
@@ -82,6 +83,9 @@ final class GlucoseCollector: NSObject, ObservableObject {
 
     /// A pending direct-reconnect; after a timeout we also start a scan as a fallback.
     private var connectTimeoutTask: Task<Void, Never>?
+
+    /// Debounced import of just-written readings into Core Data (see scheduleAppSync).
+    private var appSyncTask: Task<Void, Never>?
 
     private let healthStore = HKHealthStore()
     private let log = Logger(subsystem: "com.diabetesfeastjp.DiabetesFeast",
@@ -502,10 +506,18 @@ extension GlucoseCollector {
         // with a sync identifier that matches an existing one, HealthKit keeps a single
         // sample (the higher sync version) instead of creating a duplicate. We always
         // pull ALL records from the meter, so this is what prevents duplicates.
+        //
+        // The sync VERSION must strictly increase for a re-save to be honoured. With a
+        // constant version, HealthKit remembers a sync identifier even after its sample
+        // is deleted, so re-importing the same reading (e.g. after the user deletes it to
+        // re-test) is silently dropped. A monotonic, wall-clock-derived version means every
+        // save wins: duplicates still collapse to one sample (same identifier replaces in
+        // place), but a deleted-then-reimported reading reappears.
         let meterID = meter?.identifier.uuidString ?? "accuchek-guide-me"
+        let syncVersion = Int(Date().timeIntervalSince1970)
         let metadata: [String: Any] = [
             HKMetadataKeySyncIdentifier: "\(meterID)-seq\(reading.sequence)",
-            HKMetadataKeySyncVersion: 1
+            HKMetadataKeySyncVersion: syncVersion
         ]
         let sample = HKQuantitySample(type: type, quantity: quantity,
                                       start: reading.date, end: reading.date,
@@ -517,8 +529,40 @@ extension GlucoseCollector {
                     self.note("HealthKit save FAILED: \(error.localizedDescription)")
                 } else {
                     self.note("HealthKit saved \(Int(reading.milligramsPerDeciliter)) mg/dL ✓")
+                    // Pull the reading straight into the app's own store so the Glucose
+                    // list/chart update immediately, without the user tapping Sync.
+                    self.scheduleAppSync()
                 }
             }
         }
+    }
+
+    /// Debounced trigger to import freshly written HealthKit readings into Core Data.
+    /// A single "report all" can save several records back-to-back (seq 2, seq 3, …);
+    /// coalescing means one import runs ~1 s after the last save instead of one per reading.
+    private func scheduleAppSync() {
+        appSyncTask?.cancel()
+        appSyncTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            guard let self, !Task.isCancelled else { return }
+            await self.importHealthKitReadingsToApp()
+        }
+    }
+
+    /// Mirror what the Glucose screen's Sync button does: pull recent blood-glucose
+    /// samples from Apple Health into Core Data so any @FetchRequest-driven view
+    /// (Dashboard glucose chart/list) refreshes right away.
+    ///
+    /// The Bluetooth Meter screen only authorises HealthKit through this collector, so
+    /// `HealthKitManager.shared.isAuthorized` may still be false here — request it first,
+    /// otherwise `syncGlucoseToCorData` guards out and nothing imports.
+    private func importHealthKitReadingsToApp() async {
+        let manager = HealthKitManager.shared
+        if !manager.isAuthorized {
+            _ = await manager.requestAuthorization()
+        }
+        let context = PersistenceController.shared.container.viewContext
+        let result = await manager.syncGlucoseToCorData(context: context, days: 7)
+        note("App sync: \(result.newImported) new reading(s) imported into Diabetes Feast")
     }
 }

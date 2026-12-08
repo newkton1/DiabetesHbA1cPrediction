@@ -1,0 +1,536 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/SimilarImpactView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 166
+        }
+      },
+      {
+        "comment": "",
+        "key": "Searching your meal history…",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your Pattern with Similar Meals",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Planned Date & Time",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date and time of this treat",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date & Time",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eat Treat",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 98
+        }
+      },
+      {
+        "comment": "",
+        "key": "Planned Date & Time",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 116
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date and time of this treat",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date & Time",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eat Treat",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 150
+        }
+      },
+      {
+        "comment": "",
+        "key": "Back",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 170
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your meal history at a glance",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 189
+        }
+      },
+      {
+        "comment": "",
+        "key": "After a week of logging meals and glucose, Diabetes Feast will match new meals to similar ones you've eaten before — so you can review how your glucose responded to those past meals and use that information however you choose.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 191
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose 60–120 min after eating",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 244
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose 60–120 min after eating & offset effect",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 247
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose 60–%lld min after eating & offset effect",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 250
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough glucose readings in this window to show a chart.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 377
+        }
+      },
+      {
+        "comment": "",
+        "key": "GL: %lld · Carbs: %lld g",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 407
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose chart showing readings 60 to 120 minutes after a similar meal. Baseline: %lld mg/dL. Peak: %lld mg/dL. Maximum increase: %lld mg/dL.",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 365
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rise after a similar meal",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "+%lld mg/dL",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 222
+        }
+      },
+      {
+        "comment": "",
+        "key": "Walk start",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Walk end",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 269
+        }
+      },
+      {
+        "comment": "",
+        "key": "Min",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 313
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 314
+        }
+      },
+      {
+        "comment": "",
+        "key": "Baseline",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 321
+        }
+      },
+      {
+        "comment": "",
+        "key": "Walk %lld min",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "Min",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 283
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 284
+        }
+      },
+      {
+        "comment": "",
+        "key": "Series",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 285
+        }
+      },
+      {
+        "comment": "",
+        "key": "Min",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 294
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 295
+        }
+      },
+      {
+        "comment": "",
+        "key": "Min",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 304
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 305
+        }
+      },
+      {
+        "comment": "",
+        "key": "Series",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 306
+        }
+      },
+      {
+        "comment": "",
+        "key": "Baseline",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 325
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 339
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 351
+        }
+      },
+      {
+        "comment": "",
+        "key": "Glucose Level mg/dL",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 358
+        }
+      },
+      {
+        "comment": "",
+        "key": "With a %lld-minute walk from 90 minutes, estimated %lld mg/dL at %lld minutes.",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 366
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 200,
+          "startingLine": 366
+        }
+      },
+      {
+        "comment": "",
+        "key": "Last time",
+        "location": {
+          "startingColumn": 137,
+          "startingLine": 370
+        }
+      },
+      {
+        "comment": "",
+        "key": "With walk (estimate)",
+        "location": {
+          "startingColumn": 86,
+          "startingLine": 371
+        }
+      },
+      {
+        "comment": "",
+        "key": "Most recent similar meal",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 388
+        }
+      },
+      {
+        "comment": "",
+        "key": "...targeting halved glucose increase using your personalised exercise burn rate...",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 447
+        }
+      },
+      {
+        "comment": "",
+        "key": "Distance based on your personal pace from the last 30 days.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 491
+        }
+      },
+      {
+        "comment": "",
+        "key": "Personalised exercise offset",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 443
+        }
+      },
+      {
+        "comment": "",
+        "key": "minutes",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 458
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld+",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 455
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 455
+        }
+      },
+      {
+        "comment": "",
+        "key": "-%lld",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 480
+        }
+      },
+      {
+        "comment": "",
+        "key": "mg/dL",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 483
+        }
+      },
+      {
+        "comment": "",
+        "key": "Log more glucose readings over the next few days to see a trend chart.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 738
+        }
+      },
+      {
+        "comment": "",
+        "key": "Not enough glucose data yet to calculate GMI. Keep logging daily readings.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 742
+        }
+      },
+      {
+        "comment": "",
+        "key": "You have logged 3 or more feast treats in the last 7 days.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 762
+        }
+      },
+      {
+        "comment": "",
+        "key": "You have logged %lld feast treats in the last 7 days.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 763
+        }
+      },
+      {
+        "comment": "",
+        "key": "14-day GMI trend",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 654
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 675
+        }
+      },
+      {
+        "comment": "",
+        "key": "GMI %",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 676
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 681
+        }
+      },
+      {
+        "comment": "",
+        "key": "GMI %",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 682
+        }
+      },
+      {
+        "comment": "",
+        "key": "Current GMI",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 717
+        }
+      },
+      {
+        "comment": "",
+        "key": "Current GMI",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 729
+        }
+      },
+      {
+        "comment": "",
+        "key": "Feast treats in the last 7 days",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 752
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 756
+        }
+      }
+    ]
+  },
+  "version": 1
+}

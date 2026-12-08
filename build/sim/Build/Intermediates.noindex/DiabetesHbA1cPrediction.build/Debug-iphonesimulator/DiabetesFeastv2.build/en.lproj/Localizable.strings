@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>feast_frequency_warning_%d</key>
+	<string>This is your %d feast in the last 7 days. You can review your glucose and GMI trends from similar past meals.</string>
+</dict>
+</plist>

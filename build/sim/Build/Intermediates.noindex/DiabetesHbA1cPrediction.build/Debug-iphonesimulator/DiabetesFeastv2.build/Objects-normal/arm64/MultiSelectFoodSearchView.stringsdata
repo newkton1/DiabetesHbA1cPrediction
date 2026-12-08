@@ -1,0 +1,296 @@
+{
+  "source": "/Users/test2/NewApp/DiabetesHbA1cApp/DiabetesHbA1cPrediction/DiabetesHbA1cPrediction/MultiSelectFoodSearchView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 284
+        }
+      },
+      {
+        "comment": "",
+        "key": "Food Database Error",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 309
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search foods...",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Clear search",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 241
+        }
+      },
+      {
+        "comment": "",
+        "key": "Done adding foods",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 259
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 310
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "Done",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Treat",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 380
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Foods",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 380
+        }
+      },
+      {
+        "comment": "",
+        "key": "マイメニュー",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 413
+        }
+      },
+      {
+        "comment": "",
+        "key": "最近",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 420
+        }
+      },
+      {
+        "comment": "",
+        "key": "All",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 437
+        }
+      },
+      {
+        "comment": "",
+        "key": "My Menu",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 443
+        }
+      },
+      {
+        "comment": "",
+        "key": "Recent",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 450
+        }
+      },
+      {
+        "comment": "",
+        "key": "日本食",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 466
+        }
+      },
+      {
+        "comment": "",
+        "key": "No Meals Yet",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 542
+        }
+      },
+      {
+        "comment": "",
+        "key": "Long-press any food to add it to My Menu for quick access.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 544
+        }
+      },
+      {
+        "comment": "",
+        "key": "No Foods Found",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 560
+        }
+      },
+      {
+        "comment": "",
+        "key": "Try a different keyword, or search online",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 562
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search Online",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 568
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from My Menu",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 607
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add to My Menu",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 613
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from Recent",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 620
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap a meal to add all its foods",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 646
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add to My Menu",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 659
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete from Recent",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 664
+        }
+      },
+      {
+        "comment": "",
+        "key": "Already added",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 765
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add this meal",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 770
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eaten %lld time%@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 754
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld cal",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 744
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld item%@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 748
+        }
+      },
+      {
+        "comment": "",
+        "key": "GI: %lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 810
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld ",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 819
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add food",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 870
+        }
+      }
+    ]
+  },
+  "version": 1
+}

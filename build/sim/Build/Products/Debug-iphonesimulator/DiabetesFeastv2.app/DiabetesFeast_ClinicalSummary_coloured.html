@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes Feast — 3-Month Clinical Summary</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f3f7;color:#2c3e50}
+.page{max-width:1320px;margin:0 auto;padding:12px 16px}
+.header{background:linear-gradient(135deg,#1a5276,#2471a3);color:white;border-radius:12px;
+  padding:18px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:1.25rem;font-weight:700;letter-spacing:-.2px}
+.header .sub{font-size:.76rem;opacity:.8;margin-top:4px}
+.header .meta{font-size:.78rem;opacity:.88;line-height:1.7;text-align:right}
+.summary-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.stat{background:white;border-radius:10px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.stat .lbl{font-size:.62rem;color:#95a5a6;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.stat .val{font-size:1.5rem;font-weight:700;line-height:1}
+.stat .unt{font-size:.65rem;color:#aaa;margin-top:2px}
+.controls{background:white;border-radius:10px;padding:12px 18px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:8px}
+.controls-label{font-size:.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px}
+.trace-toggle{display:flex;gap:2px;background:#e8ecf0;border-radius:20px;padding:3px}
+.tpill{border:none;background:transparent;border-radius:16px;padding:5px 16px;
+  font-size:.73rem;font-weight:600;cursor:pointer;color:#666;transition:all .15s;letter-spacing:.3px}
+.tpill.active{background:white;color:#2c3e50;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.panel{background:white;border-radius:12px;padding:16px 18px 12px;
+  box-shadow:0 1px 5px rgba(0,0,0,.08);margin-bottom:14px}
+.panel-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.panel-title{font-size:.9rem;font-weight:700;color:#2c3e50}
+.panel-sub{font-size:.68rem;color:#999;margin-top:2px}
+.panel-stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.pstat{text-align:center}
+.pstat .pv{font-size:1.1rem;font-weight:700}
+.pstat .pu{font-size:.62rem;color:#999;text-transform:uppercase}
+.no-data{display:flex;align-items:center;justify-content:center;height:100px;
+  color:#bbb;font-size:.88rem;border:2px dashed #e0e0e0;border-radius:8px;margin:8px 0}
+.data-source{display:inline-block;font-size:.65rem;padding:2px 8px;border-radius:10px;font-weight:600;letter-spacing:.3px}
+.src-hk{background:#e8f4fd;color:#2471a3}
+.src-ll{background:#eafaf1;color:#1e8449}
+.src-gap{background:#fef9e7;color:#b7950b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.72rem;color:#555;align-items:center}
+.li{display:flex;align-items:center;gap:5px}
+.sw-line{width:22px;height:3px;border-radius:2px}
+.sw-dot{width:11px;height:11px;border-radius:50%}
+.sw-rect{width:10px;height:14px;border-radius:2px}
+#exPopover{display:none;position:fixed;z-index:9999;background:white;border-radius:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,.22);min-width:210px;max-width:270px;
+  font-size:.82rem;pointer-events:none}
+.pop-header{padding:10px 14px 8px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;color:white}
+.pop-body{padding:10px 14px 12px;line-height:2.1;color:#2c3e50}
+.footer{font-size:.65rem;color:#bbb;text-align:center;margin-top:10px;padding-bottom:8px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div>
+    <h1>&#128202; Diabetes Feast &mdash; 3-Month Clinical Summary</h1>
+    <div class="sub">Blood Glucose &middot; Meals &middot; Exercise &nbsp;|&nbsp; Aug 29 – Nov 20, 2026</div>
+  </div>
+  <div class="meta">Male · 75 yrs · Type 2 · 185 cm · 84 kg · BMI 24.5<br>Generated: November 20, 2026</div>
+</div>
+
+<div class="summary-grid">
+  <div class="stat"><div class="lbl">Mean Glucose</div><div class="val" style="color:#e67e22">137.4</div><div class="unt">mg/dL (CGM days only)</div></div>
+  <div class="stat"><div class="lbl">Time in Range</div><div class="val" style="color:#27ae60">96%</div><div class="unt">70&#8211;180 mg/dL target</div></div>
+  <div class="stat"><div class="lbl">GMI Estimate</div><div class="val" style="color:#8e44ad">6.6%</div><div class="unt">Bergenstal 2018</div></div>
+  <div class="stat"><div class="lbl">Peak Glucose</div><div class="val" style="color:#e74c3c">183</div><div class="unt">mg/dL</div></div>
+  <div class="stat"><div class="lbl">Meals Logged</div><div class="val" style="color:#16a085">42</div><div class="unt">over 3 months</div></div>
+  <div class="stat"><div class="lbl">Exercise Sessions</div><div class="val" style="color:#2980b9">141</div><div class="unt">walking &amp; activity</div></div>
+</div>
+
+<div class="controls">
+  <span class="controls-label">Glucose trace &mdash; all panels</span>
+  <div class="trace-toggle" id="globalToggle">
+    <button class="tpill active" data-mode="raw">Raw</button>
+    <button class="tpill" data-mode="trend">Trend</button>
+    <button class="tpill" data-mode="both">Both</button>
+  </div>
+</div>
+
+<div id="panelsContainer"></div>
+
+<div id="exPopover">
+  <div class="pop-header" id="popHeader"></div>
+  <div class="pop-body"  id="popBody"></div>
+</div>
+
+<div class="footer">
+  Diabetes Feast app &middot; Data sources: HealthKit, FreeStyle Libre 2, Dexcom G7, manual entry<br>
+  Not a clinical measurement &middot; For informational discussion with a healthcare provider only
+</div>
+</div>
+
+<script>
+const PANELS = [{"mealRed":[{"x":1794108199986,"name":"Lunch","y":0,"foods":"Tiramisu","calories":700,"r":19,"carbs":64},{"x":1794192302161,"name":"Lunch","y":0,"foods":"Ice Cream Cake","calories":1020,"r":19,"carbs":128}],"glucoseData":[{"x":1794272300058,"y":112},{"x":1794355237920,"y":145},{"x":1794362794086,"y":104},{"x":1794446567696,"y":137},{"x":1794451619172,"y":110},{"x":1794533643903,"y":134},{"x":1794538598329,"y":96},{"x":1794879956093,"y":157}],"mealGreen":[{"x":1794351690354,"name":"Breakfast","y":0,"foods":"Tofu (Firm)","calories":94,"r":5.5,"carbs":2},{"x":1794368480373,"name":"Lunch","y":0,"foods":"Sliced Ham","calories":100,"r":5.25,"carbs":1},{"x":1794441471625,"name":"Breakfast","y":0,"foods":"Tofu (Firm)","calories":94,"r":5.5,"carbs":2},{"x":1794526904515,"name":"Breakfast","y":0,"foods":"Bean Curd","calories":152,"r":5.95,"carbs":3.8},{"x":1794539362915,"name":"Lunch","y":0,"foods":"Bologna, Natto (Fermented Soybeans), Tofu (Firm)","calories":284,"r":7.25,"carbs":9},{"x":1794613109750,"name":"Breakfast","y":0,"foods":"Bologna, Stuffed Mushrooms","calories":300,"r":7.5,"carbs":10},{"x":1794691847398,"name":"Breakfast","y":0,"foods":"Breakfast Sausage Links, Cheese (Cheddar), Tofu (Firm)","calories":341,"r":5.8,"carbs":3.2},{"x":1794709695863,"name":"Lunch","y":0,"foods":"Pork Sausages","calories":840,"r":6.5,"carbs":6},{"x":1794733015292,"name":"Dinner","y":0,"foods":"Shepherd's Pie","calories":350,"r":12,"carbs":28},{"x":1794795594830,"name":"Lunch","y":0,"foods":"Cheese (Cheddar), Tofu (Firm)","calories":207,"r":5.6,"carbs":2.4},{"x":1794820872149,"name":"Dinner","y":0,"foods":"Massaman Curry, Shepherds Pie","calories":380,"r":11.75,"carbs":27},{"x":1794867840271,"name":"Breakfast","y":0,"foods":"Cheese (Cheddar), Tofu (Firm)","calories":245,"r":6.05,"carbs":4.2},{"x":1794876340890,"name":"Snack","y":0,"foods":"Banana","calories":105,"r":11.75,"carbs":27},{"x":1794905631722,"name":"Dinner","y":0,"foods":"Pork Stew","calories":170,"r":7.75,"carbs":11},{"x":1794953061267,"name":"Breakfast","y":0,"foods":"Kinpira (Braised Burdock Root)","calories":120,"r":10.5,"carbs":22},{"x":1794970016347,"name":"Lunch","y":0,"foods":"Pork Sausages","calories":840,"r":6.5,"carbs":6},{"x":1794994111690,"name":"Dinner","y":0,"foods":"Nagasaki Sara Udon","calories":293,"r":12.2875,"carbs":29.2},{"x":1795037339942,"name":"Breakfast","y":0,"foods":"Tofu (Firm)","calories":94,"r":5.5,"carbs":2},{"x":1795069697143,"name":"Lunch","y":0,"foods":"Kinpira (Braised Burdock Root)","calories":90,"r":9.125,"carbs":16.5},{"x":1795074276592,"name":"Dinner","y":0,"foods":"Massaman Curry","calories":380,"r":10.5,"carbs":22},{"x":1795129335054,"name":"Breakfast","y":0,"foods":"Tofu (Firm)","calories":94,"r":5.5,"carbs":2}],"mealYellow":[{"x":1794632410451,"name":"Lunch","y":0,"foods":"Broad Beans","calories":187,"r":13.25,"carbs":33},{"x":1794782967749,"name":"Breakfast","y":0,"foods":"Egg (Boiled), Sausage, White Bread","calories":596,"r":13.15,"carbs":32.6}],"stats":{"gmi":6.3,"tir":100,"meals":25,"exercise":13,"avg":124.4,"peak":157,"count":8,"low":96},"label":"Nov 7 – Nov 20, 2026","exerciseData":[{"calories":287,"duration":83,"type":"Walking","startLabel":"11/7 07:28 GMT+9","x2":1794013239325,"distance":5.6,"x1":1794004089744,"xMid":1794008664534},{"calories":254,"duration":72,"type":"Walking","startLabel":"11/8 07:23 GMT+9","x2":1794101382961,"distance":4.86,"x1":1794090210106,"xMid":1794095796533},{"calories":269,"duration":66,"type":"Walking","startLabel":"11/10 08:46 GMT+9","x2":1794271956102,"distance":5.31,"x1":1794267977470,"xMid":1794269966786},{"calories":310,"duration":86,"type":"Walking","startLabel":"11/11 09:33 GMT+9","x2":1794362352325,"distance":5.88,"x1":1794357194813,"xMid":1794359773569},{"calories":254,"duration":73,"type":"Walking","startLabel":"11/12 10:23 GMT+9","x2":1794450969458,"distance":5.03,"x1":1794446617091,"xMid":1794448793274},{"calories":246,"duration":70,"type":"Walking","startLabel":"11/13 10:39 GMT+9","x2":1794538183495,"distance":5.14,"x1":1794533953613,"xMid":1794536068554},{"calories":241,"duration":69,"type":"Walking","startLabel":"11/14 07:24 GMT+9","x2":1794612781038,"distance":5.1,"x1":1794608664535,"xMid":1794610722786},{"calories":66,"duration":37,"type":"Cycling","startLabel":"11/14 12:03 GMT+9","x2":1794627643966,"distance":4.47,"x1":1794625408428,"xMid":1794626526197},{"calories":210,"duration":67,"type":"Walking","startLabel":"11/15 07:01 GMT+9","x2":1794701345053,"distance":4.52,"x1":1794693706634,"xMid":1794697525843},{"calories":256,"duration":70,"type":"Walking","startLabel":"11/16 08:13 GMT+9","x2":1794788618362,"distance":5.33,"x1":1794784398285,"xMid":1794786508323},{"calories":244,"duration":64,"type":"Walking","startLabel":"11/17 07:24 GMT+9","x2":1794871701944,"distance":5.12,"x1":1794867870541,"xMid":1794869786242},{"calories":123,"duration":41,"type":"Walking","startLabel":"11/17 09:58 GMT+9","x2":1794879546378,"distance":2.61,"x1":1794877081986,"xMid":1794878314182},{"calories":250,"duration":68,"type":"Walking","startLabel":"11/18 08:21 GMT+9","x2":1794961728745,"distance":5.22,"x1":1794957666444,"xMid":1794959697594}],"dayTicks":[{"label":"Nov 7","ms":1793977200000},{"label":"Nov 8","ms":1794063600000},{"label":"Nov 9","ms":1794150000000},{"label":"Nov 10","ms":1794236400000},{"label":"Nov 11","ms":1794322800000},{"label":"Nov 12","ms":1794409200000},{"label":"Nov 13","ms":1794495600000},{"label":"Nov 14","ms":1794582000000},{"label":"Nov 15","ms":1794668400000},{"label":"Nov 16","ms":1794754800000},{"label":"Nov 17","ms":1794841200000},{"label":"Nov 18","ms":1794927600000},{"label":"Nov 19","ms":1795014000000},{"label":"Nov 20","ms":1795100400000}],"endMs":1795186800000,"startMs":1793977200000},{"glucoseData":[{"x":1792825800000,"y":121},{"x":1792913400000,"y":116},{"x":1792931400000,"y":134},{"x":1792933200000,"y":166},{"x":1792935000000,"y":151},{"x":1792998900000,"y":128},{"x":1793059200000,"y":147},{"x":1793066418350,"y":103},{"x":1793084400000,"y":119},{"x":1793104200000,"y":134},{"x":1793106000000,"y":166},{"x":1793107800000,"y":144},{"x":1793143800000,"y":117},{"x":1793172000000,"y":124},{"x":1793259000000,"y":117},{"x":1793277000000,"y":132},{"x":1793278800000,"y":169},{"x":1793280600000,"y":151},{"x":1793344200000,"y":122},{"x":1793430000000,"y":115},{"x":1793449800000,"y":134},{"x":1793451600000,"y":166},{"x":1793453400000,"y":144},{"x":1793517600000,"y":126},{"x":1793604600000,"y":113},{"x":1793622600000,"y":143},{"x":1793624400000,"y":176},{"x":1793626200000,"y":162},{"x":1793753100000,"y":118},{"x":1793757600000,"y":183},{"x":1793759400000,"y":168},{"x":1793761200000,"y":145},{"x":1793856600000,"y":181},{"x":1793862897303,"y":100},{"x":1793916231078,"y":137},{"x":1793924109215,"y":105}],"label":"Oct 24 – Nov 6, 2026","mealRed":[{"name":"Snack","calories":900,"y":0,"foods":"Ice Cream Sundae","carbs":116,"r":19,"x":1793754000000}],"mealYellow":[{"name":"Late Night Snack","calories":175,"y":0,"foods":"Pancakes, Plain","carbs":36,"r":14,"x":1792927800000},{"name":"Snack","calories":320,"y":0,"foods":"Cookies","carbs":42,"r":15.5,"x":1793100600000},{"name":"Snack","calories":350,"y":0,"foods":"Chocolate Cake","carbs":50,"r":17.5,"x":1793273400000},{"name":"Snack","calories":269,"y":0,"foods":"Donut","carbs":30,"r":12.5,"x":1793446200000},{"name":"Snack","calories":290,"y":0,"foods":"Victoria Sponge Cake","carbs":38,"r":14.5,"x":1793619000000}],"dayTicks":[{"label":"Oct 24","ms":1792767600000},{"label":"Oct 25","ms":1792854000000},{"label":"Oct 26","ms":1792940400000},{"label":"Oct 27","ms":1793026800000},{"label":"Oct 28","ms":1793113200000},{"label":"Oct 29","ms":1793199600000},{"label":"Oct 30","ms":1793286000000},{"label":"Oct 31","ms":1793372400000},{"label":"Nov 1","ms":1793458800000},{"label":"Nov 2","ms":1793545200000},{"label":"Nov 3","ms":1793631600000},{"label":"Nov 4","ms":1793718000000},{"label":"Nov 5","ms":1793804400000},{"label":"Nov 6","ms":1793890800000}],"exerciseData":[{"calories":279,"distance":5.62,"x2":1792799345868,"xMid":1792795022127,"x1":1792790698387,"duration":85,"type":"Walking","startLabel":"10/24 06:24 GMT+9"},{"calories":176,"distance":3.15,"x2":1792830900000,"xMid":1792829550000,"x1":1792828200000,"duration":45,"type":"Walking","startLabel":"10/24 16:50 GMT+9"},{"calories":238,"distance":4.91,"x2":1792881918810,"xMid":1792879492641,"x1":1792877066473,"duration":81,"type":"Walking","startLabel":"10/25 06:24 GMT+9"},{"calories":188,"distance":3.4,"x2":1793004480000,"xMid":1793003040000,"x1":1793001600000,"duration":48,"type":"Walking","startLabel":"10/26 17:00 GMT+9"},{"calories":232,"distance":4.92,"x2":1793056763020,"xMid":1793054889391,"x1":1793053015762,"duration":62,"type":"Walking","startLabel":"10/27 07:16 GMT+9"},{"calories":284,"distance":5.67,"x2":1793065872774,"xMid":1793063398655,"x1":1793060924537,"duration":82,"type":"Walking","startLabel":"10/27 09:28 GMT+9"},{"calories":266,"distance":5.48,"x2":1793145177449,"xMid":1793142987863,"x1":1793140798277,"duration":73,"type":"Walking","startLabel":"10/28 07:39 GMT+9"},{"calories":182,"distance":3.25,"x2":1793177400000,"xMid":1793176050000,"x1":1793174700000,"duration":45,"type":"Walking","startLabel":"10/28 17:05 GMT+9"},{"calories":255,"distance":5.15,"x2":1793237740417,"xMid":1793235867992,"x1":1793233995567,"duration":62,"type":"Walking","startLabel":"10/29 09:33 GMT+9"},{"calories":59,"distance":4.07,"x2":1793251474304,"xMid":1793250691974,"x1":1793249909644,"duration":26,"type":"Cycling","startLabel":"10/29 13:58 GMT+9"},{"calories":232,"distance":4.48,"x2":1793326281211,"xMid":1793324355607,"x1":1793322430003,"duration":64,"type":"Walking","startLabel":"10/30 10:07 GMT+9"},{"calories":178,"distance":3.1,"x2":1793349600000,"xMid":1793348250000,"x1":1793346900000,"duration":45,"type":"Walking","startLabel":"10/30 16:55 GMT+9"},{"calories":263,"distance":5.44,"x2":1793407636439,"xMid":1793405448401,"x1":1793403260363,"duration":73,"type":"Walking","startLabel":"10/31 08:34 GMT+9"},{"calories":109,"distance":1.98,"x2":1793434194853,"xMid":1793432734416,"x1":1793431273979,"duration":31,"type":"Walking","startLabel":"10/31 16:21 GMT+9"},{"calories":399,"distance":5.14,"x2":1793494220471,"xMid":1793488137599,"x1":1793482054728,"duration":203,"type":"Walking","startLabel":"11/1 06:27 GMT+9"},{"calories":195,"distance":3.5,"x2":1793523000000,"xMid":1793521500000,"x1":1793520000000,"duration":50,"type":"Walking","startLabel":"11/1 17:00 GMT+9"},{"calories":214,"distance":4.26,"x2":1793570485025,"xMid":1793568909383,"x1":1793567333742,"duration":53,"type":"Walking","startLabel":"11/2 06:08 GMT+9"},{"calories":180,"distance":3.2,"x2":1793609100000,"xMid":1793607750000,"x1":1793606400000,"duration":45,"type":"Walking","startLabel":"11/2 17:00 GMT+9"},{"calories":225,"distance":4.56,"x2":1793662752085,"xMid":1793661116578,"x1":1793659481071,"duration":55,"type":"Walking","startLabel":"11/3 07:44 GMT+9"},{"calories":41,"distance":0.82,"steps":"1017","x2":1793804400000,"xMid":1793761200000,"x1":1793718000000,"duration":10,"type":"Walking","startLabel":"11/4 00:00 GMT+9"},{"calories":212,"distance":4.2,"x2":1793847561226,"xMid":1793845810562,"x1":1793844059899,"duration":58,"type":"Walking","startLabel":"11/5 11:00 GMT+9"},{"calories":298,"distance":6.01,"x2":1793862150013,"xMid":1793859900115,"x1":1793857650218,"duration":75,"type":"Walking","startLabel":"11/5 14:47 GMT+9"},{"calories":306,"distance":6.06,"x2":1793923972621,"xMid":1793921627016,"x1":1793919281412,"duration":78,"type":"Walking","startLabel":"11/6 07:54 GMT+9"}],"endMs":1793977200000,"startMs":1792767600000,"mealGreen":[{"name":"Breakfast","calories":200,"y":0,"foods":"German Chocolate Cake","carbs":28,"r":12,"x":1793055605230},{"name":"Lunch","calories":342,"y":0,"foods":"Protein Bars","carbs":24,"r":11,"x":1793852040949}],"stats":{"tir":94,"count":36,"low":100,"meals":8,"exercise":23,"avg":138.3,"peak":183,"gmi":6.6}},{"glucoseData":[{"x":1791593856166,"y":124},{"x":1791635400000,"y":145},{"x":1791637200000,"y":183},{"x":1791639000000,"y":162},{"x":1791677421480,"y":129},{"x":1791841565722,"y":139},{"x":1791860835159,"y":112},{"x":1791894600000,"y":130},{"x":1791896400000,"y":163},{"x":1791898200000,"y":145},{"x":1791928800000,"y":149},{"x":1791933142309,"y":122},{"x":1792067400000,"y":145},{"x":1792069200000,"y":179},{"x":1792071000000,"y":166},{"x":1792111559635,"y":96},{"x":1792240200000,"y":141},{"x":1792242000000,"y":171},{"x":1792243800000,"y":161},{"x":1792288031176,"y":116},{"x":1792310216934,"y":114},{"x":1792453856957,"y":106},{"x":1792480500000,"y":118},{"x":1792499400000,"y":135},{"x":1792501200000,"y":161},{"x":1792503000000,"y":148},{"x":1792536148913,"y":119},{"x":1792567800000,"y":125},{"x":1792652400000,"y":112},{"x":1792672200000,"y":135},{"x":1792674000000,"y":161},{"x":1792675800000,"y":149},{"x":1792740000000,"y":130}],"label":"Oct 10 – Oct 23, 2026","mealRed":[{"name":"Snack","calories":548,"y":0,"foods":"Ice Cream","carbs":64,"r":19,"x":1792495800000}],"mealYellow":[{"name":"Snack","calories":400,"y":0,"foods":"Crème Brûlée","carbs":32,"r":13,"x":1791631800000},{"name":"Late Night Snack","calories":350,"y":0,"foods":"Tiramisu","carbs":32,"r":13,"x":1791891000000},{"name":"Snack","calories":296,"y":0,"foods":"Apple Pie","carbs":43,"r":15.75,"x":1792063800000},{"name":"Late Night Snack","calories":270,"y":0,"foods":"Scone","carbs":33,"r":13.25,"x":1792236600000},{"name":"Late Night Snack","calories":320,"y":0,"foods":"Blueberry Muffin","carbs":42,"r":15.5,"x":1792668600000}],"dayTicks":[{"label":"Oct 10","ms":1791558000000},{"label":"Oct 11","ms":1791644400000},{"label":"Oct 12","ms":1791730800000},{"label":"Oct 13","ms":1791817200000},{"label":"Oct 14","ms":1791903600000},{"label":"Oct 15","ms":1791990000000},{"label":"Oct 16","ms":1792076400000},{"label":"Oct 17","ms":1792162800000},{"label":"Oct 18","ms":1792249200000},{"label":"Oct 19","ms":1792335600000},{"label":"Oct 20","ms":1792422000000},{"label":"Oct 21","ms":1792508400000},{"label":"Oct 22","ms":1792594800000},{"label":"Oct 23","ms":1792681200000}],"exerciseData":[{"calories":247,"distance":4.21,"x2":1791589561747,"xMid":1791586366778,"x1":1791583171809,"duration":106,"type":"Walking","startLabel":"10/10 06:59 GMT+9"},{"calories":201,"distance":4.22,"x2":1791671541186,"xMid":1791669698156,"x1":1791667855126,"duration":61,"type":"Walking","startLabel":"10/11 06:30 GMT+9"},{"calories":225,"distance":5,"x2":1791758012020,"xMid":1791756097185,"x1":1791754182351,"duration":64,"type":"Walking","startLabel":"10/12 06:29 GMT+9"},{"calories":48,"distance":0.98,"x2":1791768736332,"xMid":1791768287908,"x1":1791767839484,"duration":15,"type":"Walking","startLabel":"10/12 10:17 GMT+9"},{"calories":212,"distance":4.45,"x2":1791841111789,"xMid":1791839407695,"x1":1791837703602,"duration":57,"type":"Walking","startLabel":"10/13 05:41 GMT+9"},{"calories":49,"distance":1.03,"x2":1791842817404,"xMid":1791842441390,"x1":1791842065377,"duration":13,"type":"Walking","startLabel":"10/13 06:54 GMT+9"},{"calories":123,"distance":2.48,"x2":1791856532377,"xMid":1791855516299,"x1":1791854500221,"duration":34,"type":"Walking","startLabel":"10/13 10:21 GMT+9"},{"calories":226,"distance":4.61,"x2":1791932883923,"xMid":1791931123048,"x1":1791929362173,"duration":59,"type":"Walking","startLabel":"10/14 07:09 GMT+9"},{"calories":79,"distance":0.72,"x2":1791953623386,"xMid":1791951857407,"x1":1791950091428,"duration":49,"type":"Walking","startLabel":"10/14 12:54 GMT+9"},{"calories":205,"distance":4.41,"x2":1792014144930,"xMid":1792012469726,"x1":1792010794522,"duration":56,"type":"Walking","startLabel":"10/15 05:46 GMT+9"},{"calories":170,"distance":3.26,"x2":1792029100503,"xMid":1792027265291,"x1":1792025430080,"duration":61,"type":"Walking","startLabel":"10/15 09:50 GMT+9"},{"calories":281,"distance":5.65,"x2":1792111134346,"xMid":1792108511563,"x1":1792105888780,"duration":87,"type":"Walking","startLabel":"10/16 08:11 GMT+9"},{"calories":305,"distance":5.29,"x2":1792194937414,"xMid":1792191357537,"x1":1792187777660,"duration":119,"type":"Walking","startLabel":"10/17 06:56 GMT+9"},{"calories":17,"distance":1.51,"x2":1792206470094,"xMid":1792206055259,"x1":1792205640424,"duration":14,"type":"Cycling","startLabel":"10/17 11:54 GMT+9"},{"calories":359,"distance":5.28,"x2":1792283059362,"xMid":1792277814187,"x1":1792272569013,"duration":175,"type":"Walking","startLabel":"10/18 06:29 GMT+9"},{"calories":228,"distance":4.79,"x2":1792359798522,"xMid":1792357927685,"x1":1792356056848,"duration":62,"type":"Walking","startLabel":"10/19 05:40 GMT+9"},{"calories":24,"distance":0.42,"x2":1792368850122,"xMid":1792368556246,"x1":1792368262371,"duration":10,"type":"Walking","startLabel":"10/19 09:04 GMT+9"},{"calories":220,"distance":4.63,"x2":1792447041403,"xMid":1792445194413,"x1":1792443347424,"duration":62,"type":"Walking","startLabel":"10/20 05:55 GMT+9"},{"calories":111,"distance":5.34,"x2":1792464100414,"xMid":1792461977762,"x1":1792459855110,"duration":71,"type":"Cycling","startLabel":"10/20 10:30 GMT+9"},{"calories":175,"distance":3.1,"x2":1792486500000,"xMid":1792485150000,"x1":1792483800000,"duration":45,"type":"Walking","startLabel":"10/20 17:10 GMT+9"},{"calories":249,"distance":5,"x2":1792534746180,"xMid":1792532903270,"x1":1792531060360,"duration":61,"type":"Walking","startLabel":"10/21 06:17 GMT+9"},{"calories":46,"distance":2.68,"x2":1792540289500,"xMid":1792539856103,"x1":1792539422707,"duration":14,"type":"Cycling","startLabel":"10/21 08:37 GMT+9"},{"calories":39,"distance":3.33,"x2":1792542953643,"xMid":1792542126396,"x1":1792541299149,"duration":28,"type":"Cycling","startLabel":"10/21 09:08 GMT+9"},{"calories":236,"distance":4.96,"x2":1792622046584,"xMid":1792620156740,"x1":1792618266896,"duration":63,"type":"Walking","startLabel":"10/22 06:31 GMT+9"},{"calories":180,"distance":3.2,"x2":1792658700000,"xMid":1792657350000,"x1":1792656000000,"duration":45,"type":"Walking","startLabel":"10/22 17:00 GMT+9"},{"calories":243,"distance":4.97,"x2":1792706373790,"xMid":1792704473220,"x1":1792702572651,"duration":63,"type":"Walking","startLabel":"10/23 05:56 GMT+9"},{"calories":106,"distance":2.09,"x2":1792722121575,"xMid":1792720128437,"x1":1792718135299,"duration":66,"type":"Cycling","startLabel":"10/23 10:15 GMT+9"}],"endMs":1792767600000,"startMs":1791558000000,"mealGreen":[],"stats":{"tir":97,"count":33,"low":96,"meals":6,"exercise":27,"avg":139.1,"peak":183,"gmi":6.6}},{"glucoseData":[{"x":1791376200000,"y":139},{"x":1791378000000,"y":176},{"x":1791379800000,"y":149},{"x":1791410724017,"y":129},{"x":1791510430890,"y":107}],"label":"Sep 26 – Oct 9, 2026","mealRed":[],"mealYellow":[{"name":"Friday breakfast feast test","calories":285,"y":0,"foods":"Pizza","carbs":36,"r":14,"x":1790893525601},{"name":"Late Night Snack","calories":420,"y":0,"foods":"Banoffee Pie","carbs":52,"r":18,"x":1791372600000}],"dayTicks":[{"label":"Sep 26","ms":1790348400000},{"label":"Sep 27","ms":1790434800000},{"label":"Sep 28","ms":1790521200000},{"label":"Sep 29","ms":1790607600000},{"label":"Sep 30","ms":1790694000000},{"label":"Oct 1","ms":1790780400000},{"label":"Oct 2","ms":1790866800000},{"label":"Oct 3","ms":1790953200000},{"label":"Oct 4","ms":1791039600000},{"label":"Oct 5","ms":1791126000000},{"label":"Oct 6","ms":1791212400000},{"label":"Oct 7","ms":1791298800000},{"label":"Oct 8","ms":1791385200000},{"label":"Oct 9","ms":1791471600000}],"exerciseData":[{"calories":180,"distance":3.7,"x2":1790375894473,"xMid":1790374275401,"x1":1790372656329,"duration":54,"type":"Walking","startLabel":"9/26 06:44 GMT+9"},{"calories":212,"distance":4.35,"x2":1790393608324,"xMid":1790391848111,"x1":1790390087898,"duration":59,"type":"Walking","startLabel":"9/26 11:34 GMT+9"},{"calories":246,"distance":5.06,"x2":1790469821714,"xMid":1790467738789,"x1":1790465655865,"duration":69,"type":"Walking","startLabel":"9/27 08:34 GMT+9"},{"calories":189,"distance":2.2,"x2":1790499013174,"xMid":1790496042213,"x1":1790493071253,"duration":98,"type":"Walking","startLabel":"9/27 16:11 GMT+9"},{"calories":206,"distance":4.43,"x2":1790559273907,"xMid":1790557490255,"x1":1790555706604,"duration":59,"type":"Walking","startLabel":"9/28 09:35 GMT+9"},{"calories":63,"distance":4.3,"x2":1790573859081,"xMid":1790573017650,"x1":1790572176219,"duration":28,"type":"Cycling","startLabel":"9/28 14:09 GMT+9"},{"calories":103,"distance":2.2,"x2":1790646748853,"xMid":1790645971114,"x1":1790645193375,"duration":26,"type":"Walking","startLabel":"9/29 10:26 GMT+9"},{"calories":224,"distance":4.69,"x2":1790719020463,"xMid":1790717238020,"x1":1790715455578,"duration":59,"type":"Walking","startLabel":"9/30 05:57 GMT+9"},{"calories":258,"distance":4.75,"x2":1790817062750,"xMid":1790814378275,"x1":1790811693801,"duration":89,"type":"Walking","startLabel":"10/1 08:41 GMT+9"},{"calories":184,"distance":3.9,"x2":1790902649958,"xMid":1790900979101,"x1":1790899308244,"duration":56,"type":"Walking","startLabel":"10/2 09:01 GMT+9"},{"calories":179,"distance":3.71,"x2":1790981465616,"xMid":1790979823070,"x1":1790978180525,"duration":55,"type":"Walking","startLabel":"10/3 06:56 GMT+9"},{"calories":60,"distance":1.13,"x2":1790985065448,"xMid":1790984561629,"x1":1790984057810,"duration":17,"type":"Walking","startLabel":"10/3 08:34 GMT+9"},{"calories":185,"distance":3.76,"x2":1791071593165,"xMid":1791068460967,"x1":1791065328769,"duration":59,"type":"Walking","startLabel":"10/4 07:08 GMT+9"},{"calories":331,"distance":3.74,"x2":1791095358045,"xMid":1791089863416,"x1":1791084368787,"duration":183,"type":"Walking","startLabel":"10/4 12:26 GMT+9"},{"calories":59,"distance":1.24,"x2":1791097642376,"xMid":1791097206364,"x1":1791096770352,"duration":15,"type":"Walking","startLabel":"10/4 15:52 GMT+9"},{"calories":133,"distance":2.72,"x2":1791148641669,"xMid":1791147520896,"x1":1791146400123,"duration":37,"type":"Walking","startLabel":"10/5 05:40 GMT+9"},{"calories":53,"distance":2,"x2":1791150747052,"xMid":1791150297052,"x1":1791149847052,"duration":15,"type":"Walking","startLabel":"10/5 06:37 GMT+9"},{"calories":233,"distance":4.84,"x2":1791238693480,"xMid":1791236839939,"x1":1791234986399,"duration":62,"type":"Walking","startLabel":"10/6 06:16 GMT+9"},{"calories":221,"distance":4.6,"x2":1791323748290,"xMid":1791322069974,"x1":1791320391659,"duration":56,"type":"Walking","startLabel":"10/7 05:59 GMT+9"},{"calories":64,"distance":4.21,"x2":1791344949560,"xMid":1791343944553,"x1":1791342939546,"duration":34,"type":"Cycling","startLabel":"10/7 12:15 GMT+9"},{"calories":232,"distance":4.81,"x2":1791410580629,"xMid":1791408738719,"x1":1791406896809,"duration":61,"type":"Walking","startLabel":"10/8 06:01 GMT+9"},{"calories":263,"distance":5.5,"x2":1791510295011,"xMid":1791508008293,"x1":1791505721575,"duration":76,"type":"Walking","startLabel":"10/9 09:28 GMT+9"},{"calories":57,"distance":1.45,"x2":1791536014483,"xMid":1791533570986,"x1":1791531127489,"duration":50,"type":"Cycling","startLabel":"10/9 16:32 GMT+9"}],"endMs":1791558000000,"startMs":1790348400000,"mealGreen":[],"stats":{"tir":100,"count":5,"low":107,"meals":2,"exercise":23,"avg":140,"peak":176,"gmi":6.7}},{"glucoseData":[],"label":"Sep 12 – Sep 25, 2026","mealRed":[{"name":"Banana bread treat","calories":560,"y":0,"foods":"Banana Bread","carbs":76,"r":19,"x":1789683000000}],"mealYellow":[],"dayTicks":[{"label":"Sep 12","ms":1789138800000},{"label":"Sep 13","ms":1789225200000},{"label":"Sep 14","ms":1789311600000},{"label":"Sep 15","ms":1789398000000},{"label":"Sep 16","ms":1789484400000},{"label":"Sep 17","ms":1789570800000},{"label":"Sep 18","ms":1789657200000},{"label":"Sep 19","ms":1789743600000},{"label":"Sep 20","ms":1789830000000},{"label":"Sep 21","ms":1789916400000},{"label":"Sep 22","ms":1790002800000},{"label":"Sep 23","ms":1790089200000},{"label":"Sep 24","ms":1790175600000},{"label":"Sep 25","ms":1790262000000}],"exerciseData":[{"calories":221,"distance":4.76,"x2":1789174418855,"xMid":1789172602309,"x1":1789170785764,"duration":61,"type":"Walking","startLabel":"9/12 08:53 GMT+9"},{"calories":272,"distance":5.61,"x2":1789259431044,"xMid":1789254744034,"x1":1789250057025,"duration":93,"type":"Walking","startLabel":"9/13 06:54 GMT+9"},{"calories":54,"distance":1.17,"steps":"1241","x2":1789398000000,"xMid":1789354800000,"x1":1789311600000,"duration":12,"type":"Walking","startLabel":"9/14 00:00 GMT+9"},{"calories":206,"distance":4.38,"x2":1789334337402,"xMid":1789332606320,"x1":1789330875238,"duration":58,"type":"Walking","startLabel":"9/14 05:21 GMT+9"},{"calories":32,"distance":2.52,"x2":1789355753220,"xMid":1789355195271,"x1":1789354637322,"duration":19,"type":"Cycling","startLabel":"9/14 11:57 GMT+9"},{"calories":171,"distance":3.32,"x2":1789424475398,"xMid":1789423155573,"x1":1789421835749,"duration":44,"type":"Walking","startLabel":"9/15 06:37 GMT+9"},{"calories":181,"distance":3.01,"x2":1789426697023,"xMid":1789424361740,"x1":1789422026457,"duration":78,"type":"Walking","startLabel":"9/15 06:40 GMT+9"},{"calories":105,"distance":2.24,"x2":1789440657934,"xMid":1789439729495,"x1":1789438801056,"duration":31,"type":"Walking","startLabel":"9/15 11:20 GMT+9"},{"calories":90,"distance":1.78,"x2":1789442215277,"xMid":1789441463500,"x1":1789440711724,"duration":25,"type":"Running","startLabel":"9/15 11:51 GMT+9"},{"calories":245,"distance":5.1,"x2":1789506687115,"xMid":1789504796176,"x1":1789502905238,"duration":63,"type":"Walking","startLabel":"9/16 05:08 GMT+9"},{"calories":177,"distance":3.12,"x2":1789517911319,"xMid":1789516612505,"x1":1789515313692,"duration":43,"type":"Walking","startLabel":"9/16 08:35 GMT+9"},{"calories":374,"distance":4.89,"x2":1789536198513,"xMid":1789530882935,"x1":1789525567358,"duration":177,"type":"Walking","startLabel":"9/16 11:26 GMT+9"},{"calories":224,"distance":4.52,"x2":1789623737167,"xMid":1789621835207,"x1":1789619933247,"duration":63,"type":"Walking","startLabel":"9/17 13:38 GMT+9"},{"calories":263,"distance":5.36,"x2":1789690924579,"xMid":1789688635685,"x1":1789686346791,"duration":76,"type":"Walking","startLabel":"9/18 08:05 GMT+9"},{"calories":263,"distance":4.8,"x2":1789772834496,"xMid":1789769808058,"x1":1789766781620,"duration":101,"type":"Walking","startLabel":"9/19 06:26 GMT+9"},{"calories":193,"distance":4.14,"x2":1789860330172,"xMid":1789858522167,"x1":1789856714163,"duration":60,"type":"Walking","startLabel":"9/20 07:25 GMT+9"},{"calories":44,"distance":0.9,"x2":1789864232421,"xMid":1789863829655,"x1":1789863426889,"duration":13,"type":"Walking","startLabel":"9/20 09:17 GMT+9"},{"calories":58,"distance":1.09,"x2":1789884083286,"xMid":1789883631777,"x1":1789883180268,"duration":15,"type":"Walking","startLabel":"9/20 14:46 GMT+9"},{"calories":215,"distance":4.51,"x2":1790027156536,"xMid":1790025341126,"x1":1790023525717,"duration":61,"type":"Walking","startLabel":"9/22 05:45 GMT+9"},{"calories":101,"distance":6.2,"x2":1790035974184,"xMid":1790034660580,"x1":1790033346977,"duration":44,"type":"Cycling","startLabel":"9/22 08:29 GMT+9"},{"calories":220,"distance":4.69,"x2":1790115425571,"xMid":1790113545635,"x1":1790111665700,"duration":63,"type":"Walking","startLabel":"9/23 06:14 GMT+9"},{"calories":267,"distance":5.38,"x2":1790208608171,"xMid":1790206297465,"x1":1790203986759,"duration":77,"type":"Walking","startLabel":"9/24 07:53 GMT+9"},{"calories":98,"distance":1.9,"x2":1790223734695,"xMid":1790222844328,"x1":1790221953962,"duration":30,"type":"Walking","startLabel":"9/24 12:52 GMT+9"},{"calories":224,"distance":4.51,"x2":1790287611850,"xMid":1790285879952,"x1":1790284148055,"duration":58,"type":"Walking","startLabel":"9/25 06:09 GMT+9"},{"calories":206,"distance":4.04,"x2":1790297671124,"xMid":1790296079986,"x1":1790294488849,"duration":53,"type":"Walking","startLabel":"9/25 09:01 GMT+9"}],"endMs":1790348400000,"startMs":1789138800000,"mealGreen":[],"stats":{"meals":1,"count":0,"exercise":25}},{"glucoseData":[],"label":"Aug 29 – Sep 11, 2026","mealRed":[],"mealYellow":[],"dayTicks":[{"label":"Aug 29","ms":1787929200000},{"label":"Aug 30","ms":1788015600000},{"label":"Aug 31","ms":1788102000000},{"label":"Sep 1","ms":1788188400000},{"label":"Sep 2","ms":1788274800000},{"label":"Sep 3","ms":1788361200000},{"label":"Sep 4","ms":1788447600000},{"label":"Sep 5","ms":1788534000000},{"label":"Sep 6","ms":1788620400000},{"label":"Sep 7","ms":1788706800000},{"label":"Sep 8","ms":1788793200000},{"label":"Sep 9","ms":1788879600000},{"label":"Sep 10","ms":1788966000000},{"label":"Sep 11","ms":1789052400000}],"exerciseData":[{"calories":202,"distance":4.38,"x2":1787960499819,"xMid":1787956521039,"x1":1787952542259,"duration":62,"type":"Walking","startLabel":"8/29 06:29 GMT+9"},{"calories":202,"distance":4.38,"x2":1787960499819,"xMid":1787956521039,"x1":1787952542259,"duration":62,"type":"Walking","startLabel":"8/29 06:29 GMT+9"},{"calories":374,"distance":5.11,"x2":1788053211351,"xMid":1788046110746,"x1":1788039010141,"duration":177,"type":"Walking","startLabel":"8/30 06:30 GMT+9"},{"calories":374,"distance":5.11,"x2":1788053211351,"xMid":1788046110746,"x1":1788039010141,"duration":177,"type":"Walking","startLabel":"8/30 06:30 GMT+9"},{"calories":28,"distance":1.39,"x2":1788054559056,"xMid":1788053899531,"x1":1788053240006,"duration":22,"type":"Cycling","startLabel":"8/30 10:27 GMT+9"},{"calories":28,"distance":1.39,"x2":1788054559056,"xMid":1788053899531,"x1":1788053240006,"duration":22,"type":"Cycling","startLabel":"8/30 10:27 GMT+9"},{"calories":212,"distance":4.5,"x2":1788124756707,"xMid":1788123042589,"x1":1788121328471,"duration":57,"type":"Walking","startLabel":"8/31 05:22 GMT+9"},{"calories":212,"distance":4.5,"x2":1788124756707,"xMid":1788123042589,"x1":1788121328471,"duration":57,"type":"Walking","startLabel":"8/31 05:22 GMT+9"},{"calories":236,"distance":4.75,"x2":1788223546581,"xMid":1788221475752,"x1":1788219404923,"duration":69,"type":"Walking","startLabel":"9/1 08:36 GMT+9"},{"calories":236,"distance":4.75,"x2":1788223546581,"xMid":1788221475752,"x1":1788219404923,"duration":69,"type":"Walking","startLabel":"9/1 08:36 GMT+9"},{"calories":105,"distance":5,"x2":1788225359382,"xMid":1788224459382,"x1":1788223559382,"duration":30,"type":"Walking","startLabel":"9/1 09:45 GMT+9"},{"calories":18,"distance":0.58,"steps":"834","x2":1788361200000,"xMid":1788318000000,"x1":1788274800000,"duration":8,"type":"Walking","startLabel":"9/2 00:00 GMT+9"},{"calories":18,"distance":0.58,"steps":"834","x2":1788361200000,"xMid":1788318000000,"x1":1788274800000,"duration":8,"type":"Walking","startLabel":"9/2 00:00 GMT+9"},{"calories":261,"distance":5.37,"x2":1788393691847,"xMid":1788391318807,"x1":1788388945767,"duration":79,"type":"Walking","startLabel":"9/3 07:42 GMT+9"},{"calories":261,"distance":5.37,"x2":1788393691847,"xMid":1788391318807,"x1":1788388945767,"duration":79,"type":"Walking","startLabel":"9/3 07:42 GMT+9"},{"calories":220,"distance":4.47,"x2":1788474389995,"xMid":1788472610965,"x1":1788470831935,"duration":59,"type":"Walking","startLabel":"9/4 06:27 GMT+9"},{"calories":220,"distance":4.47,"x2":1788474389995,"xMid":1788472610965,"x1":1788470831935,"duration":59,"type":"Walking","startLabel":"9/4 06:27 GMT+9"},{"calories":252,"distance":5.47,"x2":1788564791605,"xMid":1788562522317,"x1":1788560253030,"duration":76,"type":"Walking","startLabel":"9/5 07:17 GMT+9"},{"calories":252,"distance":5.47,"x2":1788564791605,"xMid":1788562522317,"x1":1788560253030,"duration":76,"type":"Walking","startLabel":"9/5 07:17 GMT+9"},{"calories":260,"distance":5.11,"x2":1788653024660,"xMid":1788648358687,"x1":1788643692715,"duration":85,"type":"Walking","startLabel":"9/6 06:28 GMT+9"},{"calories":19,"distance":0.58,"steps":"800","x2":1788793200000,"xMid":1788750000000,"x1":1788706800000,"duration":8,"type":"Walking","startLabel":"9/7 00:00 GMT+9"},{"calories":105,"distance":2.5,"x2":1788825900000,"xMid":1788825000000,"x1":1788824100000,"duration":30,"type":"Walking","startLabel":"9/8 08:35 GMT+9"},{"calories":141,"distance":2.58,"x2":1788827721698,"xMid":1788826272812,"x1":1788824823926,"duration":48,"type":"Walking","startLabel":"9/8 08:47 GMT+9"},{"calories":123,"distance":1.5,"x2":1788835620000,"xMid":1788834570000,"x1":1788833520000,"duration":35,"type":"Walking","startLabel":"9/8 11:12 GMT+9"},{"calories":78,"distance":1.48,"x2":1788834870851,"xMid":1788834200275,"x1":1788833529700,"duration":22,"type":"Walking","startLabel":"9/8 11:12 GMT+9"},{"calories":217,"distance":4.59,"x2":1788989788380,"xMid":1788987927227,"x1":1788986066075,"duration":62,"type":"Walking","startLabel":"9/10 05:34 GMT+9"},{"calories":52,"distance":4.42,"x2":1789007860101,"xMid":1789006880771,"x1":1789005901442,"duration":33,"type":"Cycling","startLabel":"9/10 11:05 GMT+9"},{"calories":22,"distance":1.58,"x2":1789024783783,"xMid":1789024255122,"x1":1789023726462,"duration":18,"type":"Cycling","startLabel":"9/10 16:02 GMT+9"},{"calories":227,"distance":3.05,"x2":1789086033119,"xMid":1789082862242,"x1":1789079691366,"duration":106,"type":"Walking","startLabel":"9/11 07:34 GMT+9"},{"calories":163,"distance":1.93,"x2":1789113855657,"xMid":1789109712187,"x1":1789105568717,"duration":138,"type":"Walking","startLabel":"9/11 14:46 GMT+9"}],"endMs":1789138800000,"startMs":1787929200000,"mealGreen":[],"stats":{"meals":0,"count":0,"exercise":30}}];
+
+const EX_COLORS = {
+  'Walking': {fill:'rgba(41,128,185,.4)', stroke:'rgba(41,128,185,.85)',header:'#2471a3',icon:'\u{1F6B6}'},
+  'Cycling': {fill:'rgba(142,68,173,.4)', stroke:'rgba(142,68,173,.85)',header:'#7d3c98',icon:'\u{1F6B4}'},
+  'Running': {fill:'rgba(39,174,96,.4)',  stroke:'rgba(39,174,96,.85)', header:'#1e8449',icon:'\u{1F3C3}'},
+  'Swimming':{fill:'rgba(22,160,133,.4)', stroke:'rgba(22,160,133,.85)',header:'#17a589',icon:'\u{1F3CA}'},
+  'default': {fill:'rgba(127,140,141,.4)',stroke:'rgba(127,140,141,.85)',header:'#717d7e',icon:'\u{1F3CB}'},
+};
+function exColor(t){return EX_COLORS[t]||EX_COLORS['default'];}
+
+function computeSmoothed(data,bwMs){
+  if(data.length<3) return data.map(p=>Object.assign({},p));
+  return data.map(pt=>{
+    let wSum=0,vSum=0;
+    for(const d of data){
+      const dt=(pt.x-d.x)/bwMs,w=Math.exp(-.5*dt*dt);
+      if(w<.001) continue;
+      wSum+=w; vSum+=w*d.y;
+    }
+    return{x:pt.x,y:Math.round(vSum/wSum*10)/10};
+  });
+}
+
+const popover=document.getElementById('exPopover');
+let curHover=null;
+function showPopover(e,cx,cy){
+  if(curHover===e){posPopover(cx,cy);return;}
+  curHover=e;
+  const c=exColor(e.type);
+  document.getElementById('popHeader').style.background=c.header;
+  document.getElementById('popHeader').textContent=c.icon+' '+e.type;
+  let rows=`<div>&#128197; ${e.startLabel}</div><div>&#9203; ${e.duration} min</div><div>&#128293; ${e.calories} kcal</div>`;
+  if(e.distance>0) rows+=`<div>&#128205; ${e.distance.toFixed(2)} km</div>`;
+  if(e.steps)      rows+=`<div>&#128099; ${e.steps} steps</div>`;
+  document.getElementById('popBody').innerHTML=rows;
+  popover.style.display='block'; posPopover(cx,cy);
+}
+function posPopover(cx,cy){
+  const pw=270,ph=170;
+  let l=cx+16,t=cy-20;
+  if(l+pw>window.innerWidth-8)  l=cx-pw-16;
+  if(t+ph>window.innerHeight-8) t=window.innerHeight-ph-8;
+  popover.style.left=l+'px'; popover.style.top=t+'px';
+}
+function hidePopover(){popover.style.display='none';curHover=null;}
+
+function makeOverlayPlugin(pd){
+  return{
+    id:'ovl_'+pd.startMs,
+    beforeDatasetsDraw(chart){
+      const{ctx,chartArea:a,scales:{x:xs,y:ys,y2:y2s}}=chart;
+      const y70=ys.getPixelForValue(70),y180=ys.getPixelForValue(180);
+      ctx.fillStyle='rgba(39,174,96,.08)';
+      ctx.fillRect(a.left,y180,a.width,y70-y180);
+      // Coloured reference lines: green@80(baseline), yellow@100, orange@150, red@180
+      const refLines=[
+        {v:180,color:'#e74c3c'},{v:150,color:'#e8893a'},
+        {v:100,color:'#d4ac0d'},{v:80, color:'#27ae60'}
+      ];
+      ctx.lineWidth=2.25;ctx.setLineDash([6,4]);
+      refLines.forEach(({v,color})=>{
+        if(v<ys.min||v>ys.max) return;
+        const py=ys.getPixelForValue(v);
+        ctx.strokeStyle=color;
+        ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      if(pd.glucoseData.length===0){
+        ctx.save();ctx.fillStyle='rgba(189,195,199,.35)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
+        ctx.fillStyle='#95a5a6';ctx.font='600 13px -apple-system,sans-serif';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('CGM data unavailable during this period',(a.left+a.right)/2,(a.top+a.bottom)/2);
+        ctx.restore();
+      } else if(pd.glucoseData.length<10){
+        ctx.save();ctx.fillStyle='rgba(243,156,18,.1)';ctx.fillRect(a.left,a.top,a.width,a.bottom-a.top);
+        ctx.fillStyle='#b7950b';ctx.font='500 11px -apple-system,sans-serif';
+        ctx.textAlign='left';ctx.textBaseline='top';
+        ctx.fillText('\u26A0 Limited CGM data \u2014 sensor connection interrupted',a.left+10,a.top+10);
+        ctx.restore();
+      }
+      (pd.dayTicks||[]).forEach(t=>{
+        const px=xs.getPixelForValue(t.ms);
+        if(px<a.left||px>a.right) return;
+        ctx.strokeStyle='rgba(0,0,0,.06)';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke();
+      });
+      if(!y2s) return;
+      pd.exerciseData.forEach(e=>{
+        const xc=xs.getPixelForValue(e.xMid);
+        if(xc<a.left-5||xc>a.right+5) return;
+        const c=exColor(e.type);
+        const yTop=y2s.getPixelForValue(e.duration),yBot=a.bottom;
+        ctx.fillStyle=c.fill;ctx.strokeStyle=c.stroke;ctx.lineWidth=1.5;
+        ctx.fillRect(xc-5,yTop,10,yBot-yTop);ctx.strokeRect(xc-5,yTop,10,yBot-yTop);
+        e._px=xc;
+      });
+    },
+    afterDraw(chart){
+      const{ctx,chartArea:a}=chart;
+      ctx.save();ctx.translate(a.right+68,(a.top+a.bottom)/2);ctx.rotate(-Math.PI/2);
+      ctx.fillStyle='#2980b9';ctx.font='500 9px -apple-system,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('Exercise Duration (min)',0,0);ctx.restore();
+    }
+  };
+}
+
+const charts=[];
+
+function buildPanel(idx){
+  const pd=PANELS[idx];
+  const gdata=pd.glucoseData;
+  const vals=gdata.map(d=>d.y);
+  const G_MIN=vals.length?Math.floor((Math.min(...vals)-15)/10)*10:60;
+  const G_MAX=vals.length?Math.ceil( (Math.max(...vals)+25)/10)*10:280;
+  const MEAL_Y=G_MIN+20;
+  [...pd.mealGreen,...pd.mealYellow,...pd.mealRed].forEach(m=>m.y=MEAL_Y);
+  const smoothed=computeSmoothed(gdata,90*60000);
+  const MAX_DUR=pd.exerciseData.length?Math.max(...pd.exerciseData.map(e=>e.duration),60):120;
+  const Y2_MAX=MAX_DUR*6;
+  const dummy=[{x:pd.startMs,y:0},{x:pd.endMs,y:Y2_MAX}];
+  const ovlPlugin=makeOverlayPlugin(pd);
+  const chart=new Chart(document.getElementById('chart_'+idx),{
+    type:'line',plugins:[ovlPlugin],
+    data:{datasets:[
+      {label:'Blood Glucose',data:gdata,yAxisID:'y',
+        backgroundColor:'rgba(26,26,26,.04)',
+        borderColor:'#1a1a1a',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1},
+      {label:'Glucose Trend',data:smoothed,yAxisID:'y',
+        backgroundColor:'rgba(26,26,26,.05)',
+        borderColor:'#1a1a1a',
+        borderWidth:3.125,pointRadius:0,pointHoverRadius:0,tension:.3,fill:false,order:1,hidden:true},
+      {label:'Meal <30g', type:'bubble',data:pd.mealGreen, yAxisID:'y',
+        backgroundColor:'rgba(39,174,96,.75)', borderColor:'#1e8449',borderWidth:1,order:2},
+      {label:'Meal 30-59g',type:'bubble',data:pd.mealYellow,yAxisID:'y',
+        backgroundColor:'rgba(241,196,15,.85)',borderColor:'#b7950b',borderWidth:1,order:2},
+      {label:'Meal >=60g', type:'bubble',data:pd.mealRed,   yAxisID:'y',
+        backgroundColor:'rgba(231,76,60,.8)',  borderColor:'#922b21',borderWidth:1,order:2},
+      {label:'_ex',type:'scatter',data:dummy,yAxisID:'y2',
+        pointRadius:0,borderColor:'transparent',backgroundColor:'transparent',order:99},
+    ]},
+    options:{
+      responsive:true,layout:{padding:{right:76}},
+      interaction:{mode:'nearest',intersect:false},
+      scales:{
+        x:{type:'linear',min:pd.startMs,max:pd.endMs,
+          ticks:{maxTicksLimit:16,font:{size:10},
+            callback(val){const t=(pd.dayTicks||[]).find(d=>Math.abs(d.ms-val)<3600000*12);return t?t.label:'';}},
+          grid:{display:false}},
+        y:{min:G_MIN,max:G_MAX,position:'left',
+          title:{display:true,text:'Blood Glucose (mg/dL)',font:{size:10}},
+          ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,.05)'}},
+        y2:{min:0,max:Y2_MAX,position:'right',title:{display:false},
+          ticks:{stepSize:30,font:{size:9},color:'#2980b9',callback:v=>(v===0||v>MAX_DUR)?'':String(v)},
+          grid:{drawOnChartArea:false}}
+      },
+      plugins:{legend:{display:false},tooltip:{enabled:false}}
+    }
+  });
+  charts[idx]=chart;
+
+  const canvas=document.getElementById('chart_'+idx);
+  canvas.addEventListener('mousemove',e=>{
+    const r=canvas.getBoundingClientRect(),lx=e.clientX-r.left,ly=e.clientY-r.top;
+    for(const ex of pd.exerciseData){
+      if(ex._px===undefined) continue;
+      const{chartArea:a,scales:{y2:y2s}}=chart;
+      if(!a||!y2s) continue;
+      const yTop=y2s.getPixelForValue(ex.duration);
+      if(Math.abs(lx-ex._px)<=9&&ly>=yTop&&ly<=a.bottom){
+        canvas.style.cursor='pointer';showPopover(ex,e.clientX,e.clientY);return;
+      }
+    }
+    for(const grp of [pd.mealRed,pd.mealYellow,pd.mealGreen]){
+      for(const m of grp){
+        const{scales:{x:xs,y:ys}}=chart;
+        if(!xs||!ys) continue;
+        const px=xs.getPixelForValue(m.x),py=ys.getPixelForValue(m.y);
+        if(Math.hypot(lx-px,ly-py)<=m.r*1.4){
+          canvas.style.cursor='pointer';
+          document.getElementById('popHeader').style.background='#16a085';
+          document.getElementById('popHeader').textContent='\u{1F37D} '+m.name;
+          document.getElementById('popBody').innerHTML=`<div>${m.foods||'&#8212;'}</div><div>&#127838; ${m.carbs}g carbs &middot; ${m.calories} kcal</div>`;
+          popover.style.display='block';posPopover(e.clientX,e.clientY);return;
+        }
+      }
+    }
+    canvas.style.cursor='';hidePopover();
+  });
+  canvas.addEventListener('mouseleave',()=>{canvas.style.cursor='';hidePopover();});
+}
+
+function statColor(key,val){
+  if(key==='tir')  return val>=70?'#27ae60':val>=50?'#e67e22':'#e74c3c';
+  if(key==='avg')  return val<140?'#27ae60':val<180?'#e67e22':'#e74c3c';
+  if(key==='gmi')  return val<7.0?'#27ae60':val<8.0?'#e67e22':'#e74c3c';
+  if(key==='peak') return val<=180?'#27ae60':val<=250?'#e67e22':'#e74c3c';
+  return '#2c3e50';
+}
+
+function dataSourceBadge(pd){
+  if(pd.stats.count===0) return '<span class="data-source src-gap">No CGM data</span>';
+  const s=new Date(pd.startMs);
+  if(s>=new Date('2026-06-18T00:00:00Z')) return '<span class="data-source src-ll">FreeStyle Libre 2 / Dexcom G7</span>';
+  if(s<new Date('2026-05-20T00:00:00Z'))  return '<span class="data-source src-hk">HealthKit CGM</span>';
+  return '<span class="data-source src-gap">Limited data</span>';
+}
+
+const container=document.getElementById('panelsContainer');
+PANELS.forEach((pd,idx)=>{
+  const s=pd.stats,hasData=s.count>0,panelNum=PANELS.length-idx;
+  const statsHTML=hasData?`
+    <div class="panel-stats">
+      <div class="pstat"><div class="pv" style="color:${statColor('avg',s.avg)}">${s.avg}</div><div class="pu">Avg mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('tir',s.tir)}">${s.tir}%</div><div class="pu">Time in Range</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('gmi',s.gmi)}">${s.gmi}%</div><div class="pu">GMI Est.</div></div>
+      <div class="pstat"><div class="pv" style="color:${statColor('peak',s.peak)}">${s.peak}</div><div class="pu">Peak mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.low}</div><div class="pu">Min mg/dL</div></div>
+      <div class="pstat"><div class="pv" style="color:#16a085">${s.meals}</div><div class="pu">Meals</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.exercise}</div><div class="pu">Exercise</div></div>
+      <div class="pstat"><div class="pv" style="color:#666">${s.count}</div><div class="pu">Readings</div></div>
+    </div>`:`
+    <div class="panel-stats">
+      <div class="pstat"><div class="pv" style="color:#16a085">${s.meals}</div><div class="pu">Meals</div></div>
+      <div class="pstat"><div class="pv" style="color:#2980b9">${s.exercise}</div><div class="pu">Exercise</div></div>
+    </div>`;
+  const div=document.createElement('div');
+  div.className='panel';
+  div.innerHTML=`
+    <div class="panel-header">
+      <div><div class="panel-title">Panel ${panelNum}: ${pd.label}</div>
+      <div class="panel-sub">${dataSourceBadge(pd)}</div></div>
+    </div>${statsHTML}
+    ${hasData
+      ?`<canvas id="chart_${idx}" height="170"></canvas>`
+      :`<div class="no-data">&#128225; No CGM readings &mdash; sensor not active during this period</div>
+        ${s.meals>0||s.exercise>0?`<canvas id="chart_${idx}" height="90"></canvas>`:''}`}
+    ${hasData?`<div class="legend" id="legend_${idx}"></div>`:''}`;
+  container.appendChild(div);
+  if(document.getElementById('chart_'+idx)){
+    buildPanel(idx);
+    if(hasData){
+      const exTypes=[...new Set(pd.exerciseData.map(e=>e.type))];
+      let leg=`
+        <div class="li legend-trace-item"></div>
+        <div class="li"><div class="sw-rect" style="background:rgba(39,174,96,.15);border:1px solid rgba(39,174,96,.5)"></div> Target 70&#8211;180</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(39,174,96,.8)"></div> Meal &lt;30g</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(241,196,15,.9)"></div> Meal 30&#8211;59g</div>
+        <div class="li"><div class="sw-dot" style="background:rgba(231,76,60,.8)"></div> Meal &#8805;60g</div>`;
+      exTypes.forEach(t=>{
+        const c=exColor(t);
+        leg+=`<div class="li"><div class="sw-rect" style="background:${c.fill};border:1px solid ${c.stroke}"></div> ${c.icon} ${t}</div>`;
+      });
+      document.getElementById('legend_'+idx).innerHTML=leg;
+    }
+  }
+});
+
+updateLegendTraceItems('raw');
+function updateLegendTraceItems(mode){
+  const rawSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> Blood Glucose (raw)`;
+  const trendSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> Glucose Trend`;
+  const bothSvg=`<svg width="22" height="6" style="vertical-align:middle"><line x1="0" y1="3" x2="22" y2="3" stroke="#1a1a1a" stroke-width="3"/></svg> Blood Glucose (raw) &amp; Trend`;
+  const html=mode==='raw'?rawSvg:mode==='trend'?trendSvg:bothSvg;
+  document.querySelectorAll('.legend-trace-item').forEach(el=>el.innerHTML=html);
+}
+let globalMode='raw';
+function setAllTraceModes(mode){
+  globalMode=mode;
+  document.querySelectorAll('#globalToggle .tpill').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  updateLegendTraceItems(mode);
+  charts.forEach(chart=>{
+    if(!chart) return;
+    const raw=chart.data.datasets[0],smo=chart.data.datasets[1];
+    if(mode==='raw'){
+      raw.hidden=false;raw.borderColor='#1a1a1a';raw.borderWidth=3.125;
+      raw.backgroundColor='rgba(26,26,26,.04)';smo.hidden=true;
+    } else if(mode==='trend'){
+      raw.hidden=true;
+      smo.hidden=false;smo.borderColor='#1a1a1a';smo.borderWidth=3.125;
+      smo.backgroundColor='rgba(26,26,26,.05)';
+    } else {
+      // Both — left unchanged (to be removed from codebase shortly)
+      raw.hidden=false;raw.borderColor='rgba(26,26,26,.35)';raw.borderWidth=1;
+      raw.backgroundColor='rgba(26,26,26,.02)';
+      smo.hidden=false;smo.borderColor='#1a1a1a';smo.borderWidth=2.5;
+      smo.backgroundColor='rgba(26,26,26,.05)';
+    }
+    chart.update('none');
+  });
+}
+document.getElementById('globalToggle').addEventListener('click',e=>{
+  const btn=e.target.closest('.tpill');
+  if(btn) setAllTraceModes(btn.dataset.mode);
+});
+</script>
+</body>
+</html>
