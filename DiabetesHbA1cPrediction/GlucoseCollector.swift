@@ -66,14 +66,40 @@ final class GlucoseCollector: NSObject, ObservableObject {
     @Published private(set) var isConnected = false
     @Published private(set) var lastReading: GlucoseReading?
     @Published private(set) var statusMessage = "Idle"
+    /// Timestamped trace of the BLE session, shown in the test UI for on-device debugging.
+    @Published private(set) var events: [String] = []
 
     private var central: CBCentralManager!
     private var meter: CBPeripheral?
     private var racpChar: CBCharacteristic?
 
+    // The record fetch is started only once BOTH the Glucose Measurement notifications
+    // and the RACP indications are confirmed enabled. Writing the RACP request before
+    // 0x2A18 is subscribed leaves the meter with nowhere to send readings.
+    private var measurementReady = false
+    private var racpReady = false
+    private var fetchStarted = false
+
     private let healthStore = HKHealthStore()
     private let log = Logger(subsystem: "com.diabetesfeastjp.DiabetesFeast",
                              category: "GlucoseCollector")
+
+    private static let eventTimeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "HH:mm:ss.SSS"
+        return f
+    }()
+
+    /// Append a timestamped line to the on-screen trace (and os_log).
+    private func note(_ message: String) {
+        events.append("\(Self.eventTimeFormatter.string(from: Date()))  \(message)")
+        if events.count > 300 { events.removeFirst(events.count - 300) }
+        log.debug("\(message, privacy: .public)")
+    }
+
+    private static func hex(_ bytes: [UInt8]) -> String {
+        bytes.map { String(format: "%02X", $0) }.joined()
+    }
 
     /// Highest sequence number already imported, so we only pull *new* records.
     private var lastSyncedSequence: UInt16 {
@@ -97,15 +123,23 @@ final class GlucoseCollector: NSObject, ObservableObject {
     func start() {
         guard central.state == .poweredOn else {
             statusMessage = "Bluetooth not ready"
+            note("Cannot scan — Bluetooth state is \(central.state.rawValue) (5 = poweredOn)")
             return
         }
+        measurementReady = false
+        racpReady = false
+        fetchStarted = false
         statusMessage = "Scanning…"
+        note("Scanning for Glucose Service 0x1808…")
         central.scanForPeripherals(withServices: [GLS.service])
     }
 
     func stop() {
         central.stopScan()
-        if let meter { central.cancelPeripheralConnection(meter) }
+        if let meter {
+            note("Disconnecting…")
+            central.cancelPeripheralConnection(meter)
+        }
     }
 
     func requestHealthKitAuthorization() async {
@@ -128,7 +162,17 @@ final class GlucoseCollector: NSObject, ObservableObject {
         let command: [UInt8] = lastSyncedSequence == 0
             ? [0x01, 0x01]                                              // Report all stored records
             : [0x01, 0x03, UInt8(next & 0xFF), UInt8(next >> 8)]        // Report records, seq ≥ next
+        note("RACP write → \(Self.hex(command)) (lastSyncedSeq=\(lastSyncedSequence))")
         meter.writeValue(Data(command), for: racpChar, type: .withResponse)
+    }
+
+    /// Fire the RACP request only after both required subscriptions are confirmed.
+    private func maybeStartFetch() {
+        guard measurementReady, racpReady, !fetchStarted else { return }
+        fetchStarted = true
+        statusMessage = "Fetching records…"
+        note("Measurement + RACP both subscribed → requesting records")
+        requestNewRecords()
     }
 }
 
@@ -137,6 +181,7 @@ final class GlucoseCollector: NSObject, ObservableObject {
 extension GlucoseCollector: CBCentralManagerDelegate {
 
     func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        note("Central state → \(central.state.rawValue) (5 = poweredOn)")
         if central.state == .poweredOn {
             start()
         } else {
@@ -161,13 +206,23 @@ extension GlucoseCollector: CBCentralManagerDelegate {
         meter = peripheral
         peripheral.delegate = self
         statusMessage = "Connecting…"
+        note("Discovered \(peripheral.name ?? "meter") (RSSI \(RSSI)) → connecting")
         central.connect(peripheral)
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         isConnected = true
         statusMessage = "Discovering services…"
+        note("Connected → discovering services")
         peripheral.discoverServices([GLS.service])
+    }
+
+    func centralManager(_ central: CBCentralManager,
+                        didFailToConnect peripheral: CBPeripheral,
+                        error: Error?) {
+        isConnected = false
+        statusMessage = "Connection failed"
+        note("Failed to connect: \(error?.localizedDescription ?? "unknown")")
     }
 
     func centralManager(_ central: CBCentralManager,
@@ -175,6 +230,7 @@ extension GlucoseCollector: CBCentralManagerDelegate {
                         error: Error?) {
         isConnected = false
         statusMessage = "Disconnected"
+        note("Disconnected\(error.map { ": \($0.localizedDescription)" } ?? "")")
     }
 }
 
@@ -183,21 +239,31 @@ extension GlucoseCollector: CBCentralManagerDelegate {
 extension GlucoseCollector: CBPeripheralDelegate {
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        guard let service = peripheral.services?.first(where: { $0.uuid == GLS.service }) else { return }
+        if let error { note("Service discovery error: \(error.localizedDescription)") }
+        guard let service = peripheral.services?.first(where: { $0.uuid == GLS.service }) else {
+            note("Glucose Service 0x1808 not found")
+            return
+        }
+        note("Found Glucose Service → discovering characteristics")
         peripheral.discoverCharacteristics([GLS.measurement, GLS.context, GLS.racp], for: service)
     }
 
     func peripheral(_ peripheral: CBPeripheral,
                     didDiscoverCharacteristicsFor service: CBService,
                     error: Error?) {
+        if let error { note("Characteristic discovery error: \(error.localizedDescription)") }
         for characteristic in service.characteristics ?? [] {
             switch characteristic.uuid {
-            case GLS.measurement, GLS.context:
+            case GLS.measurement:
                 // Subscribing to the encrypted measurement triggers iOS's pairing dialog on first use.
+                note("Subscribing to Glucose Measurement 0x2A18 (may trigger iOS pairing)")
+                peripheral.setNotifyValue(true, for: characteristic)
+            case GLS.context:
                 peripheral.setNotifyValue(true, for: characteristic)
             case GLS.racp:
                 racpChar = characteristic
-                peripheral.setNotifyValue(true, for: characteristic) // indications
+                note("Subscribing to RACP 0x2A52 indications")
+                peripheral.setNotifyValue(true, for: characteristic)
             default:
                 break
             }
@@ -207,28 +273,58 @@ extension GlucoseCollector: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral,
                     didUpdateNotificationStateFor characteristic: CBCharacteristic,
                     error: Error?) {
-        // Drive RACP only once its indications are enabled (measurement must be subscribed first).
-        if characteristic.uuid == GLS.racp, characteristic.isNotifying {
-            statusMessage = "Fetching records…"
-            requestNewRecords()
+        if let error {
+            note("Subscribe FAILED for \(characteristic.uuid): \(error.localizedDescription)")
+            return
+        }
+        // Start the fetch only once BOTH measurement notifications and RACP indications are live.
+        switch characteristic.uuid {
+        case GLS.measurement:
+            measurementReady = characteristic.isNotifying
+            note("Measurement 0x2A18 notifying = \(characteristic.isNotifying)")
+            maybeStartFetch()
+        case GLS.racp:
+            racpReady = characteristic.isNotifying
+            note("RACP 0x2A52 indicating = \(characteristic.isNotifying)")
+            maybeStartFetch()
+        default:
+            break
+        }
+    }
+
+    func peripheral(_ peripheral: CBPeripheral,
+                    didWriteValueFor characteristic: CBCharacteristic,
+                    error: Error?) {
+        if let error {
+            note("RACP write FAILED: \(error.localizedDescription)")
+        } else {
+            note("RACP write acknowledged")
         }
     }
 
     func peripheral(_ peripheral: CBPeripheral,
                     didUpdateValueFor characteristic: CBCharacteristic,
                     error: Error?) {
+        if let error { note("Value update error for \(characteristic.uuid): \(error.localizedDescription)") }
         guard let data = characteristic.value else { return }
         switch characteristic.uuid {
         case GLS.measurement:
+            note("Measurement bytes: \(Self.hex([UInt8](data)))")
             if let reading = Self.parseMeasurement(data) {
                 lastReading = reading
                 lastSyncedSequence = max(lastSyncedSequence, reading.sequence)
+                note("Parsed seq \(reading.sequence) = \(Int(reading.milligramsPerDeciliter)) mg/dL @ \(reading.date)")
                 writeToHealthKit(reading)
                 statusMessage = "Read \(Int(reading.milligramsPerDeciliter)) mg/dL"
+            } else {
+                note("Could NOT parse measurement payload")
             }
+        case GLS.context:
+            note("Context bytes: \(Self.hex([UInt8](data)))")
         case GLS.racp:
             // Response Code: [0x06, operator, requestOpCode, responseCodeValue]
             //   0x01 = success, 0x06 = no records found.
+            note("RACP response: \(Self.hex([UInt8](data)))")
             if data.count >= 4 {
                 statusMessage = (data[3] == 0x01) ? "Sync complete" : "No new records"
             }

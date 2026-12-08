@@ -15,6 +15,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct GlucoseMeterView: View {
 
@@ -29,6 +30,9 @@ struct GlucoseMeterView: View {
                     readingCard(reading)
                 }
                 controls
+                if !collector.events.isEmpty {
+                    eventLogCard
+                }
                 disclaimer
                 Spacer(minLength: 24)
             }
@@ -155,6 +159,49 @@ struct GlucoseMeterView: View {
             }
             .disabled(!collector.isConnected)
         }
+    }
+
+    // MARK: - Connection log (on-device BLE trace)
+
+    private var eventLogCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Connection log")
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.secondary)
+                    .textCase(.uppercase)
+                Spacer()
+                Button {
+                    UIPasteboard.general.string = collector.events.joined(separator: "\n")
+                } label: {
+                    Label("Copy", systemImage: "doc.on.doc")
+                        .font(.caption)
+                }
+            }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(Array(collector.events.enumerated()), id: \.offset) { index, line in
+                            Text(line)
+                                .font(.system(size: 11, design: .monospaced))
+                                .foregroundColor(.primary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .textSelection(.enabled)
+                                .id(index)
+                        }
+                    }
+                }
+                .frame(height: 240)
+                .onChange(of: collector.events.count) { _, newCount in
+                    // Keep the newest line visible as the trace grows.
+                    if newCount > 0 { proxy.scrollTo(newCount - 1, anchor: .bottom) }
+                }
+            }
+        }
+        .padding()
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
     }
 
     // MARK: - Disclaimer
