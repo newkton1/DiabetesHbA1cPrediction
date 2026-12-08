@@ -107,6 +107,7 @@ struct GlucoseLogView: View {
 
     @State private var showAddSheet = false
     @State private var showCGMSetup = false
+    @State private var showMeterConnect = false
     @State private var showDemoAlert = false
     @State private var showSyncAlert = false
     @State private var syncMessage = ""
@@ -218,6 +219,17 @@ struct GlucoseLogView: View {
                     .disabled(isSyncing)
                     .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
 
+                    Button(action: { showMeterConnect = true }) {
+                        Image(systemName: "dot.radiowaves.left.and.right")
+                            .font(.subheadline)
+                            .foregroundColor(.indigo)
+                            .accessibilityLabel("Connect Bluetooth meter")
+                    }
+                    .popover(isPresented: $showMeterConnect) {
+                        MeterConnectPopover()
+                            .presentationCompactAdaptation(.popover)
+                    }
+
                     Button(action: { showCGMSetup = true }) {
                         Image(systemName: "sensor.tag.radiowaves.forward.fill")
                             .font(.subheadline)
@@ -309,6 +321,17 @@ struct GlucoseLogView: View {
                         }
                         .disabled(isSyncing)
                         .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
+
+                        Button(action: { showMeterConnect = true }) {
+                            Image(systemName: "dot.radiowaves.left.and.right")
+                                .font(.subheadline)
+                                .foregroundColor(.indigo)
+                                .accessibilityLabel("Connect Bluetooth meter")
+                        }
+                        .popover(isPresented: $showMeterConnect) {
+                            MeterConnectPopover()
+                                .presentationCompactAdaptation(.popover)
+                        }
 
                         Button(action: { showCGMSetup = true }) {
                             Image(systemName: "sensor.tag.radiowaves.forward.fill")
