@@ -136,6 +136,19 @@ struct GlucoseLogView: View {
                 landscapeBody
             }
         }
+        // Anchor the Bluetooth-glucometer popover to a horizontally-centred point
+        // near the top of the page, so it drops down centred rather than hugging
+        // the trailing toolbar edge.
+        .overlay(alignment: .top) {
+            Color.clear
+                .frame(width: 1, height: 1)
+                .popover(isPresented: $showMeterConnect,
+                         attachmentAnchor: .point(.center),
+                         arrowEdge: .top) {
+                    MeterConnectPopover()
+                        .presentationCompactAdaptation(.popover)
+                }
+        }
         .demoRedirect(isPresented: $showDemoAlert)
     }
 
@@ -196,7 +209,7 @@ struct GlucoseLogView: View {
         .toolbarTitleDisplayMode(.inlineLarge)   // large, left-aligned, stays put (chart is pinned)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     // Sync button — moved here from chart header to free space on SE
                     Button(action: syncFromHealth) {
                         HStack(spacing: 4) {
@@ -220,14 +233,8 @@ struct GlucoseLogView: View {
                     .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
 
                     Button(action: { showMeterConnect = true }) {
-                        Image(systemName: "dot.radiowaves.left.and.right")
-                            .font(.subheadline)
-                            .foregroundColor(.indigo)
-                            .accessibilityLabel("Connect Bluetooth meter")
-                    }
-                    .popover(isPresented: $showMeterConnect) {
-                        MeterConnectPopover()
-                            .presentationCompactAdaptation(.popover)
+                        BGMToolbarLabel()
+                            .accessibilityLabel("Connect Bluetooth glucometer")
                     }
 
                     Button(action: { showCGMSetup = true }) {
@@ -323,14 +330,8 @@ struct GlucoseLogView: View {
                         .accessibilityLabel(isSyncing ? "Syncing with Apple Health" : syncSuccess ? "Health data synced successfully" : "Sync from Apple Health")
 
                         Button(action: { showMeterConnect = true }) {
-                            Image(systemName: "dot.radiowaves.left.and.right")
-                                .font(.subheadline)
-                                .foregroundColor(.indigo)
-                                .accessibilityLabel("Connect Bluetooth meter")
-                        }
-                        .popover(isPresented: $showMeterConnect) {
-                            MeterConnectPopover()
-                                .presentationCompactAdaptation(.popover)
+                            BGMToolbarLabel()
+                                .accessibilityLabel("Connect Bluetooth glucometer")
                         }
 
                         Button(action: { showCGMSetup = true }) {

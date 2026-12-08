@@ -9887,6 +9887,26 @@
           }
         }
       }
+    },
+    "Bluetooth Glucometer" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth血糖測定器"
+          }
+        }
+      }
+    },
+    "Connect Bluetooth glucometer" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth血糖測定器に接続"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

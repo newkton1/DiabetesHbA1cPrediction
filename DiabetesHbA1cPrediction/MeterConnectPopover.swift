@@ -22,9 +22,10 @@ struct MeterConnectPopover: View {
         VStack(alignment: .leading, spacing: 14) {
             // Header
             HStack(spacing: 8) {
-                Image(systemName: "dot.radiowaves.left.and.right")
-                    .foregroundColor(.indigo)
-                Text("Bluetooth Meter")
+                BluetoothRune()
+                    .stroke(Color.indigo, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+                    .frame(width: 11, height: 18)
+                Text("Bluetooth Glucometer")
                     .font(.headline)
                 Spacer()
             }
