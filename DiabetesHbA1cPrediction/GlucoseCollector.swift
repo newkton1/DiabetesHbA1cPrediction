@@ -170,16 +170,12 @@ final class GlucoseCollector: NSObject, ObservableObject {
         writeRACP([0x04, 0x01], "report number of stored records")
     }
 
-    /// Step 2: ask for the actual records — all of them on first run, else only those
-    /// newer than the highest sequence we've already imported.
+    /// Step 2: ask for the actual records. The Guide Me rejects sequence-filtered
+    /// queries (operator 0x03 → RACP response code 9, "operand not supported"), so we
+    /// always request ALL records and rely on HealthKit's sync-identifier de-duplication
+    /// (see writeToHealthKit) to avoid re-importing the same reading.
     private func requestStoredRecords() {
-        let next = lastSyncedSequence &+ 1
-        if lastSyncedSequence == 0 {
-            writeRACP([0x01, 0x01], "report all stored records")
-        } else {
-            writeRACP([0x01, 0x03, UInt8(next & 0xFF), UInt8(next >> 8)],
-                      "report records with sequence >= \(next)")
-        }
+        writeRACP([0x01, 0x01], "report all stored records")
     }
 
     /// Interpret a Record Access Control Point indication.
@@ -445,11 +441,27 @@ extension GlucoseCollector {
         let type = HKQuantityType(.bloodGlucose)
         let unit = HKUnit.gramUnit(with: .milli).unitDivided(by: .literUnit(with: .deci)) // mg/dL
         let quantity = HKQuantity(unit: unit, doubleValue: reading.milligramsPerDeciliter)
+
+        // A stable sync identifier makes re-imports idempotent: when a sample is saved
+        // with a sync identifier that matches an existing one, HealthKit keeps a single
+        // sample (the higher sync version) instead of creating a duplicate. We always
+        // pull ALL records from the meter, so this is what prevents duplicates.
+        let meterID = meter?.identifier.uuidString ?? "accuchek-guide-me"
+        let metadata: [String: Any] = [
+            HKMetadataKeySyncIdentifier: "\(meterID)-seq\(reading.sequence)",
+            HKMetadataKeySyncVersion: 1
+        ]
         let sample = HKQuantitySample(type: type, quantity: quantity,
-                                      start: reading.date, end: reading.date)
-        healthStore.save(sample) { [log] success, error in
-            if let error {
-                log.error("HealthKit save failed: \(error.localizedDescription)")
+                                      start: reading.date, end: reading.date,
+                                      metadata: metadata)
+        healthStore.save(sample) { [weak self] success, error in
+            Task { @MainActor in
+                guard let self else { return }
+                if let error {
+                    self.note("HealthKit save FAILED: \(error.localizedDescription)")
+                } else {
+                    self.note("HealthKit saved \(Int(reading.milligramsPerDeciliter)) mg/dL ✓")
+                }
             }
         }
     }
