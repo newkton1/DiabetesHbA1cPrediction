@@ -9828,12 +9828,12 @@
         }
       }
     },
-    "Tap Open Glucometer Connection below, then Scan & Connect" : {
+    "On the Glucose screen, tap the Bluetooth glucometer button in the top toolbar, then Scan & Connect" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下の「血糖測定器に接続」をタップし、「スキャンして接続」を選びます"
+            "value" : "グルコース画面の上部ツールバーにあるBluetooth血糖測定器ボタンをタップし、「スキャンして接続」を選びます"
           }
         }
       }

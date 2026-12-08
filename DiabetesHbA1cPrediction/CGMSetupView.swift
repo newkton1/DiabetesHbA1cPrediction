@@ -260,26 +260,9 @@ struct CGMSetupView: View {
                 .textCase(.uppercase)
 
             stepRow(number: 1, text: "Switch your Accu-Chek Guide Me on and enable Bluetooth, as described in the meter's user guide")
-            stepRow(number: 2, text: "Tap Open Glucometer Connection below, then Scan & Connect")
+            stepRow(number: 2, text: "On the Glucose screen, tap the Bluetooth glucometer button in the top toolbar, then Scan & Connect")
             stepRow(number: 3, text: "When iOS shows its pairing request, confirm it — Diabetes Feast never sees your PIN")
             stepRow(number: 4, text: "Readings stored in the meter are written to Apple Health automatically and shown on the Diabetes Feast Glucose chart and list")
-
-            NavigationLink {
-                GlucoseMeterView()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "dot.radiowaves.left.and.right")
-                    Text("Open Glucometer Connection")
-                        .fontWeight(.semibold)
-                }
-                .font(.body)
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .background(Color.indigo)
-                .clipShape(Capsule())
-            }
-            .padding(.top, 4)
         }
     }
 
