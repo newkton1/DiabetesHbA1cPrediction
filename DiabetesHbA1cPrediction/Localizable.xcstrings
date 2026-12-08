@@ -9693,6 +9693,156 @@
     },
     "日本食" : {
 
+    },
+    "BT Glucometer/CGM Setup" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BT血糖測定器/CGMの設定"
+          }
+        }
+      }
+    },
+    "Bluetooth Glucometer (BGM) — Direct to Apple Health" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth血糖測定器（BGM）— Apple Healthへ直接"
+          }
+        }
+      }
+    },
+    "Dexcom G7 CGM — Direct to Apple Health w/ Zukka software" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dexcom G7 CGM — ZukkaソフトウェアでApple Healthへ直接"
+          }
+        }
+      }
+    },
+    "Dexcom G7 CGM — Via Dexcom App to Apple Health" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dexcom G7 CGM — Dexcomアプリ経由でApple Healthへ"
+          }
+        }
+      }
+    },
+    "Abbott Libre3 — Via Libre App to Apple Health" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbott Libre3 — Libreアプリ経由でApple Healthへ"
+          }
+        }
+      }
+    },
+    "Accu-Chek Guide Me (investigating support for other BGM)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accu-Chek Guide Me（他のBGM対応は調査中）"
+          }
+        }
+      }
+    },
+    "Near real-time without Dexcom app" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dexcomアプリなしでほぼリアルタイム"
+          }
+        }
+      }
+    },
+    "15-minute batch delay; data shared with Dexcom" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15分間隔のバッチ遅延。データはDexcomと共有されます"
+          }
+        }
+      }
+    },
+    "15-minute batch delay; data shared with Abbott" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15分間隔のバッチ遅延。データはAbbottと共有されます"
+          }
+        }
+      }
+    },
+    "Diabetes Feast can connect directly to the Accu-Chek Guide Me glucometer using Bluetooth to import stored finger-stick readings straight into Apple Health and Diabetes Feast — without using the manufacturer's app." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diabetes Feastは、Accu-Chek Guide Me血糖測定器にBluetoothで直接接続し、保存された指先穿刺の測定値をメーカーのアプリを使わずにApple HealthとDiabetes Feastへ取り込めます。"
+          }
+        }
+      }
+    },
+    "Switch your Accu-Chek Guide Me on and enable Bluetooth, as described in the meter's user guide" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定器のユーザーガイドに従って、Accu-Chek Guide Meの電源を入れ、Bluetoothをオンにします"
+          }
+        }
+      }
+    },
+    "Tap Open Glucometer Connection below, then Scan & Connect" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下の「血糖測定器に接続」をタップし、「スキャンして接続」を選びます"
+          }
+        }
+      }
+    },
+    "When iOS shows its pairing request, confirm it — Diabetes Feast never sees your PIN" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOSがペアリングの確認を表示したら承認します（Diabetes FeastがPINを見ることはありません）"
+          }
+        }
+      }
+    },
+    "Readings stored in the meter are written to Apple Health automatically and shown on the Diabetes Feast Glucose chart and list" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定器に保存された測定値は自動的にApple Healthへ書き込まれ、Diabetes Feastのグルコース画面のチャートとリストに表示されます"
+          }
+        }
+      }
+    },
+    "Open Glucometer Connection" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血糖測定器に接続"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

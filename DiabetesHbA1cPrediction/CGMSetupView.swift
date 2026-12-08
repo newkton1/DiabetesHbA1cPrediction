@@ -19,48 +19,47 @@ struct CGMSetupView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
 
-    @State private var expandedPath: CGMPath? = .zukka
+    @State private var expandedPath: CGMPath? = .guideMe
 
     enum CGMPath: CaseIterable {
-        case zukka, guideMe, dexcomHealth, libre3, manual
+        // Order here drives the on-screen order (via allCases). The direct
+        // Bluetooth glucometer path leads; the Manual entry card was removed
+        // (it isn't a BGM/CGM data path).
+        case guideMe, zukka, dexcomHealth, libre3
 
         var title: String {
             switch self {
-            case .zukka:        return "Zukka (Recommended)"
-            case .guideMe:      return "Bluetooth Meter — Direct"
-            case .dexcomHealth: return "Dexcom App + Apple Health"
-            case .libre3:       return "Libre 3 / Lingo + Apple Health"
-            case .manual:       return "Manual Finger-Stick Entry"
+            case .guideMe:      return "Bluetooth Glucometer (BGM) — Direct to Apple Health"
+            case .zukka:        return "Dexcom G7 CGM — Direct to Apple Health w/ Zukka software"
+            case .dexcomHealth: return "Dexcom G7 CGM — Via Dexcom App to Apple Health"
+            case .libre3:       return "Abbott Libre3 — Via Libre App to Apple Health"
             }
         }
 
         var subtitle: String {
             switch self {
-            case .zukka:        return "Near real-time · Dexcom G7"
-            case .guideMe:      return "Finger-stick · Accu-Chek Guide Me"
-            case .dexcomHealth: return "Batch delay · Dexcom G7"
-            case .libre3:       return "Batch delay, or ~5–20 min via Zukka"
-            case .manual:       return "No CGM hardware needed"
+            case .guideMe:      return "Accu-Chek Guide Me (investigating support for other BGM)"
+            case .zukka:        return "Near real-time without Dexcom app"
+            case .dexcomHealth: return "15-minute batch delay; data shared with Dexcom"
+            case .libre3:       return "15-minute batch delay; data shared with Abbott"
             }
         }
 
         var icon: String {
             switch self {
-            case .zukka:        return "wave.3.right.circle.fill"
             case .guideMe:      return "dot.radiowaves.left.and.right"
+            case .zukka:        return "wave.3.right.circle.fill"
             case .dexcomHealth: return "heart.text.clipboard.fill"
             case .libre3:       return "waveform.path.ecg.rectangle.fill"
-            case .manual:       return "pencil.and.list.clipboard"
             }
         }
 
         var iconColor: Color {
             switch self {
-            case .zukka:        return .blue
             case .guideMe:      return .indigo
+            case .zukka:        return .blue
             case .dexcomHealth: return .green
             case .libre3:       return .teal
-            case .manual:       return .orange
             }
         }
     }
@@ -80,7 +79,7 @@ struct CGMSetupView: View {
                 .padding(.horizontal)
                 .padding(.top, 8)
             }
-            .navigationTitle("CGM Setup")
+            .navigationTitle("BT Glucometer/CGM Setup")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -175,16 +174,14 @@ struct CGMSetupView: View {
     @ViewBuilder
     private func pathDetail(_ path: CGMPath) -> some View {
         switch path {
-        case .zukka:
-            zukkaDetail
         case .guideMe:
             guideMeDetail
+        case .zukka:
+            zukkaDetail
         case .dexcomHealth:
             dexcomHealthDetail
         case .libre3:
             libre3Detail
-        case .manual:
-            manualDetail
         }
     }
 
@@ -242,7 +239,7 @@ struct CGMSetupView: View {
             infoBox(
                 icon: "info.circle",
                 color: .indigo,
-                text: "Diabetes Feast can connect directly to a Bluetooth blood glucose meter that uses the standard Bluetooth Glucose profile — such as the Accu-Chek Guide Me — and import its stored finger-stick readings straight into the app and Apple Health. No other app is needed."
+                text: "Diabetes Feast can connect directly to the Accu-Chek Guide Me glucometer using Bluetooth to import stored finger-stick readings straight into Apple Health and Diabetes Feast — without using the manufacturer's app."
             )
 
             Text("How to connect")
@@ -251,34 +248,27 @@ struct CGMSetupView: View {
                 .foregroundColor(.secondary)
                 .textCase(.uppercase)
 
-            stepRow(number: 1, text: "Switch your meter on and make sure its Bluetooth is enabled")
-            stepRow(number: 2, text: "Tap Open Connection below, then Scan & Connect")
+            stepRow(number: 1, text: "Switch your Accu-Chek Guide Me on and enable Bluetooth, as described in the meter's user guide")
+            stepRow(number: 2, text: "Tap Open Glucometer Connection below, then Scan & Connect")
             stepRow(number: 3, text: "When iOS shows its pairing request, confirm it — Diabetes Feast never sees your PIN")
-            stepRow(number: 4, text: "Your stored readings are imported and written to Apple Health automatically")
+            stepRow(number: 4, text: "Readings stored in the meter are written to Apple Health automatically and shown on the Diabetes Feast Glucose chart and list")
 
             NavigationLink {
                 GlucoseMeterView()
             } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: 8) {
                     Image(systemName: "dot.radiowaves.left.and.right")
-                        .font(.caption)
-                    Text("Open Connection")
-                        .font(.caption)
-                        .fontWeight(.medium)
+                    Text("Open Glucometer Connection")
+                        .fontWeight(.semibold)
                 }
-                .foregroundColor(.indigo)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .font(.body)
+                .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .background(Color.indigo.opacity(0.1))
-                .cornerRadius(8)
+                .padding(.vertical, 15)
+                .background(Color.indigo)
+                .clipShape(Capsule())
             }
-
-            infoBox(
-                icon: "exclamationmark.triangle",
-                color: .orange,
-                text: "Bluetooth is unavailable in the iOS Simulator — this must be tested on a physical iPhone with the meter nearby."
-            )
+            .padding(.top, 4)
         }
     }
 
@@ -401,35 +391,6 @@ struct CGMSetupView: View {
                 icon: "exclamationmark.triangle",
                 color: .orange,
                 text: "Zukka's Libre 3 support pulls data from Abbott's LibreLinkUp cloud service, not a direct Bluetooth connection. Expect roughly 5–20 minutes of lag end-to-end — much faster than the official app's batch sync, but not true real-time like Dexcom G7 over Bluetooth. This fits how Diabetes Feast is meant to be used: reviewing patterns over time rather than watching moment-to-moment numbers. If you want to see live changes, the LibreLink app running alongside Zukka still shows real-time readings. For tighter post-meal pattern review, consider supplementing with manual entries."
-            )
-        }
-    }
-
-    // MARK: - Manual detail
-
-    private var manualDetail: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            infoBox(
-                icon: "info.circle",
-                color: .orange,
-                text: "You can log glucose readings by hand at any time — no CGM required. Three or more readings per day builds a meaningful history for GMI estimation."
-            )
-
-            Text("How to log a reading")
-                .font(.caption)
-                .fontWeight(.semibold)
-                .foregroundColor(.secondary)
-                .textCase(.uppercase)
-
-            stepRow(number: 1, text: "Tap the + button in the top-right of the Glucose tab")
-            stepRow(number: 2, text: "Enter your reading from a finger-stick meter")
-            stepRow(number: 3, text: "Set the source to \"Manual Finger Stick\" and adjust the timestamp if needed")
-            stepRow(number: 4, text: "Tap Save — the reading appears on your chart immediately")
-
-            infoBox(
-                icon: "lightbulb",
-                color: .yellow,
-                text: "For best GMI estimates, aim to log readings before meals, 2 hours after meals, and before bed — capturing daily highs, lows, and post-meal responses."
             )
         }
     }
