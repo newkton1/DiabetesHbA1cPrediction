@@ -95,13 +95,24 @@ struct CGMSetupView: View {
     private var headerCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Image(systemName: "sensor.tag.radiowaves.forward.fill")
-                    .font(.title3)
-                    .foregroundColor(.blue)
-                Text("Connect your CGM")
+                HStack(spacing: 5) {
+                    BluetoothRune()
+                        .stroke(Color.indigo,
+                                style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                        .frame(width: 14, height: 21)
+                        .accessibilityLabel("Bluetooth glucometer")
+                    Text("/")
+                        .font(.title3)
+                        .foregroundColor(.secondary)
+                    Image(systemName: "sensor.tag.radiowaves.forward.fill")
+                        .font(.title3)
+                        .foregroundColor(.blue)
+                        .accessibilityLabel("CGM sensor")
+                }
+                Text("Connect your BGM/CGM")
                     .font(.headline)
             }
-            Text("Diabetes Feast reads glucose data from Apple Health. Choose how you'd like to get your CGM readings into Apple Health.")
+            Text("Diabetes Feast reads glucose data from Apple Health. Choose how you'd like to get your BGM or CGM readings into Apple Health.")
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
