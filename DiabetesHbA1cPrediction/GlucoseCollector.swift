@@ -80,6 +80,9 @@ final class GlucoseCollector: NSObject, ObservableObject {
     private var racpReady = false
     private var fetchStarted = false
 
+    /// A pending direct-reconnect; after a timeout we also start a scan as a fallback.
+    private var connectTimeoutTask: Task<Void, Never>?
+
     private let healthStore = HKHealthStore()
     private let log = Logger(subsystem: "com.diabetesfeastjp.DiabetesFeast",
                              category: "GlucoseCollector")
@@ -107,7 +110,16 @@ final class GlucoseCollector: NSObject, ObservableObject {
         set { UserDefaults.standard.set(Int(newValue), forKey: Self.seqKey) }
     }
     private static let seqKey = "glucoseCollector.lastSequence"
+    private static let meterIDKey = "glucoseCollector.meterID"
     private static let restoreID = "com.diabetesfeastjp.DiabetesFeast.glucoseCentral"
+
+    /// The bonded meter's peripheral identifier, persisted so we can reconnect directly
+    /// (retrievePeripherals + connect) instead of scanning — which this meter only answers
+    /// while in pairing mode.
+    private var savedMeterID: UUID? {
+        get { UserDefaults.standard.string(forKey: Self.meterIDKey).flatMap(UUID.init(uuidString:)) }
+        set { UserDefaults.standard.set(newValue?.uuidString, forKey: Self.meterIDKey) }
+    }
 
     override init() {
         super.init()
@@ -123,18 +135,53 @@ final class GlucoseCollector: NSObject, ObservableObject {
     func start() {
         guard central.state == .poweredOn else {
             statusMessage = "Bluetooth not ready"
-            note("Cannot scan — Bluetooth state is \(central.state.rawValue) (5 = poweredOn)")
+            note("Cannot start — Bluetooth state is \(central.state.rawValue) (5 = poweredOn)")
             return
         }
         measurementReady = false
         racpReady = false
         fetchStarted = false
+
+        // Prefer a direct reconnect to the already-bonded meter: iOS holds a pending
+        // connection and links up the moment the meter next advertises (e.g. when you take
+        // a reading) — no pairing mode, no scan. Fall back to scanning if we have no saved
+        // meter or it can't be retrieved.
+        if let saved = savedMeterID,
+           let known = central.retrieveConnectedPeripherals(withServices: [GLS.service])
+                .first(where: { $0.identifier == saved })
+                ?? central.retrievePeripherals(withIdentifiers: [saved]).first {
+            meter = known
+            known.delegate = self
+            statusMessage = "Reconnecting…"
+            note("Reconnecting to saved meter \(saved.uuidString) by identifier")
+            central.connect(known)
+            startConnectTimeout()
+            return
+        }
+
+        beginScan()
+    }
+
+    private func beginScan() {
         statusMessage = "Scanning…"
         note("Scanning for Glucose Service 0x1808…")
         central.scanForPeripherals(withServices: [GLS.service])
     }
 
+    /// If a direct reconnect hasn't landed shortly (meter asleep or identifier stale),
+    /// also start scanning so we still find it — the pending connect stays live too.
+    private func startConnectTimeout() {
+        connectTimeoutTask?.cancel()
+        connectTimeoutTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(12))
+            guard let self, !Task.isCancelled, !self.isConnected else { return }
+            self.note("Direct reconnect still pending → scanning as well")
+            self.beginScan()
+        }
+    }
+
     func stop() {
+        connectTimeoutTask?.cancel()
         central.stopScan()
         if let meter {
             note("Disconnecting…")
@@ -250,13 +297,17 @@ extension GlucoseCollector: CBCentralManagerDelegate {
         central.stopScan()
         meter = peripheral
         peripheral.delegate = self
+        savedMeterID = peripheral.identifier
         statusMessage = "Connecting…"
         note("Discovered \(peripheral.name ?? "meter") (RSSI \(RSSI)) → connecting")
         central.connect(peripheral)
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        connectTimeoutTask?.cancel()
+        central.stopScan()
         isConnected = true
+        savedMeterID = peripheral.identifier   // remember for direct reconnects
         statusMessage = "Discovering services…"
         note("Connected → discovering services")
         peripheral.discoverServices([GLS.service])
@@ -267,7 +318,8 @@ extension GlucoseCollector: CBCentralManagerDelegate {
                         error: Error?) {
         isConnected = false
         statusMessage = "Connection failed"
-        note("Failed to connect: \(error?.localizedDescription ?? "unknown")")
+        note("Failed to connect: \(error?.localizedDescription ?? "unknown") → scanning")
+        beginScan()
     }
 
     func centralManager(_ central: CBCentralManager,
