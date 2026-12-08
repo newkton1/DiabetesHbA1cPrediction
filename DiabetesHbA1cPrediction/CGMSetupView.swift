@@ -22,11 +22,12 @@ struct CGMSetupView: View {
     @State private var expandedPath: CGMPath? = .zukka
 
     enum CGMPath: CaseIterable {
-        case zukka, dexcomHealth, libre3, manual
+        case zukka, guideMe, dexcomHealth, libre3, manual
 
         var title: String {
             switch self {
             case .zukka:        return "Zukka (Recommended)"
+            case .guideMe:      return "Bluetooth Meter — Direct"
             case .dexcomHealth: return "Dexcom App + Apple Health"
             case .libre3:       return "Libre 3 / Lingo + Apple Health"
             case .manual:       return "Manual Finger-Stick Entry"
@@ -36,6 +37,7 @@ struct CGMSetupView: View {
         var subtitle: String {
             switch self {
             case .zukka:        return "Near real-time · Dexcom G7"
+            case .guideMe:      return "Finger-stick · Accu-Chek Guide Me"
             case .dexcomHealth: return "Batch delay · Dexcom G7"
             case .libre3:       return "Batch delay, or ~5–20 min via Zukka"
             case .manual:       return "No CGM hardware needed"
@@ -45,6 +47,7 @@ struct CGMSetupView: View {
         var icon: String {
             switch self {
             case .zukka:        return "wave.3.right.circle.fill"
+            case .guideMe:      return "dot.radiowaves.left.and.right"
             case .dexcomHealth: return "heart.text.clipboard.fill"
             case .libre3:       return "waveform.path.ecg.rectangle.fill"
             case .manual:       return "pencil.and.list.clipboard"
@@ -54,6 +57,7 @@ struct CGMSetupView: View {
         var iconColor: Color {
             switch self {
             case .zukka:        return .blue
+            case .guideMe:      return .indigo
             case .dexcomHealth: return .green
             case .libre3:       return .teal
             case .manual:       return .orange
@@ -173,6 +177,8 @@ struct CGMSetupView: View {
         switch path {
         case .zukka:
             zukkaDetail
+        case .guideMe:
+            guideMeDetail
         case .dexcomHealth:
             dexcomHealthDetail
         case .libre3:
@@ -225,6 +231,53 @@ struct CGMSetupView: View {
                 icon: "exclamationmark.triangle",
                 color: .orange,
                 text: "Zukka must remain active in the background while your sensor is in use. Enable Background App Refresh for Zukka in iOS Settings."
+            )
+        }
+    }
+
+    // MARK: - Direct Bluetooth meter detail
+
+    private var guideMeDetail: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            infoBox(
+                icon: "info.circle",
+                color: .indigo,
+                text: "Diabetes Feast can connect directly to a Bluetooth blood glucose meter that uses the standard Bluetooth Glucose profile — such as the Accu-Chek Guide Me — and import its stored finger-stick readings straight into the app and Apple Health. No other app is needed."
+            )
+
+            Text("How to connect")
+                .font(.caption)
+                .fontWeight(.semibold)
+                .foregroundColor(.secondary)
+                .textCase(.uppercase)
+
+            stepRow(number: 1, text: "Switch your meter on and make sure its Bluetooth is enabled")
+            stepRow(number: 2, text: "Tap Open Connection below, then Scan & Connect")
+            stepRow(number: 3, text: "When iOS shows its pairing request, confirm it — Diabetes Feast never sees your PIN")
+            stepRow(number: 4, text: "Your stored readings are imported and written to Apple Health automatically")
+
+            NavigationLink {
+                GlucoseMeterView()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "dot.radiowaves.left.and.right")
+                        .font(.caption)
+                    Text("Open Connection")
+                        .font(.caption)
+                        .fontWeight(.medium)
+                }
+                .foregroundColor(.indigo)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(Color.indigo.opacity(0.1))
+                .cornerRadius(8)
+            }
+
+            infoBox(
+                icon: "exclamationmark.triangle",
+                color: .orange,
+                text: "Bluetooth is unavailable in the iOS Simulator — this must be tested on a physical iPhone with the meter nearby."
             )
         }
     }
