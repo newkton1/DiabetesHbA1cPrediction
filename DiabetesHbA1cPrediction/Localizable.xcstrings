@@ -9828,6 +9828,16 @@
         }
       }
     },
+    "Advanced — connection log" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細 — 接続ログ"
+          }
+        }
+      }
+    },
     "On the Glucose screen, tap the Bluetooth glucometer button in the top toolbar, then Scan & Connect" : {
       "localizations" : {
         "ja" : {

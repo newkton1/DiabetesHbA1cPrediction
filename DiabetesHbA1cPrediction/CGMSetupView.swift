@@ -263,6 +263,18 @@ struct CGMSetupView: View {
             stepRow(number: 2, text: "On the Glucose screen, tap the Bluetooth glucometer button in the top toolbar, then Scan & Connect")
             stepRow(number: 3, text: "When iOS shows its pairing request, confirm it — Diabetes Feast never sees your PIN")
             stepRow(number: 4, text: "Readings stored in the meter are written to Apple Health automatically and shown on the Diabetes Feast Glucose chart and list")
+
+            NavigationLink {
+                GlucoseMeterView()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "ladybug")
+                    Text("Advanced — connection log")
+                }
+                .font(.footnote)
+                .foregroundColor(.secondary)
+            }
+            .padding(.top, 2)
         }
     }
 
