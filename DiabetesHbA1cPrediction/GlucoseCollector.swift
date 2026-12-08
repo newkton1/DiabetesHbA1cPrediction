@@ -405,9 +405,13 @@ extension GlucoseCollector {
 
         var index = 10
         if timeOffsetPresent, b.count >= index + 2 {
-            // Signed minutes; user-facing time = base + offset (e.g. +540 for JST).
-            let offset = Int16(bitPattern: UInt16(b[index]) | (UInt16(b[index + 1]) << 8))
-            date = date.addingTimeInterval(Double(offset) * 60)
+            // The Time Offset (signed minutes) is a local-time-zone *hint*, not part of
+            // the absolute instant — the Base Time is already UTC. The real Guide Me sends
+            // e.g. Base 04:48 UTC with offset +544 (JST) for a 13:48-local reading. ADDING
+            // the offset pushed the sample ~9h into the future, so it landed in Apple Health
+            // but fell outside the "up to now" sync window and never reached the app's list.
+            // iOS renders the UTC Date in the user's time zone for display, so keep the Base
+            // Time as-is and just skip the 2 offset bytes.
             index += 2
         }
 
