@@ -40,8 +40,8 @@ struct CGMSetupView: View {
             switch self {
             case .guideMe:      return "Accu-Chek Guide Me (investigating support for other BGM)"
             case .zukka:        return "Near real-time without Dexcom app"
-            case .dexcomHealth: return "15-minute batch delay; data shared with Dexcom"
-            case .libre3:       return "15-minute batch delay; data shared with Abbott"
+            case .dexcomHealth: return "Up to 3-hour batch delay; data shared with Dexcom"
+            case .libre3:       return "Up to 3-hour batch delay; data shared with Abbott"
             }
         }
 

@@ -9788,22 +9788,22 @@
         }
       }
     },
-    "15-minute batch delay; data shared with Dexcom" : {
+    "Up to 3-hour batch delay; data shared with Dexcom" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "15分間隔のバッチ遅延。データはDexcomと共有されます"
+            "value" : "最大3時間のバッチ遅延。データはDexcomと共有されます"
           }
         }
       }
     },
-    "15-minute batch delay; data shared with Abbott" : {
+    "Up to 3-hour batch delay; data shared with Abbott" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "15分間隔のバッチ遅延。データはAbbottと共有されます"
+            "value" : "最大3時間のバッチ遅延。データはAbbottと共有されます"
           }
         }
       }
