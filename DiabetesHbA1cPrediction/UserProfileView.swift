@@ -411,9 +411,7 @@ struct UserProfileView: View {
             // MARK: - Section 5: About
             Section(header: Text("About")) {
                 Button {
-                    if let url = URL(string: "https://www.youtube.com/watch?v=T3dPPyUxcxg&list=PLEMcKQpcQpgup74VYGWHEFwembOmnPt_U") {
-                        openURL(url)
-                    }
+                    openURL(OnboardingLinks.playlistURL)
                 } label: {
                     Label("Watch Onboarding Guide", systemImage: "play.circle")
                 }

@@ -8,18 +8,41 @@
 
 import SwiftUI
 
+// MARK: - Shared Onboarding Links
+
+/// Links used by the onboarding flow, defined once so they live in a single place.
+///
+/// These point at **playlists** (not specific videos), so the onboarding
+/// videos can be replaced or reordered on YouTube without needing an app update.
+/// `playlistURL` is locale-aware: Japanese-language users get the Japanese
+/// playlist, everyone else the English one.
+enum OnboardingLinks {
+
+    /// "Onboarding Diabetes Feast" — English (Parts 1–3).
+    static let englishPlaylistURL = URL(string: "https://www.youtube.com/playlist?list=PLEMcKQpcQpgup74VYGWHEFwembOmnPt_U")!
+
+    /// "Diabetes Feast Japanese Onboarding" — Japanese (Parts 1–2).
+    static let japanesePlaylistURL = URL(string: "https://www.youtube.com/playlist?list=PLToBLjjsWIi8")!
+
+    /// The onboarding playlist matched to the user's current language.
+    /// Japanese (`ja`) users get the Japanese playlist; everyone else gets English.
+    static var playlistURL: URL {
+        let language = Locale.preferredLanguages.first ?? "en"
+        return language.hasPrefix("ja") ? japanesePlaylistURL : englishPlaylistURL
+    }
+}
+
 // MARK: - Welcome Sheet View
 
 /// A modal welcome sheet displayed on first launch. Gated by a
 /// UserDefaults flag so it only appears once. Provides a prominent
-/// "Watch the Guide" button linking to the onboarding video playlist (Parts 1 & 2)
+/// "Watch the Guide" button linking to the onboarding video playlist (Parts 1–3)
 /// and a "Get Started" button to dismiss.
 struct WelcomeSheetView: View {
 
     // MARK: - Constants
 
     private enum Constants {
-        static let videoURL = URL(string: "https://www.youtube.com/watch?v=T3dPPyUxcxg&list=PLEMcKQpcQpgup74VYGWHEFwembOmnPt_U")!
         static let hasSeenWelcomeKey = "hasSeenWelcomeSheet"
     }
 
@@ -88,7 +111,7 @@ struct WelcomeSheetView: View {
                 // Primary — Watch the Guide
                 Button {
                     markAsSeen()
-                    openURL(Constants.videoURL)
+                    openURL(OnboardingLinks.playlistURL)
                     dismiss()
                 } label: {
                     HStack(spacing: 8) {
