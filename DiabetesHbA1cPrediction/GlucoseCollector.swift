@@ -156,23 +156,72 @@ final class GlucoseCollector: NSObject, ObservableObject {
 
     /// Request every stored record newer than what we've already imported.
     /// First run (sequence 0) pulls *all* records; afterwards pulls "sequence ≥ N".
-    private func requestNewRecords() {
+    /// Write a Record Access Control Point command and log it.
+    private func writeRACP(_ command: [UInt8], _ description: String) {
         guard let meter, let racpChar else { return }
-        let next = lastSyncedSequence &+ 1
-        let command: [UInt8] = lastSyncedSequence == 0
-            ? [0x01, 0x01]                                              // Report all stored records
-            : [0x01, 0x03, UInt8(next & 0xFF), UInt8(next >> 8)]        // Report records, seq ≥ next
-        note("RACP write → \(Self.hex(command)) (lastSyncedSeq=\(lastSyncedSequence))")
+        note("RACP write → \(Self.hex(command))  (\(description))")
         meter.writeValue(Data(command), for: racpChar, type: .withResponse)
     }
 
-    /// Fire the RACP request only after both required subscriptions are confirmed.
+    /// Step 1 of the sync: ask how many stored records there are. This mirrors the
+    /// exact sequence that worked by hand in LightBlue (report-count, then report-records)
+    /// and gives the meter a beat after bonding before the record request.
+    private func requestNumberOfRecords() {
+        writeRACP([0x04, 0x01], "report number of stored records")
+    }
+
+    /// Step 2: ask for the actual records — all of them on first run, else only those
+    /// newer than the highest sequence we've already imported.
+    private func requestStoredRecords() {
+        let next = lastSyncedSequence &+ 1
+        if lastSyncedSequence == 0 {
+            writeRACP([0x01, 0x01], "report all stored records")
+        } else {
+            writeRACP([0x01, 0x03, UInt8(next & 0xFF), UInt8(next >> 8)],
+                      "report records with sequence >= \(next)")
+        }
+    }
+
+    /// Interpret a Record Access Control Point indication.
+    ///   0x05 = number-of-records response → follow up with the record request.
+    ///   0x06 = response code (end of the record procedure).
+    private func handleRACPResponse(_ bytes: [UInt8]) {
+        guard let opcode = bytes.first else { return }
+        switch opcode {
+        case 0x05:  // Number of stored records: [0x05, operator, count_lo, count_hi]
+            let count = bytes.count >= 4 ? Int(bytes[2]) | (Int(bytes[3]) << 8) : 0
+            note("Meter reports \(count) stored record(s) → requesting them")
+            statusMessage = "\(count) record(s) on meter…"
+            requestStoredRecords()
+        case 0x06:  // Response code: [0x06, operator, requestOpCode, responseCode]
+            let responseCode = bytes.count >= 4 ? bytes[3] : 0
+            switch responseCode {
+            case 0x01:
+                note("RACP procedure success")
+                statusMessage = "Sync complete"
+            case 0x06:
+                note("RACP: no records found")
+                statusMessage = "No new records"
+            default:
+                note("RACP response code \(responseCode)")
+                statusMessage = "Sync finished (code \(responseCode))"
+            }
+        default:
+            note("Unexpected RACP opcode \(Self.hex([opcode]))")
+        }
+    }
+
+    /// Fire the sync only after both required subscriptions are confirmed, and give the
+    /// meter a short settle delay after bonding before the first RACP operation.
     private func maybeStartFetch() {
         guard measurementReady, racpReady, !fetchStarted else { return }
         fetchStarted = true
         statusMessage = "Fetching records…"
-        note("Measurement + RACP both subscribed → requesting records")
-        requestNewRecords()
+        note("Measurement + RACP both subscribed → starting sync shortly")
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            self?.requestNumberOfRecords()
+        }
     }
 }
 
@@ -322,12 +371,9 @@ extension GlucoseCollector: CBPeripheralDelegate {
         case GLS.context:
             note("Context bytes: \(Self.hex([UInt8](data)))")
         case GLS.racp:
-            // Response Code: [0x06, operator, requestOpCode, responseCodeValue]
-            //   0x01 = success, 0x06 = no records found.
-            note("RACP response: \(Self.hex([UInt8](data)))")
-            if data.count >= 4 {
-                statusMessage = (data[3] == 0x01) ? "Sync complete" : "No new records"
-            }
+            let bytes = [UInt8](data)
+            note("RACP response: \(Self.hex(bytes))")
+            handleRACPResponse(bytes)
         default:
             break
         }
