@@ -127,6 +127,25 @@ struct VerioProtocolTests {
         #expect(rec.metadata == [0x01, 0x02, 0x03, 0x04, 0x05])
     }
 
+    // MARK: - Real hardware capture (OneTouch Verio Reflect, 2026-12-11)
+
+    /// The actual Read-Clock response captured from a real Verio Reflect via
+    /// LightBlue. Its byte[4] prefix is 0x0C (not the 0x03 of our requests), which
+    /// is exactly the case the parser must tolerate. CRC and timestamp are real.
+    @Test("Captured Verio Reflect clock response parses as data and decodes the live time")
+    func capturedClockResponse() throws {
+        let frame: [UInt8] = [0x01, 0x02, 0x0C, 0x00, 0x0C, 0x06,
+                              0xC9, 0x6D, 0xAE, 0x32,        // LE32 seconds = 0x32AE6DC9
+                              0x03, 0xB0, 0x5B]              // ETX + CRC 0x5BB0 LE
+        let resp = try VerioResponse.parse(frame)        // must not reject prefix 0x0C
+        #expect(resp.type == .data)
+        #expect(resp.data == [0xC9, 0x6D, 0xAE, 0x32])
+
+        let date = try VerioDecoder.meterTime(fromClockData: resp.requireData())
+        // 0x32AE6DC9 = 850292169 raw seconds; + 2000-epoch 946684800.
+        #expect(date.timeIntervalSince1970 == 850_292_169 + 946_684_800)
+    }
+
     // MARK: - Error handling
 
     @Test("A corrupted CRC is rejected")

@@ -26,13 +26,22 @@
 //    • Read record 0       B3 00 00     → 01 02 0A 00 03 B3 00 00 03 6A F9
 //    • Read record 5       B3 05 00     → 01 02 0A 00 03 B3 05 00 03 9A 12
 //
-//  UNVERIFIED against a live meter (no test strips yet, 2026-12-11):
-//    • Full 128-bit write/notify characteristic UUIDs (only the A2/A3 prefixes are
-//      documented — read the real suffixes off the device, e.g. in LightBlue).
-//    • Whether the CRC covers the leading 0x01 BLE byte. We compute it over the
-//      0x02…trailing-0x03 core (excluding 0x01); if the first live Read-RTC does
-//      not ACK, flip this assumption first.
-//    • The meter-clock epoch offset (946684800 vs the 946684799 gl49 drift note).
+//  HARDWARE-VALIDATED against a real OneTouch Verio Reflect via LightBlue
+//  (2026-12-11):
+//    • Characteristic UUIDs confirmed: AF9DF7A2… = Write, AF9DF7A3… = Notify.
+//    • CRC covers the 0x02…trailing-0x03 core (the leading 0x01 BLE byte excluded) —
+//      confirmed: the meter accepted our Read-Clock request and the response CRC
+//      validates with this coverage.
+//    • Read-Clock (20 02) returned a valid 0x06 data frame:
+//        01 02 0C 00 0C 06 C9 6D AE 32 03 B0 5B
+//      decoding to the meter's live local time 2026-12-11 08:16:09.
+//    • NOTE: a response's byte[4] prefix is 0x0C, not the 0x03 of our requests —
+//      the parser must not assert it (see parseBody). This diverges from the
+//      community notes and was only caught on real hardware.
+//
+//  Still meter-dependent / to refine later:
+//    • Meter stores LOCAL wall-clock time; epoch 946684800 vs 946684799 is a ~1s
+//      detail. Timezone handling belongs in the transport/HealthKit layer.
 //
 
 import Foundation
@@ -41,15 +50,18 @@ import Foundation
 
 /// GATT identifiers for the Verio custom service. Strings (not CBUUID) to keep
 /// this layer CoreBluetooth-free; the transport layer wraps them in CBUUID.
+///
+/// Characteristic UUIDs confirmed on a real OneTouch Verio Reflect via LightBlue
+/// (2026-12-11): A2 = Write / Write Without Response, A3 = Notify.
 enum VerioGATT {
     /// Custom service that carries the proprietary protocol.
     static let serviceUUID = "AF9DF7A1-E595-11E3-96B4-0002A5D5C51B"
 
-    /// Write characteristic. NOTE: prefix only — confirm the full UUID on-device.
-    static let writeCharacteristicPrefix  = "AF9DF7A2"
+    /// Write characteristic (properties: Write, Write Without Response).
+    static let writeCharacteristicUUID  = "AF9DF7A2-E595-11E3-96B4-0002A5D5C51B"
 
-    /// Notify characteristic. NOTE: prefix only — confirm the full UUID on-device.
-    static let notifyCharacteristicPrefix = "AF9DF7A3"
+    /// Notify characteristic (properties: Notify) — subscribe before writing.
+    static let notifyCharacteristicUUID = "AF9DF7A3-E595-11E3-96B4-0002A5D5C51B"
 
     /// Single-byte link-level acknowledgement exchanged in both directions
     /// (meter ACKs each command write; host ACKs each data frame).
@@ -94,26 +106,31 @@ enum VerioCRC {
 
 /// A Verio application frame:
 ///
-///     01 02 <size> 00 03 <body…> 03 <crcLo> <crcHi>
+///     01 02 <size> 00 <prefix> <body…> 03 <crcLo> <crcHi>
 ///
 /// `01` is the BLE link byte; `02` is STX; `size` = body.count + 7 (counts every
-/// byte after the leading `01`); `00` is link-control; the two `03`s bracket the
-/// body; CRC is little-endian over the `02…trailing-03` core (the leading `01`
-/// excluded). In a *response* the first body byte is the response type (see
-/// `VerioResponseType`) and the remainder is data; a *request* body is the raw
-/// command payload.
+/// byte after the leading `01`); `00` is link-control; `<prefix>` is a
+/// command-prefix / message-type byte (we send `0x03`; a Verio Reflect data
+/// response uses `0x0C`, confirmed on hardware); `03` is the end marker; CRC is
+/// little-endian over the `02…trailing-03` core (the leading `01` excluded). In a
+/// *response* the first body byte is the response type (see `VerioResponseType`)
+/// and the remainder is data; a *request* body is the raw command payload.
 enum VerioFrame {
     static let linkByte: UInt8      = 0x01
     static let stx: UInt8           = 0x02
     static let linkControl: UInt8   = 0x00
+    /// Command-prefix byte we send in requests. Responses carry a different value
+    /// in this position (e.g. 0x0C for a data response) — see `parseBody`.
+    static let requestPrefix: UInt8 = 0x03
+    /// End-of-frame marker (ETX).
     static let marker: UInt8        = 0x03
-    /// Fixed overhead around the body: 02, size, 00, 03, 03, crcLo, crcHi.
+    /// Fixed overhead around the body: 02, size, 00, prefix, 03, crcLo, crcHi.
     static let overhead             = 7
 
     /// Build a complete on-wire frame for a command payload.
     static func build(payload: [UInt8]) -> [UInt8] {
         let size = UInt8(truncatingIfNeeded: payload.count + overhead)
-        var core: [UInt8] = [stx, size, linkControl, marker]
+        var core: [UInt8] = [stx, size, linkControl, requestPrefix]
         core.append(contentsOf: payload)
         core.append(marker)
         let crc = VerioCRC.ccittFalse(core)
@@ -136,9 +153,12 @@ enum VerioFrame {
         guard frame.count == size + 1 else {
             throw VerioError.badLength(declared: size + 1, actual: frame.count)
         }
-        guard frame[3] == linkControl, frame[4] == marker else {
-            throw VerioError.badHeader(expected: [linkControl, marker],
-                                       got: [frame[3], frame[4]])
+        // frame[3] is link-control (always 0x00). frame[4] is a command-prefix /
+        // message-type field that VARIES — 0x03 in our requests, 0x0C in a real
+        // Verio Reflect data response (captured 2026-12-11) — so it must NOT be
+        // asserted here; the length, end marker, and CRC below guarantee integrity.
+        guard frame[3] == linkControl else {
+            throw VerioError.badHeader(expected: [linkControl], got: [frame[3]])
         }
 
         let bodyCount = size - overhead
